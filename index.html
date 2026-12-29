@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meine Mediathek &amp; Live-Info · v42</title>
+  <title>Meine Mediathek &amp; Live-Info · v43</title>
   <style>
     :root {
       font-family: system-ui, -apple-system, Arial, sans-serif;
@@ -271,6 +271,23 @@
       padding: 7px 10px;
       font-size: .9em;
     }
+	.sync-status {
+	  padding: 8px 12px;
+	  border-radius: 8px;
+	  font-size: 0.9em;
+	  font-weight: 600;
+	  margin-bottom: 12px;
+	}
+	.sync-ok {
+	  background: #1b6b3a22;
+	  border: 1px solid #1b6b3a;
+	  color: #1b6b3a;
+	}
+	.sync-err {
+	  background: #9e2a2b22;
+	  border: 1px solid #9e2a2b;
+	  color: #9e2a2b;
+	}
   </style>
 </head>
 <body>
@@ -1111,6 +1128,7 @@
       ];
 
       function renderFubbes() {
+		loadSyncStatus('fubbes-content');
         const container = $('fubbes-content');
         container.replaceChildren();
         const leagueFilter = $('fubbesLeague').value;
@@ -1489,6 +1507,62 @@
         if (fuelLoaded) renderFuelStations();
       });
 
+	async function loadSyncStatus(targetContainerId) {
+	  const container = document.getElementById(targetContainerId);
+	  if (!container) return;
+
+	  const old = container.querySelector('.sync-status');
+	  if (old) old.remove();
+
+	  const bar = document.createElement('div');
+	  bar.className = 'sync-status';
+
+	  try {
+		const r = await fetch('./data/status.json', { cache: 'no-store' });
+		if (!r.ok) throw Error('HTTP ' + r.status);
+		const s = await r.json();
+
+		const dateStr = s.updatedAt ? new Date(s.updatedAt).toLocaleString('de-DE') : 'unbekannt';
+		if (s.status === 'ok') {
+		  bar.classList.add('sync-ok');
+		  bar.textContent = `● OK · Auto-Update aktiv (Letzter Lauf: ${dateStr})`;
+		} else {
+		  bar.classList.add('sync-err');
+		  bar.textContent = `● Unterbrochen · ${s.message || 'Abruf fehlgeschlagen'} (Stand: ${dateStr})`;
+		}
+	  } catch {
+		bar.classList.add('sync-err');
+		bar.textContent = '● Unterbrochen · Status-Datei (data/status.json) nicht lesbar.';
+	  }
+
+	  container.prepend(bar);
+	}
+	
+	async function loadBl1FromRepo() {
+	  try {
+		const r = await fetch('./data/bl1.json', { cache: 'no-store' });
+		if (!r.ok) return null;
+		const matches = await r.json();
+		if (!Array.isArray(matches) || !matches.length) return null;
+
+		return matches.map(m => {
+		  const t1 = m.team1?.teamName || 'Team 1';
+		  const t2 = m.team2?.teamName || 'Team 2';
+		  const dt = m.matchDateTimeLocal ? new Date(m.matchDateTimeLocal).toLocaleString('de-DE') : 'Termin offen';
+		  const results = Array.isArray(m.matchResults) ? m.matchResults : [];
+		  const finalRes = results.find(x => x.resultOrderID === 2) || results[results.length - 1];
+		  const score = finalRes ? ` · ${finalRes.pointsTeam1}:${finalRes.pointsTeam2}` : '';
+		  return {
+			date: dt,
+			teams: `${t1} – ${t2}${score}`,
+			tv: 'OpenLigaDB',
+			highlight: false
+		  };
+		});
+	  } catch {
+		return null;
+	  }
+	}
       // Initialer Start
       loadMediathek();
     })();
