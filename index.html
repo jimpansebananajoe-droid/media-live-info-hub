@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meine Mediathek &amp; Live-Info · v49</title>
+  <title>Meine Mediathek &amp; Live-Info · v50</title>
   <style>
     :root {
       font-family: system-ui, -apple-system, Arial, sans-serif;
@@ -292,7 +292,7 @@
 </head>
 <body>
   <h1>
-    Meine Mediathek &amp; Live-Info · v49
+    Meine Mediathek &amp; Live-Info · v50
     <span class="device-pill" id="deviceBadge">Modus: wird erkannt …</span>
   </h1>
   <p class="hint" id="subtitle">Folgen der letzten 30 Tage · Nach Kalenderwoche gruppiert · Uhrzeit aufsteigend</p>
@@ -1161,14 +1161,31 @@
         seasonLoadedOnce = true;
         try {
           const res = await fetch('./data/bl1-season.json', { cache: 'no-store' });
-          if (!res.ok) return null;
-          const all = await res.json();
-          if (!Array.isArray(all) || !all.length) return null;
-          seasonCache = all;
-          return seasonCache;
+          if (res.ok) {
+            const all = await res.json();
+            if (Array.isArray(all) && all.length) {
+              seasonCache = all;
+              return seasonCache;
+            }
+          }
         } catch {
-          return null;
+          // Fallback auf direkte OpenLigaDB-API
         }
+
+        try {
+          const resApi = await fetchWithTimeout('https://api.openligadb.de/getmatchdata/bl1/2026', {}, 12000);
+          if (resApi.ok) {
+            const allApi = await resApi.json();
+            if (Array.isArray(allApi) && allApi.length) {
+              seasonCache = allApi;
+              return seasonCache;
+            }
+          }
+        } catch {
+          // Fallback fehlgeschlagen
+        }
+
+        return null;
       }
 
       async function populateMatchdaySelect() {
