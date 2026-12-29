@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meine Mediathek &amp; Live-Info · v43</title>
+  <title>Meine Mediathek &amp; Live-Info · v44</title>
   <style>
     :root {
       font-family: system-ui, -apple-system, Arial, sans-serif;
@@ -292,7 +292,7 @@
 </head>
 <body>
   <h1>
-    Meine Mediathek &amp; Live-Info · v43
+    Meine Mediathek &amp; Live-Info · v44
     <span class="device-pill" id="deviceBadge">Modus: wird erkannt …</span>
   </h1>
   <p class="hint" id="subtitle">Folgen der letzten 30 Tage · Nach Kalenderwoche gruppiert · Uhrzeit aufsteigend</p>
@@ -1127,16 +1127,39 @@
         }
       ];
 
-      function renderFubbes() {
-		loadSyncStatus('fubbes-content');
+	  let fubbesRenderVersion = 0;
+
+      async function renderFubbes() {
+        const version = ++fubbesRenderVersion;
         const container = $('fubbes-content');
-        container.replaceChildren();
         const leagueFilter = $('fubbesLeague').value;
         const q = norm($('fubbesSearch').value);
 
-        container.append(el('div', 'Hinweis: Für 1.–3. Liga und Regionalliga Nordost sind hier keine Live-Spielpläne hinterlegt – nutze für aktuelle Ansetzungen die Links oben.', 'warn-box'));
+        const bl1RepoMatches = await loadBl1FromRepo();
+        if (version !== fubbesRenderVersion) return;
 
-        for (const block of fubbesData) {
+        container.replaceChildren();
+
+        if (!bl1RepoMatches) {
+          container.append(
+            el(
+              'div',
+              'Hinweis: Für 1.–3. Liga und Regionalliga Nordost sind hier keine Live-Spielpläne hinterlegt – nutze für aktuelle Ansetzungen die Links oben.',
+              'warn-box'
+            )
+          );
+        }
+
+        const blocks = fubbesData.map(block => {
+          if (block.id !== 'bl1' || !bl1RepoMatches) return block;
+          return {
+            ...block,
+            league: `1. Bundesliga · Auto-Sync (OpenLigaDB, ${bl1RepoMatches.length} Partien)`,
+            matches: bl1RepoMatches
+          };
+        });
+
+        for (const block of blocks) {
           if (leagueFilter !== 'all' && block.id !== leagueFilter) continue;
 
           const list = block.matches.filter(m =>
@@ -1167,6 +1190,8 @@
           }
           container.append(card);
         }
+
+        await loadSyncStatus('fubbes-content');
       }
 
       // =========================================================
