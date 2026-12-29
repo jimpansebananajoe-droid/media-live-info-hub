@@ -1,30 +1,49 @@
-async function loadSyncStatus(targetContainerId) {
-  const container = document.getElementById(targetContainerId);
-  if (!container) return;
+name: Update Sports Data
 
-  const old = container.querySelector('.sync-status');
-  if (old) old.remove();
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
 
-  const bar = document.createElement('div');
-  bar.className = 'sync-status';
+permissions:
+  contents: write
 
-  try {
-    const r = await fetch('./data/status.json', { cache: 'no-store' });
-    if (!r.ok) throw Error('HTTP ' + r.status);
-    const s = await r.json();
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    const dateStr = s.updatedAt ? new Date(s.updatedAt).toLocaleString('de-DE') : 'unbekannt';
-    if (s.status === 'ok') {
-      bar.classList.add('sync-ok');
-      bar.textContent = `● OK · Auto-Update aktiv (Letzter Lauf: ${dateStr})`;
-    } else {
-      bar.classList.add('sync-err');
-      bar.textContent = `● Unterbrochen · ${s.message || 'Abruf fehlgeschlagen'} (Stand: ${dateStr})`;
-    }
-  } catch {
-    bar.classList.add('sync-err');
-    bar.textContent = '● Unterbrochen · Status-Datei (data/status.json) noch nicht vorhanden.';
-  }
+      - name: Fetch data and write status
+        run: |
+          mkdir -p data
+          UPDATED=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          STATUS="ok"
+          MESSAGE="Automatischer Abruf erfolgreich"
+          if curl -fsSL "https://api.openligadb.de/getmatchdata/bl1" -o data/bl1.json; then
+            echo "BL1 erfolgreich geladen."
+          else
+            STATUS="error"
+            MESSAGE="Mindestens eine Quelle war nicht erreichbar"
+            echo "[]" > data/bl1.json
+          fi
+          cat <<EOF > data/status.json
+          {
+            "status": "$STATUS",
+            "updatedAt": "$UPDATED",
+            "message": "$MESSAGE"
+          }
+          EOF
 
-  container.prepend(bar);
-}
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "Keine neuen Änderungen."
+          else
+            git commit -m "auto: Sportdaten & Status aktualisiert"
+            git push
+          fi
