@@ -1,0 +1,30 @@
+async function loadSyncStatus(targetContainerId) {
+  const container = document.getElementById(targetContainerId);
+  if (!container) return;
+
+  const old = container.querySelector('.sync-status');
+  if (old) old.remove();
+
+  const bar = document.createElement('div');
+  bar.className = 'sync-status';
+
+  try {
+    const r = await fetch('./data/status.json', { cache: 'no-store' });
+    if (!r.ok) throw Error('HTTP ' + r.status);
+    const s = await r.json();
+
+    const dateStr = s.updatedAt ? new Date(s.updatedAt).toLocaleString('de-DE') : 'unbekannt';
+    if (s.status === 'ok') {
+      bar.classList.add('sync-ok');
+      bar.textContent = `● OK · Auto-Update aktiv (Letzter Lauf: ${dateStr})`;
+    } else {
+      bar.classList.add('sync-err');
+      bar.textContent = `● Unterbrochen · ${s.message || 'Abruf fehlgeschlagen'} (Stand: ${dateStr})`;
+    }
+  } catch {
+    bar.classList.add('sync-err');
+    bar.textContent = '● Unterbrochen · Status-Datei (data/status.json) noch nicht vorhanden.';
+  }
+
+  container.prepend(bar);
+}
