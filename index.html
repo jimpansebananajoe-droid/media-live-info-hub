@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meine Mediathek &amp; Live-Info · v44</title>
+  <title>Meine Mediathek &amp; Live-Info · v48</title>
   <style>
     :root {
       font-family: system-ui, -apple-system, Arial, sans-serif;
@@ -265,34 +265,34 @@
       html[data-device="mobile"] .actions .btn,
       html[data-device="mobile"] .actions button { flex: 1 1 auto; justify-content: center; }
     }
-	.btn-odds {
+    .btn-odds {
       background: #1b6b3a;
       border-color: #1b6b3a;
       padding: 7px 10px;
       font-size: .9em;
     }
-	.sync-status {
-	  padding: 8px 12px;
-	  border-radius: 8px;
-	  font-size: 0.9em;
-	  font-weight: 600;
-	  margin-bottom: 12px;
-	}
-	.sync-ok {
-	  background: #1b6b3a22;
-	  border: 1px solid #1b6b3a;
-	  color: #1b6b3a;
-	}
-	.sync-err {
-	  background: #9e2a2b22;
-	  border: 1px solid #9e2a2b;
-	  color: #9e2a2b;
-	}
+    .sync-status {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9em;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .sync-ok {
+      background: #1b6b3a22;
+      border: 1px solid #1b6b3a;
+      color: #1b6b3a;
+    }
+    .sync-err {
+      background: #9e2a2b22;
+      border: 1px solid #9e2a2b;
+      color: #9e2a2b;
+    }
   </style>
 </head>
 <body>
   <h1>
-    Meine Mediathek &amp; Live-Info · v44
+    Meine Mediathek &amp; Live-Info · v48
     <span class="device-pill" id="deviceBadge">Modus: wird erkannt …</span>
   </h1>
   <p class="hint" id="subtitle">Folgen der letzten 30 Tage · Nach Kalenderwoche gruppiert · Uhrzeit aufsteigend</p>
@@ -342,6 +342,10 @@
         <option value="bl3">3. Liga</option>
         <option value="rlno">Regionalliga Nordost</option>
       </select>
+      <label for="fubbesMatchday">Spieltag:</label>
+      <select id="fubbesMatchday" aria-label="Spieltag auswählen">
+        <option value="current">Aktuell</option>
+      </select>
       <input id="fubbesSearch" type="search" placeholder="Verein, Sender oder Tag filtern …" aria-label="Fußball-Spiele filtern">
       <a class="btn" href="https://www.kicker.de/bundesliga/spieltag" target="_blank" rel="noopener noreferrer">1. Liga ↗</a>
       <a class="btn" href="https://www.kicker.de/2-bundesliga/spieltag" target="_blank" rel="noopener noreferrer">2. Liga ↗</a>
@@ -349,7 +353,7 @@
       <a class="btn" href="https://www.kicker.de/regionalliga-nordost/spieltag" target="_blank" rel="noopener noreferrer">RL Nordost ↗</a>
     </div>
     <div id="fubbes-content"></div>
-    <p><small>Lokaler Stand ohne automatischen Server-Abgleich (analog CL / EL / UECL). Für tagesaktuelle Ansetzungen bitte die verlinkten Seiten nutzen.</small></p>
+    <p><small>1. Bundesliga über OpenLigaDB (data/bl1.json &amp; data/bl1-season.json), übrige Ligen als lokaler Platzhalter. Für tagesaktuelle Ansetzungen bitte die verlinkten Seiten nutzen.</small></p>
   </section>
 
   <!-- TAB 5: CL / EL / UECL -->
@@ -1127,48 +1131,158 @@
         }
       ];
 
-	  let fubbesRenderVersion = 0;
+      function formatMatchdayDateRange(matches) {
+        const timestamps = (matches || [])
+          .map(m => Date.parse(m.matchDateTimeLocal || m.matchDateTime || ''))
+          .filter(ts => Number.isFinite(ts))
+          .sort((a, b) => a - b);
+
+        if (!timestamps.length) return '';
+
+        const fmt = ts => new Date(ts).toLocaleDateString('de-DE', {
+          day: '2-digit',
+          month: '2-digit'
+        });
+
+        const first = fmt(timestamps[0]);
+        const last = fmt(timestamps[timestamps.length - 1]);
+        return first === last ? first : `${first}–${last}`;
+      }
+
+      async function populateMatchdaySelect() {
+        const sel = $('fubbesMatchday');
+        if (!sel) return;
+
+        const prevValue = sel.value || 'current';
+        const byDay = new Map();
+
+        try {
+          const res = await fetch('./data/bl1-season.json', { cache: 'no-store' });
+          if (res.ok) {
+            const all = await res.json();
+            if (Array.isArray(all)) {
+              for (const m of all) {
+                const md = Number(m.group?.groupOrderID);
+                if (!md) continue;
+                if (!byDay.has(md)) byDay.set(md, []);
+                byDay.get(md).push(m);
+              }
+            }
+          }
+        } catch {
+          // Fallback auf reine Spieltagsnummern 1–34
+        }
+
+        sel.replaceChildren();
+        const cur = document.createElement('option');
+        cur.value = 'current';
+        cur.textContent = 'Aktuell';
+        sel.append(cur);
+
+        for (let i = 1; i <= 34; i++) {
+          const opt = document.createElement('option');
+          opt.value = String(i);
+          const range = byDay.has(i) ? formatMatchdayDateRange(byDay.get(i)) : '';
+          opt.textContent = range ? `${i}. Spieltag (${range})` : `${i}. Spieltag`;
+          sel.append(opt);
+        }
+
+        if ([...sel.options].some(o => o.value === prevValue)) {
+          sel.value = prevValue;
+        }
+      }
+
+      function formatOpenLigaDate(m) {
+        const raw = m.matchDateTimeLocal || m.matchDateTime || '';
+        if (raw) {
+          const d = new Date(raw);
+          if (!Number.isNaN(d.getTime())) {
+            return d.toLocaleDateString('de-DE', {
+              weekday: 'short',
+              day: '2-digit',
+              month: '2-digit',
+              year: 'numeric'
+            }) + ' · ' + d.toLocaleTimeString('de-DE', {
+              hour: '2-digit',
+              minute: '2-digit'
+            }) + ' Uhr';
+          }
+        }
+        const st = m.group?.groupOrderID ? `${m.group.groupOrderID}. Spieltag · ` : '';
+        return `${st}Termin offen`;
+      }
+
+      async function loadBl1FromRepo(selectedMatchday = 'current') {
+        const mapMatches = matches => matches.map(m => {
+          const t1 = m.team1?.teamName || 'Team 1';
+          const t2 = m.team2?.teamName || 'Team 2';
+          const results = Array.isArray(m.matchResults) ? m.matchResults : [];
+          const finalRes = results.find(x => x.resultOrderID === 2) || results[results.length - 1];
+          const score = finalRes ? ` · ${finalRes.pointsTeam1}:${finalRes.pointsTeam2}` : '';
+          return {
+            date: formatOpenLigaDate(m),
+            teams: `${t1} – ${t2}${score}`,
+            tv: 'OpenLigaDB',
+            highlight: false
+          };
+        });
+
+        try {
+          if (selectedMatchday !== 'current') {
+            const rSeason = await fetch('./data/bl1-season.json', { cache: 'no-store' });
+            if (rSeason.ok) {
+              const all = await rSeason.json();
+              if (Array.isArray(all) && all.length) {
+                const target = Number(selectedMatchday);
+                const filtered = all.filter(m => Number(m.group?.groupOrderID) === target);
+                if (filtered.length) return { matches: mapMatches(filtered), label: `${target}. Spieltag` };
+              }
+            }
+          }
+
+          const rCur = await fetch('./data/bl1.json', { cache: 'no-store' });
+          if (!rCur.ok) return null;
+          const matches = await rCur.json();
+          if (!Array.isArray(matches) || !matches.length) return null;
+          const md = matches[0]?.group?.groupOrderID;
+          return {
+            matches: mapMatches(matches),
+            label: md ? `${md}. Spieltag (Aktuell)` : 'Aktueller Spieltag'
+          };
+        } catch {
+          return null;
+        }
+      }
+
+      let fubbesRenderVersion = 0;
 
       async function renderFubbes() {
         const version = ++fubbesRenderVersion;
         const container = $('fubbes-content');
         const leagueFilter = $('fubbesLeague').value;
+        const matchday = $('fubbesMatchday')?.value || 'current';
         const q = norm($('fubbesSearch').value);
 
-        const bl1RepoMatches = await loadBl1FromRepo();
+        const bl1Data = await loadBl1FromRepo(matchday);
         if (version !== fubbesRenderVersion) return;
 
         container.replaceChildren();
-
-        if (!bl1RepoMatches) {
+        if (!bl1Data) {
           container.append(
-            el(
-              'div',
-              'Hinweis: Für 1.–3. Liga und Regionalliga Nordost sind hier keine Live-Spielpläne hinterlegt – nutze für aktuelle Ansetzungen die Links oben.',
-              'warn-box'
-            )
+            el('div', 'Hinweis: Für 1.–3. Liga und Regionalliga Nordost sind hier keine Live-Spielpläne hinterlegt – nutze für aktuelle Ansetzungen die Links oben.', 'warn-box')
           );
         }
 
-        const blocks = fubbesData.map(block => {
-          if (block.id !== 'bl1' || !bl1RepoMatches) return block;
-          return {
-            ...block,
-            league: `1. Bundesliga · Auto-Sync (OpenLigaDB, ${bl1RepoMatches.length} Partien)`,
-            matches: bl1RepoMatches
-          };
-        });
+        const blocks = fubbesData.map(block => block.id === 'bl1' && bl1Data
+          ? { ...block, league: `1. Bundesliga · ${bl1Data.label} (${bl1Data.matches.length} Partien)`, matches: bl1Data.matches }
+          : block
+        );
 
         for (const block of blocks) {
           if (leagueFilter !== 'all' && block.id !== leagueFilter) continue;
-
-          const list = block.matches.filter(m =>
-            !q || norm(`${block.league} ${m.teams} ${m.tv} ${m.date}`).includes(q)
-          );
-
+          const list = block.matches.filter(m => !q || norm(`${block.league} ${m.teams} ${m.tv} ${m.date}`).includes(q));
           const card = el('section', undefined, 'card');
           card.append(el('h2', block.league));
-
           if (!list.length) {
             card.append(el('p', 'Keine passenden Einträge für den aktuellen Filter.'));
           } else {
@@ -1181,7 +1295,6 @@
               details.append(strong);
               details.append(el('div', m.date, 'meta'));
               row.append(details);
-
               const actions = el('div', undefined, 'actions');
               actions.append(el('span', '📺 ' + m.tv, 'badge badge-tv'));
               row.append(actions);
@@ -1190,7 +1303,6 @@
           }
           container.append(card);
         }
-
         await loadSyncStatus('fubbes-content');
       }
 
@@ -1203,7 +1315,6 @@
         {
           comp: 'UEFA Champions League · 7. Spieltag (Ligaphase)',
           matches: [
-            // Dienstag, 19.01.2027
             { date: 'Di., 19.01.2027 · 18:45 Uhr', teams: 'Galatasaray Istanbul – Feyenoord Rotterdam', tv: 'DAZN', de: false },
             { date: 'Di., 19.01.2027 · 18:45 Uhr', teams: 'FK Bodø/Glimt – Atlético Madrid', tv: 'DAZN', de: false },
             { date: 'Di., 19.01.2027 · 21:00 Uhr', teams: 'Aston Villa – Borussia Dortmund', tv: 'Amazon Prime Video', de: true },
@@ -1213,7 +1324,6 @@
             { date: 'Di., 19.01.2027 · 21:00 Uhr', teams: 'FC Porto – Slavia Prag', tv: 'DAZN', de: false },
             { date: 'Di., 19.01.2027 · 21:00 Uhr', teams: 'LOSC Lille – ŠK Slovan Bratislava', tv: 'DAZN', de: false },
             { date: 'Di., 19.01.2027 · 21:00 Uhr', teams: 'AEK Athen – AS Rom', tv: 'DAZN', de: false },
-            // Mittwoch, 20.01.2027
             { date: 'Mi., 20.01.2027 · 18:45 Uhr', teams: 'Sabah FK – SSC Neapel', tv: 'DAZN', de: false },
             { date: 'Mi., 20.01.2027 · 18:45 Uhr', teams: 'Fenerbahçe Istanbul – FC Villarreal', tv: 'DAZN', de: false },
             { date: 'Mi., 20.01.2027 · 21:00 Uhr', teams: 'Manchester United – FC Bayern München', tv: 'DAZN', de: true },
@@ -1228,7 +1338,6 @@
         {
           comp: 'UEFA Europa League · 7. Spieltag (Ligaphase)',
           matches: [
-            // Donnerstag, 21.01.2027 – 18:45 Uhr
             { date: 'Do., 21.01.2027 · 18:45 Uhr', teams: 'Olympiakos Piräus – TSG 1899 Hoffenheim', tv: 'RTL / RTL+', de: true },
             { date: 'Do., 21.01.2027 · 18:45 Uhr', teams: 'SK Sturm Graz – OFI Kreta', tv: 'RTL+', de: false },
             { date: 'Do., 21.01.2027 · 18:45 Uhr', teams: 'FC Ararat-Armenia – NK Celje', tv: 'RTL+', de: false },
@@ -1238,7 +1347,6 @@
             { date: 'Do., 21.01.2027 · 18:45 Uhr', teams: 'Lillestrøm SK – AFC Bournemouth', tv: 'RTL+', de: false },
             { date: 'Do., 21.01.2027 · 18:45 Uhr', teams: 'NEC Nijmegen – Benfica Lissabon', tv: 'RTL+', de: false },
             { date: 'Do., 21.01.2027 · 18:45 Uhr', teams: 'Ferencváros Budapest – Juventus Turin', tv: 'RTL+', de: false },
-            // Donnerstag, 21.01.2027 – 21:00 Uhr
             { date: 'Do., 21.01.2027 · 21:00 Uhr', teams: 'Bayer 04 Leverkusen – FC Red Bull Salzburg', tv: 'RTL / NITRO / RTL+', de: true },
             { date: 'Do., 21.01.2027 · 21:00 Uhr', teams: 'RSC Anderlecht – AFC Sunderland', tv: 'RTL+', de: false },
             { date: 'Do., 21.01.2027 · 21:00 Uhr', teams: 'Lech Posen – SC União Torreense', tv: 'RTL+', de: false },
@@ -1250,7 +1358,7 @@
             { date: 'Do., 21.01.2027 · 21:00 Uhr', teams: 'AZ Alkmaar – Dinamo Zagreb', tv: 'RTL+', de: false }
           ]
         },
-		{
+        {
           comp: 'UEFA Conference League · K.-o.-Phase 2027',
           matches: [
             { date: 'Do., 11.03. & 18.03.2027 · 18:45 / 21:00 Uhr', teams: 'Achtelfinale: SC Freiburg – Sieger Play-offs', tv: 'RTL / NITRO / RTL+ / Sky Sport', de: true },
@@ -1263,9 +1371,9 @@
         const container = $('uefa-content');
         container.replaceChildren();
         const q = norm($('uefaSearch').value);
-		$('toggleUefaDe').textContent = onlyGermanUefa
-		  ? 'Filter: Nur deutsche Teams ⇄ Alle Spiele'
-		  : 'Filter: Alle Spiele ⇄ Nur deutsche Teams';
+        $('toggleUefaDe').textContent = onlyGermanUefa
+          ? 'Filter: Nur deutsche Teams ⇄ Alle Spiele'
+          : 'Filter: Alle Spiele ⇄ Nur deutsche Teams';
 
         if (Date.now() > Date.parse('2027-03-20T00:00:00Z')) {
           container.append(el('div', 'Hinweis: Der hinterlegte v36-Spielplan liegt in der Vergangenheit. Bitte die externen UEFA-Links nutzen.', 'warn-box'));
@@ -1458,6 +1566,40 @@
       }
 
       // =========================================================
+      // SYNC STATUS
+      // =========================================================
+      async function loadSyncStatus(targetContainerId) {
+        const container = document.getElementById(targetContainerId);
+        if (!container) return;
+
+        const old = container.querySelector('.sync-status');
+        if (old) old.remove();
+
+        const bar = document.createElement('div');
+        bar.className = 'sync-status';
+
+        try {
+          const r = await fetch('./data/status.json', { cache: 'no-store' });
+          if (!r.ok) throw Error('HTTP ' + r.status);
+          const s = await r.json();
+
+          const dateStr = s.updatedAt ? new Date(s.updatedAt).toLocaleString('de-DE') : 'unbekannt';
+          if (s.status === 'ok') {
+            bar.classList.add('sync-ok');
+            bar.textContent = `● OK · Auto-Update aktiv (Letzter Lauf: ${dateStr})`;
+          } else {
+            bar.classList.add('sync-err');
+            bar.textContent = `● Unterbrochen · ${s.message || 'Abruf fehlgeschlagen'} (Stand: ${dateStr})`;
+          }
+        } catch {
+          bar.classList.add('sync-err');
+          bar.textContent = '● Unterbrochen · Status-Datei (data/status.json) nicht lesbar.';
+        }
+
+        container.prepend(bar);
+      }
+
+      // =========================================================
       // TAB-STEUERUNG & EVENTS
       // =========================================================
       function switchTab(tab) {
@@ -1482,7 +1624,7 @@
           renderMonitoring();
         } else if (tab === 'fubbes') {
           $('subtitle').textContent = '1. / 2. / 3. Bundesliga & Regionalliga Nordost · Liga-Auswahl, Filter & Links';
-          renderFubbes();
+          populateMatchdaySelect().then(renderFubbes);
         } else if (tab === 'uefa') {
           $('subtitle').textContent = 'UEFA Champions League, Europa League & Conference League · Kombi (Filter + Links)';
           renderUefa();
@@ -1518,6 +1660,7 @@
       });
 
       $('fubbesLeague').addEventListener('change', renderFubbes);
+      $('fubbesMatchday')?.addEventListener('change', renderFubbes);
       $('fubbesSearch').addEventListener('input', renderFubbes);
 
       $('toggleUefaDe').addEventListener('click', () => {
@@ -1532,62 +1675,6 @@
         if (fuelLoaded) renderFuelStations();
       });
 
-	async function loadSyncStatus(targetContainerId) {
-	  const container = document.getElementById(targetContainerId);
-	  if (!container) return;
-
-	  const old = container.querySelector('.sync-status');
-	  if (old) old.remove();
-
-	  const bar = document.createElement('div');
-	  bar.className = 'sync-status';
-
-	  try {
-		const r = await fetch('./data/status.json', { cache: 'no-store' });
-		if (!r.ok) throw Error('HTTP ' + r.status);
-		const s = await r.json();
-
-		const dateStr = s.updatedAt ? new Date(s.updatedAt).toLocaleString('de-DE') : 'unbekannt';
-		if (s.status === 'ok') {
-		  bar.classList.add('sync-ok');
-		  bar.textContent = `● OK · Auto-Update aktiv (Letzter Lauf: ${dateStr})`;
-		} else {
-		  bar.classList.add('sync-err');
-		  bar.textContent = `● Unterbrochen · ${s.message || 'Abruf fehlgeschlagen'} (Stand: ${dateStr})`;
-		}
-	  } catch {
-		bar.classList.add('sync-err');
-		bar.textContent = '● Unterbrochen · Status-Datei (data/status.json) nicht lesbar.';
-	  }
-
-	  container.prepend(bar);
-	}
-	
-	async function loadBl1FromRepo() {
-	  try {
-		const r = await fetch('./data/bl1.json', { cache: 'no-store' });
-		if (!r.ok) return null;
-		const matches = await r.json();
-		if (!Array.isArray(matches) || !matches.length) return null;
-
-		return matches.map(m => {
-		  const t1 = m.team1?.teamName || 'Team 1';
-		  const t2 = m.team2?.teamName || 'Team 2';
-		  const dt = m.matchDateTimeLocal ? new Date(m.matchDateTimeLocal).toLocaleString('de-DE') : 'Termin offen';
-		  const results = Array.isArray(m.matchResults) ? m.matchResults : [];
-		  const finalRes = results.find(x => x.resultOrderID === 2) || results[results.length - 1];
-		  const score = finalRes ? ` · ${finalRes.pointsTeam1}:${finalRes.pointsTeam2}` : '';
-		  return {
-			date: dt,
-			teams: `${t1} – ${t2}${score}`,
-			tv: 'OpenLigaDB',
-			highlight: false
-		  };
-		});
-	  } catch {
-		return null;
-	  }
-	}
       // Initialer Start
       loadMediathek();
     })();
