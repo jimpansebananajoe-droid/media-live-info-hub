@@ -3,8 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meine Mediathek &amp; Live-Info · v51</title>
-  <style>
+  <title>Meine Mediathek &amp; Live-Info * </title>
+  <script>
+    const APP_VERSION = 'v52'; // <-- Nur noch hier ganz oben anpassen!
+    document.title = `Meine Mediathek & Live-Info * ${APP_VERSION}`;
+    document.addEventListener('DOMContentLoaded', () => {
+      const versionEl = document.getElementById('appVersion');
+      if (versionEl) versionEl.textContent = APP_VERSION;
+    });
+  </script>
     :root {
       font-family: system-ui, -apple-system, Arial, sans-serif;
       color-scheme: light dark;
@@ -291,8 +298,8 @@
   </style>
 </head>
 <body>
-  <h1>
-    Meine Mediathek &amp; Live-Info · v51
+<h1>
+    Meine Mediathek &amp; Live-Info * <span id="appVersion"></span>
     <span class="device-pill" id="deviceBadge">Modus: wird erkannt …</span>
   </h1>
   <p class="hint" id="subtitle">Folgen der letzten 30 Tage · Nach Kalenderwoche gruppiert · Uhrzeit aufsteigend</p>
@@ -353,7 +360,7 @@
       <a class="btn" href="https://www.kicker.de/regionalliga-nordost/spieltag" target="_blank" rel="noopener noreferrer">RL Nordost ↗</a>
     </div>
     <div id="fubbes-content"></div>
-    <p><small>1. Bundesliga über OpenLigaDB (data/bl1.json &amp; data/bl1-season.json), übrige Ligen als lokaler Platzhalter. Für tagesaktuelle Ansetzungen bitte die verlinkten Seiten nutzen.</small></p>
+    <p><small>1.–3. Liga über OpenLigaDB (data/bl1*.json, data/bl2*.json, data/bl3*.json), Regionalliga Nordost als lokaler Platzhalter. Für tagesaktuelle Ansetzungen bitte die verlinkten Seiten nutzen.</small></p>
   </section>
 
   <!-- TAB 5: CL / EL / UECL -->
@@ -605,8 +612,8 @@
               timeRule: 'all',
               queries: ['WISO'],
               match: (item, text, ch) => ch.includes('zdf') && text.includes('wiso') && (item.duration == null || Number(item.duration) >= 1500)
-            }
-{
+            },
+			{
               name: 'FAKT',
               channel: 'ARD',
               ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
@@ -633,6 +640,43 @@
               match: (item, text, ch) => {
                 const matchesShow = text.includes('fakt ist') || norm(item.topic).includes('fakt ist');
                 return matchesShow && (!ch || ch.includes('mdr') || ch.includes('ard'));
+              }
+            },
+{
+              name: 'Sportschau',
+              channel: 'ARD',
+              ruleInfo: 'Samstags ab 18:00 Uhr · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: [
+                { query: 'Sportschau', fields: ['topic'], channel: 'ARD' },
+                'Sportschau'
+              ],
+              match: (item, text, ch) => {
+                const d = new Date(dateOf(item));
+                const isSaturday = d.getDay() === 6; // 6 = Samstag
+                const isFrom18 = d.getHours() >= 18;
+                const isArd = !ch || ch.includes('ard') || ch.includes('daserste') || ch.includes('sportschau');
+                const matchesShow = text.includes('sportschau') || norm(item.topic).includes('sportschau');
+                return isSaturday && isFrom18 && isArd && matchesShow;
+              }
+            },
+            {
+              name: 'das aktuelle sportstudio',
+              channel: 'ZDF',
+              ruleInfo: 'Samstags 21:45–23:30 Uhr · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: [
+                { query: 'sportstudio', fields: ['topic'], channel: 'ZDF' },
+                'das aktuelle sportstudio'
+              ],
+              match: (item, text, ch) => {
+                const d = new Date(dateOf(item));
+                const isSaturday = d.getDay() === 6; // 6 = Samstag
+                const minutes = d.getHours() * 60 + d.getMinutes();
+                const inWindow = minutes >= (21 * 60 + 45) && minutes <= (23 * 60 + 30);
+                const isZdf = !ch || ch.includes('zdf');
+                const matchesShow = text.includes('sportstudio') || norm(item.topic).includes('sportstudio');
+                return isSaturday && inWindow && isZdf && matchesShow;
               }
             }
           ]
