@@ -3,7 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meine Mediathek &amp; Live-Info · v50</title>
+  <title>Meine Mediathek &amp; Live-Info</title>
+  <script>
+    const APP_VERSION = 'v52'; // <-- Nur noch hier ganz oben anpassen!
+    document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
+    document.addEventListener('DOMContentLoaded', () => {
+      const versionEl = document.getElementById('appVersion');
+      if (versionEl) versionEl.textContent = APP_VERSION;
+    });
+  </script>
   <style>
     :root {
       font-family: system-ui, -apple-system, Arial, sans-serif;
@@ -291,8 +299,8 @@
   </style>
 </head>
 <body>
-  <h1>
-    Meine Mediathek &amp; Live-Info · v50
+<h1>
+    Meine Mediathek &amp; Live-Info · <span id="appVersion"></span>
     <span class="device-pill" id="deviceBadge">Modus: wird erkannt …</span>
   </h1>
   <p class="hint" id="subtitle">Folgen der letzten 30 Tage · Nach Kalenderwoche gruppiert · Uhrzeit aufsteigend</p>
@@ -353,7 +361,7 @@
       <a class="btn" href="https://www.kicker.de/regionalliga-nordost/spieltag" target="_blank" rel="noopener noreferrer">RL Nordost ↗</a>
     </div>
     <div id="fubbes-content"></div>
-    <p><small>1. Bundesliga über OpenLigaDB (data/bl1.json &amp; data/bl1-season.json), übrige Ligen als lokaler Platzhalter. Für tagesaktuelle Ansetzungen bitte die verlinkten Seiten nutzen.</small></p>
+    <p><small>1.–3. Liga über OpenLigaDB (data/bl1*.json, data/bl2*.json, data/bl3*.json), Regionalliga Nordost als lokaler Platzhalter. Für tagesaktuelle Ansetzungen bitte die verlinkten Seiten nutzen.</small></p>
   </section>
 
   <!-- TAB 5: CL / EL / UECL -->
@@ -605,6 +613,72 @@
               timeRule: 'all',
               queries: ['WISO'],
               match: (item, text, ch) => ch.includes('zdf') && text.includes('wiso') && (item.duration == null || Number(item.duration) >= 1500)
+            },
+			{
+              name: 'FAKT',
+              channel: 'ARD',
+              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: [
+                { query: 'FAKT', fields: ['topic'], channel: 'ARD' },
+                'FAKT'
+              ],
+              match: (item, text, ch) => {
+                const topic = norm(item.topic);
+                const matchesShow = topic === 'fakt' || topic.startsWith('fakt ') || /\bfakt\b/.test(text);
+                return matchesShow && !text.includes('fakt ist') && (!ch || ch.includes('ard') || ch.includes('mdr') || ch.includes('rbb') || ch.includes('daserste'));
+              }
+            },
+            {
+              name: 'fakt ist!',
+              channel: 'MDR',
+              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: [
+                { query: 'fakt ist', fields: ['topic'], channel: 'MDR' },
+                'fakt ist!'
+              ],
+              match: (item, text, ch) => {
+                const matchesShow = text.includes('fakt ist') || norm(item.topic).includes('fakt ist');
+                return matchesShow && (!ch || ch.includes('mdr') || ch.includes('ard'));
+              }
+            },
+{
+              name: 'Sportschau',
+              channel: 'ARD',
+              ruleInfo: 'Samstags ab 18:00 Uhr · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: [
+                { query: 'Sportschau', fields: ['topic'], channel: 'ARD' },
+                'Sportschau'
+              ],
+              match: (item, text, ch) => {
+                const d = new Date(dateOf(item));
+                const isSaturday = d.getDay() === 6; // 6 = Samstag
+                const isFrom18 = d.getHours() >= 18;
+                const isArd = !ch || ch.includes('ard') || ch.includes('daserste') || ch.includes('sportschau');
+                const matchesShow = text.includes('sportschau') || norm(item.topic).includes('sportschau');
+                return isSaturday && isFrom18 && isArd && matchesShow;
+              }
+            },
+            {
+              name: 'das aktuelle sportstudio',
+              channel: 'ZDF',
+              ruleInfo: 'Samstags 21:45–23:30 Uhr · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: [
+                { query: 'sportstudio', fields: ['topic'], channel: 'ZDF' },
+                'das aktuelle sportstudio'
+              ],
+              match: (item, text, ch) => {
+                const d = new Date(dateOf(item));
+                const isSaturday = d.getDay() === 6; // 6 = Samstag
+                const minutes = d.getHours() * 60 + d.getMinutes();
+                const inWindow = minutes >= (21 * 60 + 45) && minutes <= (23 * 60 + 30);
+                const isZdf = !ch || ch.includes('zdf');
+                const matchesShow = text.includes('sportstudio') || norm(item.topic).includes('sportstudio');
+                return isSaturday && inWindow && isZdf && matchesShow;
+              }
             }
           ]
         },
@@ -1149,82 +1223,111 @@
         return first === last ? first : `${first}–${last}`;
       }
 
-      let seasonCache = null;
-      let seasonLoadedOnce = false;
+const LEAGUE_META = {
+        bl1: { name: '1. Bundesliga', maxMatchdays: 34 },
+        bl2: { name: '2. Bundesliga', maxMatchdays: 34 },
+        bl3: { name: '3. Liga', maxMatchdays: 38 }
+      };
+
+      const seasonCache = new Map();
+      const currentCache = new Map();
 
       function getMatchdayId(m) {
         return Number(m?.group?.groupOrderID ?? m?.groupOrderID ?? m?.GroupOrderID ?? 0) || 0;
       }
 
-      async function getSeasonMatches() {
-        if (seasonLoadedOnce) return seasonCache;
-        seasonLoadedOnce = true;
+      async function getSeasonMatches(league) {
+        if (!LEAGUE_META[league]) return null;
+        if (seasonCache.has(league)) return seasonCache.get(league);
+
+        let result = null;
         try {
-          const res = await fetch('./data/bl1-season.json', { cache: 'no-store' });
+          const res = await fetch(`./data/${league}-season.json`, { cache: 'no-store' });
           if (res.ok) {
             const all = await res.json();
-            if (Array.isArray(all) && all.length) {
-              seasonCache = all;
-              return seasonCache;
-            }
+            if (Array.isArray(all) && all.length) result = all;
           }
         } catch {
-          // Fallback auf direkte OpenLigaDB-API
+          // Fallback auf OpenLigaDB-API
         }
 
+        if (!result) {
+          try {
+            const resApi = await fetchWithTimeout(`https://api.openligadb.de/getmatchdata/${league}/2026`, {}, 12000);
+            if (resApi.ok) {
+              const allApi = await resApi.json();
+              if (Array.isArray(allApi) && allApi.length) result = allApi;
+            }
+          } catch {
+            // Fallback fehlgeschlagen
+          }
+        }
+
+        seasonCache.set(league, result);
+        return result;
+      }
+
+      async function getCurrentMatches(league) {
+        if (!LEAGUE_META[league]) return null;
+        if (currentCache.has(league)) return currentCache.get(league);
+
+        let result = null;
         try {
-          const resApi = await fetchWithTimeout('https://api.openligadb.de/getmatchdata/bl1/2026', {}, 12000);
-          if (resApi.ok) {
-            const allApi = await resApi.json();
-            if (Array.isArray(allApi) && allApi.length) {
-              seasonCache = allApi;
-              return seasonCache;
-            }
+          const rCur = await fetch(`./data/${league}.json`, { cache: 'no-store' });
+          if (rCur.ok) {
+            const matches = await rCur.json();
+            if (Array.isArray(matches) && matches.length) result = matches;
           }
         } catch {
-          // Fallback fehlgeschlagen
+          // Kein stiller Fallback auf andere Ligen
         }
 
-        return null;
+        currentCache.set(league, result);
+        return result;
       }
 
       async function populateMatchdaySelect() {
         const sel = $('fubbesMatchday');
+        const leagueFilter = $('fubbesLeague')?.value || 'all';
         if (!sel) return;
 
         const prevValue = sel.value || 'current';
+        const showDates = Boolean(LEAGUE_META[leagueFilter]);
+        const maxDays = showDates ? LEAGUE_META[leagueFilter].maxMatchdays : 38;
         const byDay = new Map();
-        const all = await getSeasonMatches();
 
-        if (Array.isArray(all)) {
-          for (const m of all) {
-            const md = getMatchdayId(m);
-            if (!md) continue;
-            if (!byDay.has(md)) byDay.set(md, []);
-            byDay.get(md).push(m);
+        if (showDates) {
+          const all = await getSeasonMatches(leagueFilter);
+          if (Array.isArray(all)) {
+            for (const m of all) {
+              const md = getMatchdayId(m);
+              if (!md) continue;
+              if (!byDay.has(md)) byDay.set(md, []);
+              byDay.get(md).push(m);
+            }
           }
         }
 
         sel.replaceChildren();
         const cur = document.createElement('option');
         cur.value = 'current';
-        cur.textContent = 'Aktuell (bl1.json)';
+        cur.textContent = showDates ? `Aktuell (${leagueFilter}.json)` : 'Aktuell (alle Ligen)';
         sel.append(cur);
 
-        for (let i = 1; i <= 34; i++) {
+        for (let i = 1; i <= maxDays; i++) {
           const opt = document.createElement('option');
           opt.value = String(i);
-          const range = byDay.has(i) ? formatMatchdayDateRange(byDay.get(i)) : '';
-          opt.textContent = range ? `${i}. Spieltag (${range})` : `${i}. Spieltag`;
-          if (byDay.size > 0 && !byDay.has(i)) {
-            opt.textContent += ' · keine Daten';
+          if (showDates) {
+            const range = byDay.has(i) ? formatMatchdayDateRange(byDay.get(i)) : '';
+            opt.textContent = range ? `${i}. Spieltag (${range})` : `${i}. Spieltag`;
+            if (byDay.size > 0 && !byDay.has(i)) opt.textContent += ' · keine Daten';
+          } else {
+            opt.textContent = `${i}. Spieltag`;
           }
           sel.append(opt);
         }
 
-        if ([...sel.options].some(o => o.value === prevValue)) {
-          sel.value = prevValue;
-        }
+        sel.value = [...sel.options].some(o => o.value === prevValue) ? prevValue : 'current';
       }
 
       function formatOpenLigaDate(m) {
@@ -1233,71 +1336,42 @@
           const d = new Date(raw);
           if (!Number.isNaN(d.getTime())) {
             return d.toLocaleDateString('de-DE', {
-              weekday: 'short',
-              day: '2-digit',
-              month: '2-digit',
-              year: 'numeric'
-            }) + ' · ' + d.toLocaleTimeString('de-DE', {
-              hour: '2-digit',
-              minute: '2-digit'
-            }) + ' Uhr';
+              weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric'
+            }) + ' · ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
           }
         }
         const md = getMatchdayId(m);
-        const st = md ? `${md}. Spieltag · ` : '';
-        return `${st}Termin offen`;
+        return `${md ? `${md}. Spieltag · ` : ''}Termin offen`;
       }
 
-      async function loadBl1FromRepo(selectedMatchday = 'current') {
+      async function loadLeagueFromRepo(league, selectedMatchday = 'current') {
+        const meta = LEAGUE_META[league];
+        if (!meta) return null;
+
         const mapMatches = matches => matches.map(m => {
           const t1 = m.team1?.teamName || 'Team 1';
           const t2 = m.team2?.teamName || 'Team 2';
           const results = Array.isArray(m.matchResults) ? m.matchResults : [];
           const finalRes = results.find(x => x.resultOrderID === 2) || results[results.length - 1];
           const score = finalRes ? ` · ${finalRes.pointsTeam1}:${finalRes.pointsTeam2}` : '';
-          return {
-            date: formatOpenLigaDate(m),
-            teams: `${t1} – ${t2}${score}`,
-            tv: 'OpenLigaDB',
-            highlight: false
-          };
+          return { date: formatOpenLigaDate(m), teams: `${t1} – ${t2}${score}`, tv: 'OpenLigaDB', highlight: false };
         });
 
         if (selectedMatchday !== 'current') {
           const target = Number(selectedMatchday);
-          const all = await getSeasonMatches();
+          const all = await getSeasonMatches(league);
           if (Array.isArray(all)) {
             const filtered = all.filter(m => getMatchdayId(m) === target);
-            if (filtered.length) {
-              return { matches: mapMatches(filtered), label: `${target}. Spieltag`, notice: '' };
-            }
-            return {
-              matches: [],
-              label: `${target}. Spieltag`,
-              notice: `Für den ${target}. Spieltag sind in data/bl1-season.json keine Partien enthalten.`
-            };
+            if (filtered.length) return { matches: mapMatches(filtered), label: `${target}. Spieltag`, notice: '' };
+            return { matches: [], label: `${target}. Spieltag`, notice: `Für den ${target}. Spieltag sind in data/${league}-season.json keine Partien enthalten.` };
           }
-          return {
-            matches: [],
-            label: `${target}. Spieltag`,
-            notice: `Spieltag-Umschaltung nicht möglich: data/bl1-season.json konnte nicht geladen werden (Fallback auf data/bl1.json ist deaktiviert, damit nicht fälschlich der aktuelle Spieltag angezeigt wird).`
-          };
+          return { matches: [], label: `${target}. Spieltag`, notice: `Spieltag-Umschaltung für ${meta.name} nicht möglich: data/${league}-season.json konnte nicht geladen werden.` };
         }
 
-        try {
-          const rCur = await fetch('./data/bl1.json', { cache: 'no-store' });
-          if (!rCur.ok) return null;
-          const matches = await rCur.json();
-          if (!Array.isArray(matches) || !matches.length) return null;
-          const md = getMatchdayId(matches[0]);
-          return {
-            matches: mapMatches(matches),
-            label: md ? `${md}. Spieltag (Aktuell)` : 'Aktueller Spieltag',
-            notice: ''
-          };
-        } catch {
-          return null;
-        }
+        const matches = await getCurrentMatches(league);
+        if (!Array.isArray(matches) || !matches.length) return null;
+        const md = getMatchdayId(matches[0]);
+        return { matches: mapMatches(matches), label: md ? `${md}. Spieltag (Aktuell)` : 'Aktueller Spieltag', notice: '' };
       }
 
       let fubbesRenderVersion = 0;
@@ -1309,22 +1383,33 @@
         const matchday = $('fubbesMatchday')?.value || 'current';
         const q = norm($('fubbesSearch').value);
 
-        const bl1Data = await loadBl1FromRepo(matchday);
+        const targetLeagues = leagueFilter === 'all' ? ['bl1', 'bl2', 'bl3'] : [leagueFilter];
+        const loadedMap = new Map();
+
+        await Promise.all(targetLeagues.map(async lg => {
+          if (!LEAGUE_META[lg]) return;
+          loadedMap.set(lg, await loadLeagueFromRepo(lg, matchday));
+        }));
+
         if (version !== fubbesRenderVersion) return;
 
         container.replaceChildren();
-        if (!bl1Data) {
-          container.append(
-            el('div', 'Hinweis: Für 1.–3. Liga und Regionalliga Nordost sind hier keine Live-Spielpläne hinterlegt – nutze für aktuelle Ansetzungen die Links oben.', 'warn-box')
-          );
-        } else if (bl1Data.notice) {
-          container.append(el('div', bl1Data.notice, 'warn-box'));
+        const notices = [];
+        for (const [lg, data] of loadedMap.entries()) {
+          if (!data && leagueFilter !== 'all') {
+            notices.push(`Hinweis: Für ${LEAGUE_META[lg].name} ist aktuell keine Live-Datei (data/${lg}.json) hinterlegt.`);
+          } else if (data?.notice) {
+            notices.push(data.notice);
+          }
         }
+        if (notices.length) container.append(el('div', notices.join(' '), 'warn-box'));
 
-        const blocks = fubbesData.map(block => block.id === 'bl1' && bl1Data
-          ? { ...block, league: `1. Bundesliga · ${bl1Data.label} (${bl1Data.matches.length} Partien)`, matches: bl1Data.matches }
-          : block
-        );
+        const blocks = fubbesData.map(block => {
+          const lgData = loadedMap.get(block.id);
+          if (!lgData) return block;
+          const meta = LEAGUE_META[block.id];
+          return { ...block, league: `${meta.name} · ${lgData.label} (${lgData.matches.length} Partien)`, matches: lgData.matches };
+        });
 
         for (const block of blocks) {
           if (leagueFilter !== 'all' && block.id !== leagueFilter) continue;
@@ -1707,7 +1792,7 @@
         updateButtons();
       });
 
-      $('fubbesLeague').addEventListener('change', renderFubbes);
+      $('fubbesLeague').addEventListener('change', () => populateMatchdaySelect().then(renderFubbes));
       $('fubbesMatchday')?.addEventListener('change', renderFubbes);
       $('fubbesSearch').addEventListener('input', renderFubbes);
 
