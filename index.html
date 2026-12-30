@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meine Mediathek &amp; Live-Info * </title>
+  <title>Meine Mediathek &amp; Live-Info</title>
   <script>
     const APP_VERSION = 'v52'; // <-- Nur noch hier ganz oben anpassen!
-    document.title = `Meine Mediathek & Live-Info * ${APP_VERSION}`;
+    document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
       if (versionEl) versionEl.textContent = APP_VERSION;
     });
   </script>
+  <style>
     :root {
       font-family: system-ui, -apple-system, Arial, sans-serif;
       color-scheme: light dark;
@@ -299,7 +300,7 @@
 </head>
 <body>
 <h1>
-    Meine Mediathek &amp; Live-Info * <span id="appVersion"></span>
+    Meine Mediathek &amp; Live-Info · <span id="appVersion"></span>
     <span class="device-pill" id="deviceBadge">Modus: wird erkannt …</span>
   </h1>
   <p class="hint" id="subtitle">Folgen der letzten 30 Tage · Nach Kalenderwoche gruppiert · Uhrzeit aufsteigend</p>
