@@ -1,0 +1,688 @@
+﻿{
+    "value":  [
+                  {
+                      "matchID":  86388,
+                      "matchDateTime":  "2026-12-12T13:00:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  5991,
+                      "leagueName":  "NOFV Regionalliga NordOst",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "rlno",
+                      "matchDateTimeUTC":  "2026-12-12T12:00:00Z",
+                      "group":  {
+                                    "groupName":  "20. Spieltag",
+                                    "groupOrderID":  20,
+                                    "groupID":  53158
+                                },
+                      "team1":  {
+                                    "teamId":  8788,
+                                    "teamName":  "Tasmania Berlin",
+                                    "shortName":  "Tasmania",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Tasmania_Berlin_Logo.svg/250px-Tasmania_Berlin_Logo.svg.png?utm_source=de.wikipedia.org\u0026utm_campaign=parser\u0026utm_content=thumbnail",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "team2":  {
+                                    "teamId":  2111,
+                                    "teamName":  "Rot-Weiß Erfurt",
+                                    "shortName":  "Erfurt",
+                                    "teamIconUrl":  "https://derivates.kicker.de/image/fetch/f_webp/w_120%2Ch_120%2Cc_fit%2Cq_auto:best/https://mediadb.kicker.de/2018/fussball/vereine/xxl/61_20170721536.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "lastUpdateDateTime":  "2026-08-22T13:56:12.173",
+                      "matchIsFinished":  false,
+                      "matchResults":  [
+
+                                       ],
+                      "goals":  [
+
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  },
+                  {
+                      "matchID":  86381,
+                      "matchDateTime":  "2026-12-12T13:00:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  5991,
+                      "leagueName":  "NOFV Regionalliga NordOst",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "rlno",
+                      "matchDateTimeUTC":  "2026-12-12T12:00:00Z",
+                      "group":  {
+                                    "groupName":  "20. Spieltag",
+                                    "groupOrderID":  20,
+                                    "groupID":  53158
+                                },
+                      "team1":  {
+                                    "teamId":  208,
+                                    "teamName":  "Hallescher FC",
+                                    "shortName":  "Halle",
+                                    "teamIconUrl":  "https://derivates.kicker.de/image/fetch/f_webp/w_120%2Ch_120%2Cc_fit%2Cq_auto:best/https://mediadb.kicker.de/2018/fussball/vereine/xxl/4440_20170721710.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "team2":  {
+                                    "teamId":  4599,
+                                    "teamName":  "BSG Chemie Leipzig",
+                                    "shortName":  "Chemie Leipzig",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/0/0b/BSG_Chemie_Leipzig_1997.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "lastUpdateDateTime":  "2026-12-12T18:14:26.027",
+                      "matchIsFinished":  true,
+                      "matchResults":  [
+                                           {
+                                               "resultID":  132770,
+                                               "resultName":  "Halbzeit",
+                                               "pointsTeam1":  0,
+                                               "pointsTeam2":  0,
+                                               "resultOrderID":  1,
+                                               "resultTypeID":  1,
+                                               "resultTypeKind":  "HalfTime",
+                                               "resultDescription":  "Ergebnis nach Ende der ersten Halbzeit"
+                                           },
+                                           {
+                                               "resultID":  132771,
+                                               "resultName":  "Endergebnis",
+                                               "pointsTeam1":  1,
+                                               "pointsTeam2":  0,
+                                               "resultOrderID":  2,
+                                               "resultTypeID":  2,
+                                               "resultTypeKind":  "After90Minutes",
+                                               "resultDescription":  "Ergebnis nach Ende der offiziellen Spielzeit"
+                                           }
+                                       ],
+                      "goals":  [
+                                    {
+                                        "goalID":  155653,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  72,
+                                        "goalGetterID":  0,
+                                        "goalGetterName":  "",
+                                        "scoringTeamId":  208,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    }
+                                ],
+                      "location":  {
+                                       "locationID":  1535,
+                                       "locationCity":  "Halle",
+                                       "locationStadium":  "Leuna Chemie Stadion"
+                                   },
+                      "numberOfViewers":  null
+                  },
+                  {
+                      "matchID":  86382,
+                      "matchDateTime":  "2026-12-12T13:00:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  5991,
+                      "leagueName":  "NOFV Regionalliga NordOst",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "rlno",
+                      "matchDateTimeUTC":  "2026-12-12T12:00:00Z",
+                      "group":  {
+                                    "groupName":  "20. Spieltag",
+                                    "groupOrderID":  20,
+                                    "groupID":  53158
+                                },
+                      "team1":  {
+                                    "teamId":  1584,
+                                    "teamName":  "1. FC Lok Leipzig",
+                                    "shortName":  "Lok Leipzig",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Logo_1._FC_Lokomotive_Leipzig.svg/250px-Logo_1._FC_Lokomotive_Leipzig.svg.png?utm_source=de.wikipedia.org\u0026utm_campaign=parser\u0026utm_content=thumbnail",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "team2":  {
+                                    "teamId":  4344,
+                                    "teamName":  "BFC Preussen",
+                                    "shortName":  "BFC Preussen",
+                                    "teamIconUrl":  "https://storage.fussballdaten.de/source/1/vereinhaupt/5295/originale/bfc-preussen-berlin.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "lastUpdateDateTime":  "2026-12-12T16:49:42.56",
+                      "matchIsFinished":  true,
+                      "matchResults":  [
+                                           {
+                                               "resultID":  132764,
+                                               "resultName":  "Halbzeit",
+                                               "pointsTeam1":  0,
+                                               "pointsTeam2":  0,
+                                               "resultOrderID":  1,
+                                               "resultTypeID":  1,
+                                               "resultTypeKind":  "HalfTime",
+                                               "resultDescription":  "Ergebnis nach Ende der ersten Halbzeit"
+                                           },
+                                           {
+                                               "resultID":  132765,
+                                               "resultName":  "Endergebnis",
+                                               "pointsTeam1":  2,
+                                               "pointsTeam2":  0,
+                                               "resultOrderID":  2,
+                                               "resultTypeID":  2,
+                                               "resultTypeKind":  "After90Minutes",
+                                               "resultDescription":  "Ergebnis nach Ende der offiziellen Spielzeit"
+                                           }
+                                       ],
+                      "goals":  [
+                                    {
+                                        "goalID":  155638,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  null,
+                                        "goalGetterID":  0,
+                                        "goalGetterName":  "",
+                                        "scoringTeamId":  1584,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  155639,
+                                        "scoreTeam1":  2,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  null,
+                                        "goalGetterID":  0,
+                                        "goalGetterName":  "",
+                                        "scoringTeamId":  1584,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    }
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  },
+                  {
+                      "matchID":  86383,
+                      "matchDateTime":  "2026-12-12T13:00:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  5991,
+                      "leagueName":  "NOFV Regionalliga NordOst",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "rlno",
+                      "matchDateTimeUTC":  "2026-12-12T12:00:00Z",
+                      "group":  {
+                                    "groupName":  "20. Spieltag",
+                                    "groupOrderID":  20,
+                                    "groupID":  53158
+                                },
+                      "team1":  {
+                                    "teamId":  1979,
+                                    "teamName":  "FSV Zwickau",
+                                    "shortName":  "Zwickau",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/de/thumb/0/01/FSV_Zwickau_Logo.svg/120px-FSV_Zwickau_Logo.svg.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "team2":  {
+                                    "teamId":  202,
+                                    "teamName":  "Chemnitzer FC",
+                                    "shortName":  "Chemnitz",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Chemnitzer_FC_Logo.svg/120px-Chemnitzer_FC_Logo.svg.png?utm_source=de.wikipedia.org\u0026utm_campaign=parser\u0026utm_content=thumbnail",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "lastUpdateDateTime":  "2026-12-12T16:49:32.95",
+                      "matchIsFinished":  true,
+                      "matchResults":  [
+                                           {
+                                               "resultID":  132762,
+                                               "resultName":  "Halbzeit",
+                                               "pointsTeam1":  0,
+                                               "pointsTeam2":  0,
+                                               "resultOrderID":  1,
+                                               "resultTypeID":  1,
+                                               "resultTypeKind":  "HalfTime",
+                                               "resultDescription":  "Ergebnis nach Ende der ersten Halbzeit"
+                                           },
+                                           {
+                                               "resultID":  132763,
+                                               "resultName":  "Endergebnis",
+                                               "pointsTeam1":  0,
+                                               "pointsTeam2":  0,
+                                               "resultOrderID":  2,
+                                               "resultTypeID":  2,
+                                               "resultTypeKind":  "After90Minutes",
+                                               "resultDescription":  "Ergebnis nach Ende der offiziellen Spielzeit"
+                                           }
+                                       ],
+                      "goals":  [
+
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  },
+                  {
+                      "matchID":  86384,
+                      "matchDateTime":  "2026-12-12T13:00:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  5991,
+                      "leagueName":  "NOFV Regionalliga NordOst",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "rlno",
+                      "matchDateTimeUTC":  "2026-12-12T12:00:00Z",
+                      "group":  {
+                                    "groupName":  "20. Spieltag",
+                                    "groupOrderID":  20,
+                                    "groupID":  53158
+                                },
+                      "team1":  {
+                                    "teamId":  5389,
+                                    "teamName":  "Greifswalder FC",
+                                    "shortName":  "Greifswald",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/f/f6/Greifswalder_FC_Logo.svg",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "team2":  {
+                                    "teamId":  1763,
+                                    "teamName":  "Hertha BSC II",
+                                    "shortName":  "Hertha II",
+                                    "teamIconUrl":  "https://storage.fussballdaten.de/source/1/vereinhaupt/279/originale/hertha-bsc_2.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "lastUpdateDateTime":  "2026-12-12T16:49:54.863",
+                      "matchIsFinished":  true,
+                      "matchResults":  [
+                                           {
+                                               "resultID":  132766,
+                                               "resultName":  "Halbzeit",
+                                               "pointsTeam1":  0,
+                                               "pointsTeam2":  0,
+                                               "resultOrderID":  1,
+                                               "resultTypeID":  1,
+                                               "resultTypeKind":  "HalfTime",
+                                               "resultDescription":  "Ergebnis nach Ende der ersten Halbzeit"
+                                           },
+                                           {
+                                               "resultID":  132767,
+                                               "resultName":  "Endergebnis",
+                                               "pointsTeam1":  4,
+                                               "pointsTeam2":  1,
+                                               "resultOrderID":  2,
+                                               "resultTypeID":  2,
+                                               "resultTypeKind":  "After90Minutes",
+                                               "resultDescription":  "Ergebnis nach Ende der offiziellen Spielzeit"
+                                           }
+                                       ],
+                      "goals":  [
+                                    {
+                                        "goalID":  155640,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  null,
+                                        "goalGetterID":  0,
+                                        "goalGetterName":  "",
+                                        "scoringTeamId":  5389,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  155641,
+                                        "scoreTeam1":  2,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  null,
+                                        "goalGetterID":  0,
+                                        "goalGetterName":  "",
+                                        "scoringTeamId":  5389,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  155642,
+                                        "scoreTeam1":  3,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  null,
+                                        "goalGetterID":  0,
+                                        "goalGetterName":  "",
+                                        "scoringTeamId":  5389,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  155643,
+                                        "scoreTeam1":  4,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  null,
+                                        "goalGetterID":  0,
+                                        "goalGetterName":  "",
+                                        "scoringTeamId":  5389,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  155644,
+                                        "scoreTeam1":  4,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  null,
+                                        "goalGetterID":  0,
+                                        "goalGetterName":  "",
+                                        "scoringTeamId":  1763,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    }
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  },
+                  {
+                      "matchID":  86385,
+                      "matchDateTime":  "2026-12-12T13:00:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  5991,
+                      "leagueName":  "NOFV Regionalliga NordOst",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "rlno",
+                      "matchDateTimeUTC":  "2026-12-12T12:00:00Z",
+                      "group":  {
+                                    "groupName":  "20. Spieltag",
+                                    "groupOrderID":  20,
+                                    "groupID":  53158
+                                },
+                      "team1":  {
+                                    "teamId":  4600,
+                                    "teamName":  "VSG Altglienicke Berlin",
+                                    "shortName":  "Altglienicke",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/e/e8/VSG_Altglienicke.svg",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "team2":  {
+                                    "teamId":  117,
+                                    "teamName":  "SV Babelsberg 03",
+                                    "shortName":  "Babelsberg",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/de/thumb/e/ee/SV_Babelsberg_03.svg/250px-SV_Babelsberg_03.svg.png?utm_source=de.wikipedia.org\u0026utm_campaign=parser\u0026utm_content=thumbnail",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "lastUpdateDateTime":  "2026-08-22T13:56:12.187",
+                      "matchIsFinished":  false,
+                      "matchResults":  [
+
+                                       ],
+                      "goals":  [
+
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  },
+                  {
+                      "matchID":  86386,
+                      "matchDateTime":  "2026-12-12T13:00:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  5991,
+                      "leagueName":  "NOFV Regionalliga NordOst",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "rlno",
+                      "matchDateTimeUTC":  "2026-12-12T12:00:00Z",
+                      "group":  {
+                                    "groupName":  "20. Spieltag",
+                                    "groupOrderID":  20,
+                                    "groupID":  53158
+                                },
+                      "team1":  {
+                                    "teamId":  6904,
+                                    "teamName":  "RSV Eintracht 1949",
+                                    "shortName":  "Eintracht",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/de/thumb/c/cf/RSV_Eintracht_1949.png/250px-RSV_Eintracht_1949.png?utm_source=de.wikipedia.org\u0026utm_campaign=parser\u0026utm_content=thumbnail",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "team2":  {
+                                    "teamId":  69,
+                                    "teamName":  "FC Carl Zeiss Jena",
+                                    "shortName":  "Jena",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/e/e4/Logo_FC_Carl_Zeiss_Jena.svg",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "lastUpdateDateTime":  "2026-08-22T13:56:12.193",
+                      "matchIsFinished":  false,
+                      "matchResults":  [
+
+                                       ],
+                      "goals":  [
+
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  },
+                  {
+                      "matchID":  86387,
+                      "matchDateTime":  "2026-12-12T13:00:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  5991,
+                      "leagueName":  "NOFV Regionalliga NordOst",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "rlno",
+                      "matchDateTimeUTC":  "2026-12-12T12:00:00Z",
+                      "group":  {
+                                    "groupName":  "20. Spieltag",
+                                    "groupOrderID":  20,
+                                    "groupID":  53158
+                                },
+                      "team1":  {
+                                    "teamId":  2964,
+                                    "teamName":  "BFC Dynamo",
+                                    "shortName":  "BFC Dynamo",
+                                    "teamIconUrl":  "https://derivates.kicker.de/image/fetch/f_webp/w_120%2Ch_120%2Cc_fit%2Cq_auto:best/https://mediadb.kicker.de/2024/fussball/vereine/xxl/72_20230728382.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "team2":  {
+                                    "teamId":  66,
+                                    "teamName":  "Erzgebirge Aue",
+                                    "shortName":  "Aue",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/de/thumb/1/13/Fc_erzgebirge_aue.svg/960px-Fc_erzgebirge_aue.svg.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "lastUpdateDateTime":  "2026-12-12T16:50:03.477",
+                      "matchIsFinished":  true,
+                      "matchResults":  [
+                                           {
+                                               "resultID":  132768,
+                                               "resultName":  "Halbzeit",
+                                               "pointsTeam1":  0,
+                                               "pointsTeam2":  0,
+                                               "resultOrderID":  1,
+                                               "resultTypeID":  1,
+                                               "resultTypeKind":  "HalfTime",
+                                               "resultDescription":  "Ergebnis nach Ende der ersten Halbzeit"
+                                           },
+                                           {
+                                               "resultID":  132769,
+                                               "resultName":  "Endergebnis",
+                                               "pointsTeam1":  0,
+                                               "pointsTeam2":  0,
+                                               "resultOrderID":  2,
+                                               "resultTypeID":  2,
+                                               "resultTypeKind":  "After90Minutes",
+                                               "resultDescription":  "Ergebnis nach Ende der offiziellen Spielzeit"
+                                           }
+                                       ],
+                      "goals":  [
+
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  },
+                  {
+                      "matchID":  86389,
+                      "matchDateTime":  "2026-12-12T13:00:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  5991,
+                      "leagueName":  "NOFV Regionalliga NordOst",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "rlno",
+                      "matchDateTimeUTC":  "2026-12-12T12:00:00Z",
+                      "group":  {
+                                    "groupName":  "20. Spieltag",
+                                    "groupOrderID":  20,
+                                    "groupID":  53158
+                                },
+                      "team1":  {
+                                    "teamId":  5798,
+                                    "teamName":  "FSV 63 Luckenwalde",
+                                    "shortName":  "Luckenwalde",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/FSV_63_Luckenwalde_Logo.svg/250px-FSV_63_Luckenwalde_Logo.svg.png?utm_source=de.wikipedia.org\u0026utm_campaign=parser\u0026utm_content=thumbnail",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "team2":  {
+                                    "teamId":  7332,
+                                    "teamName":  "1. FC Magdeburg II",
+                                    "shortName":  "1. FC Magdeburg II",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/8/84/1._FC_Magdeburg.svg",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "lastUpdateDateTime":  "2026-12-12T16:49:23.02",
+                      "matchIsFinished":  true,
+                      "matchResults":  [
+                                           {
+                                               "resultID":  132760,
+                                               "resultName":  "Halbzeit",
+                                               "pointsTeam1":  0,
+                                               "pointsTeam2":  0,
+                                               "resultOrderID":  1,
+                                               "resultTypeID":  1,
+                                               "resultTypeKind":  "HalfTime",
+                                               "resultDescription":  "Ergebnis nach Ende der ersten Halbzeit"
+                                           },
+                                           {
+                                               "resultID":  132761,
+                                               "resultName":  "Endergebnis",
+                                               "pointsTeam1":  5,
+                                               "pointsTeam2":  1,
+                                               "resultOrderID":  2,
+                                               "resultTypeID":  2,
+                                               "resultTypeKind":  "After90Minutes",
+                                               "resultDescription":  "Ergebnis nach Ende der offiziellen Spielzeit"
+                                           }
+                                       ],
+                      "goals":  [
+                                    {
+                                        "goalID":  155632,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  null,
+                                        "goalGetterID":  0,
+                                        "goalGetterName":  "",
+                                        "scoringTeamId":  5798,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  155633,
+                                        "scoreTeam1":  2,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  null,
+                                        "goalGetterID":  0,
+                                        "goalGetterName":  "",
+                                        "scoringTeamId":  5798,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  155634,
+                                        "scoreTeam1":  3,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  null,
+                                        "goalGetterID":  0,
+                                        "goalGetterName":  "",
+                                        "scoringTeamId":  5798,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  155635,
+                                        "scoreTeam1":  4,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  null,
+                                        "goalGetterID":  0,
+                                        "goalGetterName":  "",
+                                        "scoringTeamId":  5798,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  155636,
+                                        "scoreTeam1":  5,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  null,
+                                        "goalGetterID":  0,
+                                        "goalGetterName":  "",
+                                        "scoringTeamId":  5798,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  155637,
+                                        "scoreTeam1":  5,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  null,
+                                        "goalGetterID":  0,
+                                        "goalGetterName":  "",
+                                        "scoringTeamId":  7332,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    }
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  }
+              ],
+    "Count":  9
+}
