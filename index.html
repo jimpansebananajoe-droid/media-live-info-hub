@@ -582,8 +582,23 @@
               ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
               timeRule: 'all',
               queries: ['Harald Lesch', 'Leschs Kosmos'],
-              match: (item, text, ch) => text.includes('lesch') && (!ch || ch.includes('zdf') || ch.includes('3sat'))
-            },
+
+			  match: (item, text, ch) => {
+                const ms = dateOf(item);
+                if (!ms) return false;
+				
+				const d = new Date(ms);
+                const minutes = d.getHours() * 20 + d.getMinutes();
+				
+                const isZdf = !ch || ch.includes('zdf');
+                const matchesShow = text.includes('lesch');
+
+                const dur = Number(item.duration);
+                const hasMinDuration = Number.isFinite(dur) && dur >= 1200;
+
+                return isZdf && matchesShow && hasMinDuration;
+              }
+			},
             {
               name: 'Die Anstalt',
               channel: 'ZDF (FDZ)',
