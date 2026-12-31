@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v55'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v56'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -331,7 +331,7 @@
     </details>
     <main id="content"></main>
     <div id="copyFallback"></div>
-    <p><small>Datenquelle: <a href="https://mediathekviewweb.de/" target="_blank" rel="noopener noreferrer">MediathekViewWeb</a>. Gebärdensprache &amp; Barrierefrei-Zusatzfassungen sowie Dubletten werden herausgefiltert (Fallback mit [DGS]-Badge bei leeren Sendungen).</small></p>
+    <p><small>Datenquelle: <a href="https://mediathekviewweb.de/" target="_blank" rel="noopener noreferrer">MediathekViewWeb</a>. Sendungen unter 10 Minuten, Gebärdensprache &amp; Barrierefrei-Zusatzfassungen sowie Dubletten werden herausgefiltert (Fallback mit [DGS]-Badge bei leeren Sendungen).</small></p>
   </section>
 
   <!-- TAB 3: MONITORING -->
@@ -579,26 +579,19 @@
             {
               name: 'Harald Lesch',
               channel: 'ZDF',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
               timeRule: 'all',
               queries: ['Harald Lesch', 'Leschs Kosmos'],
-
-			  match: (item, text, ch) => {
+              match: (item, text, ch) => {
                 const ms = dateOf(item);
                 if (!ms) return false;
-				
-				const d = new Date(ms);
-                const minutes = d.getHours() * 20 + d.getMinutes();
-				
                 const isZdf = !ch || ch.includes('zdf');
-                const matchesShow = text.includes('lesch');
-
+                const matchesShow = /\blesch\b/.test(text);
                 const dur = Number(item.duration);
                 const hasMinDuration = Number.isFinite(dur) && dur >= 1200;
-
                 return isZdf && matchesShow && hasMinDuration;
               }
-			},
+            },
             {
               name: 'Die Anstalt',
               channel: 'ZDF (FDZ)',
@@ -717,7 +710,7 @@
             {
               name: 'ZDF heute (19:00 Uhr)',
               channel: 'ZDF',
-              ruleInfo: '18:00–23:59 Uhr · Ab 8 Min. · Ohne Gebärdensprache',
+              ruleInfo: '18:00–23:59 Uhr · Ab 10 Min. · Ohne Gebärdensprache',
               timeRule: 'newsEvening',
               queries: ['heute 19:00', 'ZDF heute'],
               match: (item, text, ch) => {
@@ -1122,6 +1115,8 @@
             const text = norm((item.topic || '') + ' ' + (item.title || ''));
             const ch = norm(item.channel);
             if (!time || time < cutoff || time > Date.now() || !url) continue;
+            const dur = Number(item.duration);
+            if (Number.isFinite(dur) && dur > 0 && dur < 600) continue; // Generell < 10 Min. ausschließen
             if (show.timeRule === 'newsEvening' && !isAllowedTime(time, show.timeRule)) continue;
             if (!show.match(item, text, ch)) continue;
 
