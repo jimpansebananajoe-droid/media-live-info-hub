@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v57'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v58'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -383,14 +383,23 @@
   </section>
 
   <!-- TAB 6: NFL -->
-  <section id="panel-nfl" class="hidden">
+<section id="panel-nfl" class="hidden">
     <div class="toolbar">
+      <button id="refreshNfl" type="button">↻ Aktualisieren</button>
+      <label for="nflWeek">Woche:</label>
+      <select id="nflWeek" aria-label="NFL-Woche auswählen">
+        <option value="current">Aktuell</option>
+        <option value="17">Week 17</option>
+        <option value="18">Week 18</option>
+        <option value="post">Playoffs</option>
+      </select>
       <input id="nflSearch" type="search" placeholder="Team, Woche oder Sender (RTL/NITRO) …" aria-label="NFL-Spiele filtern">
       <a class="btn" href="https://www.nfl.com/schedules/" target="_blank" rel="noopener noreferrer">NFL.com ↗</a>
       <a class="btn" href="https://www.rtl.de/sport/nfl/" target="_blank" rel="noopener noreferrer">RTL NFL ↗</a>
     </div>
+    <div id="nfl-status" class="status" role="status" aria-live="polite">Bereit zum Laden des NFL-Spielplans …</div>
     <div id="nfl-content"></div>
-    <p><small>Lokaler Stand aus v36 (ohne automatischen Server-Abgleich). Kurzfristige Flex-Scheduling-Änderungen durch NFL/RTL vorbehalten.</small></p>
+    <p><small>Dynamischer Abruf über ESPN Scoreboard API (mit optionalem Fallback auf <code>data/nfl.json</code>). Free-TV-Angaben (RTL/NITRO) sind Richtwerte.</small></p>
   </section>
 
   <!-- TAB 7: SPRIT -->
@@ -1568,6 +1577,156 @@
         }
       ];
 
+// =========================================================
+      // 6. NFL (DYNAMISCH VIA ESPN SCOREBOARD + FALLBACK)
+      // =========================================================
+      const nflCache = new Map();
+      let nflLoaded = false;
+
+      function guessGermanNflTv(dateObj, fallbackBroadcast = '') {
+        if (fallbackBroadcast) return fallbackBroadcast;
+        if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) return 'NFL Game Pass / RTL+';
+        const day = dateObj.getDay(); // 0=So, 1=Mo, 4=Do
+        const mins = dateObj.getHours() * 60 + dateObj.getMinutes();
+        if (day === 0 && mins >= 18 * 60 && mins < 21 * 60) return 'RTL & RTL+ (19:00 CET)';
+        if (day === 0 && mins >= 21 * 60) return 'RTL / DAZN / RTL+';
+        if (day === 1 && mins < 6 * 60) return 'NITRO & RTL+ (SNF)';
+        return 'DAZN / NFL Game Pass';
+      }
+
+      async function fetchNflWeek(weekValue) {
+        const key = weekValue || 'current';
+        if (nflCache.has(key)) return nflCache.get(key);
+
+        const urls = [];
+        if (key === 'current') {
+          urls.push('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard');
+        } else if (key === 'post') {
+          urls.push('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=3');
+        } else {
+          urls.push(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${encodeURIComponent(key)}`);
+        }
+
+        let data = null;
+        let lastErr = '';
+
+        for (const url of urls) {
+          try {
+            const res = await fetchWithTimeout(url, {}, 12000);
+            if (!res.ok) throw Error('HTTP ' + res.status);
+            const json = await res.json();
+            if (Array.isArray(json?.events)) {
+              data = { source: 'ESPN Live', events: json.events, weekLabel: json.week?.number ? `Week ${json.week.number}` : key };
+              break;
+            }
+          } catch (err) {
+            lastErr = err?.message || 'Netzwerkfehler';
+          }
+        }
+
+        if (!data) {
+          try {
+            const resLocal = await fetch('./data/nfl.json', { cache: 'no-store' });
+            if (resLocal.ok) {
+              const localJson = await resLocal.json();
+              const events = Array.isArray(localJson?.events) ? localJson.events : (Array.isArray(localJson) ? localJson : []);
+              if (events.length) data = { source: 'Lokaler Fallback (data/nfl.json)', events, weekLabel: key };
+            }
+          } catch {}
+        }
+
+        if (!data) throw Error(lastErr || 'Keine NFL-Daten verfügbar');
+        nflCache.set(key, data);
+        return data;
+      }
+
+      function normalizeNflEvent(ev) {
+        const comp = ev?.competitions?.[0] || {};
+        const competitors = Array.isArray(comp.competitors) ? comp.competitors : [];
+        const home = competitors.find(c => c.homeAway === 'home') || competitors[0] || {};
+        const away = competitors.find(c => c.homeAway === 'away') || competitors[1] || {};
+
+        const awayName = away.team?.displayName || away.team?.shortDisplayName || 'Away';
+        const homeName = home.team?.displayName || home.team?.shortDisplayName || 'Home';
+        const startDate = ev?.date ? new Date(ev.date) : null;
+        const statusType = comp?.status?.type || ev?.status?.type || {};
+        const state = statusType.state || 'pre'; // pre | in | post
+        const detail = statusType.shortDetail || statusType.detail || 'Geplant';
+
+        const hasScore = state === 'in' || state === 'post';
+        const scorePart = hasScore ? ` (${away.score ?? 0}:${home.score ?? 0})` : '';
+        const broadcast = comp?.broadcasts?.[0]?.names?.join(', ') || '';
+
+        return {
+          dateObj: startDate,
+          dateLabel: startDate && !Number.isNaN(startDate.getTime())
+            ? startDate.toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr'
+            : 'Termin offen',
+          matchup: `${awayName} @ ${homeName}${scorePart}`,
+          state,
+          detail,
+          tv: guessGermanNflTv(startDate, broadcast),
+          venue: comp?.venue?.fullName || ''
+        };
+      }
+
+      async function renderNfl(forceReload = false) {
+        const container = $('nfl-content');
+        const statusEl = $('nfl-status');
+        const weekSel = $('nflWeek');
+        const weekValue = weekSel ? weekSel.value : 'current';
+        const q = norm($('nflSearch').value);
+
+        if (forceReload) nflCache.delete(weekValue);
+        $('refreshNfl').disabled = true;
+        statusEl.textContent = 'Lade aktuelle NFL-Spiele …';
+
+        try {
+          const payload = await fetchNflWeek(weekValue);
+          const games = payload.events
+            .map(normalizeNflEvent)
+            .sort((a, b) => (a.dateObj?.getTime() || 0) - (b.dateObj?.getTime() || 0));
+
+          const filtered = games.filter(g => !q || norm(`${g.matchup} ${g.tv} ${g.dateLabel} ${g.detail} ${g.venue}`).includes(q));
+          container.replaceChildren();
+
+          const card = el('section', undefined, 'card');
+          card.append(el('h2', `NFL · ${payload.weekLabel} (${filtered.length}/${games.length} Spiele)`));
+
+          if (!filtered.length) {
+            card.append(el('p', 'Keine passenden NFL-Spiele für den aktuellen Filter.'));
+          } else {
+            for (const g of filtered) {
+              const row = el('div', undefined, 'row');
+              const details = el('div', undefined, 'details');
+              const strong = el('strong');
+              const stateCls = g.state === 'post' ? 'badge-tv' : (g.state === 'in' ? 'badge-open' : 'badge-dgs');
+              strong.append(el('span', g.detail, `badge ${stateCls}`), document.createTextNode(g.matchup));
+              details.append(strong);
+              details.append(el('div', `${g.dateLabel}${g.venue ? ' · ' + g.venue : ''}`, 'meta'));
+              row.append(details);
+
+              const actions = el('div', undefined, 'actions');
+              actions.append(el('span', '📺 ' + g.tv, 'badge badge-tv'));
+              row.append(actions);
+              card.append(row);
+            }
+          }
+          container.append(card);
+          statusEl.textContent = `${payload.source} · Stand: ${new Date().toLocaleTimeString('de-DE')} Uhr`;
+          nflLoaded = true;
+        } catch (err) {
+          container.replaceChildren();
+          const errCard = el('section', undefined, 'card');
+          errCard.append(el('h3', 'NFL-Spielplan aktuell nicht ladbar'));
+          errCard.append(el('p', `Grund: ${err.message}. Nutze oben NFL.com ↗ oder RTL NFL ↗.`));
+          container.append(errCard);
+          statusEl.textContent = `Fehler beim Laden (${err.message}).`;
+        } finally {
+          $('refreshNfl').disabled = false;
+        }
+      }
+	  
       function renderUefa() {
         const container = $('uefa-content');
         container.replaceChildren();
@@ -1831,7 +1990,7 @@
           renderUefa();
         } else if (tab === 'nfl') {
           $('subtitle').textContent = 'NFL Free-TV-Vorschau (RTL & NITRO) · Kombi (Filter + Links)';
-          renderNfl();
+          if (!nflLoaded) renderNfl();
         } else if (tab === 'fuel') {
           $('subtitle').textContent = 'Aktuelle Kraftstoffpreise (Super E5 & Super E10) · PLZ 06217';
           if (!fuelLoaded) loadFuel();
@@ -1870,7 +2029,9 @@
       });
       $('uefaSearch').addEventListener('input', renderUefa);
       $('nflSearch').addEventListener('input', renderNfl);
-
+	  $('nflSearch').addEventListener('input', renderNfl);
+      $('refreshNfl')?.addEventListener('click', () => renderNfl(true));
+	  
       $('refreshFuel').addEventListener('click', loadFuel);
       $('fuelSort').addEventListener('change', () => {
         if (fuelLoaded) renderFuelStations();
