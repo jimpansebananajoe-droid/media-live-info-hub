@@ -1,0 +1,1049 @@
+﻿{
+    "value":  [
+                  {
+                      "matchID":  88750,
+                      "matchDateTime":  "2026-12-01T18:00:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  4945,
+                      "leagueName":  "DFB Pokal 2026/2027",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "dfb",
+                      "matchDateTimeUTC":  "2026-12-01T17:00:00Z",
+                      "group":  {
+                                    "groupName":  "Achtelfinale",
+                                    "groupOrderID":  3,
+                                    "groupID":  50851
+                                },
+                      "team1":  {
+                                    "teamId":  16,
+                                    "teamName":  "VfB Stuttgart",
+                                    "shortName":  "Stuttgart",
+                                    "teamIconUrl":  "https://i.imgur.com/v0tkpNx.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  "Q4512"
+                                },
+                      "team2":  {
+                                    "teamId":  177,
+                                    "teamName":  "Dynamo Dresden",
+                                    "shortName":  "Dresden",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Logo_SG_Dynamo_Dresden_neu.svg/960px-Logo_SG_Dynamo_Dresden_neu.svg.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  "Q141931"
+                                },
+                      "lastUpdateDateTime":  "2026-12-01T19:56:47.453",
+                      "matchIsFinished":  true,
+                      "matchResults":  [
+                                           {
+                                               "resultID":  132045,
+                                               "resultName":  "Halbzeit",
+                                               "pointsTeam1":  1,
+                                               "pointsTeam2":  1,
+                                               "resultOrderID":  1,
+                                               "resultTypeID":  1,
+                                               "resultTypeKind":  "HalfTime",
+                                               "resultDescription":  "Ergebnis nach Ende der ersten Halbzeit"
+                                           },
+                                           {
+                                               "resultID":  132046,
+                                               "resultName":  "Endergebnis",
+                                               "pointsTeam1":  2,
+                                               "pointsTeam2":  1,
+                                               "resultOrderID":  2,
+                                               "resultTypeID":  2,
+                                               "resultTypeKind":  "After90Minutes",
+                                               "resultDescription":  "Ergebnis nach Ende der offiziellen Spielzeit"
+                                           }
+                                       ],
+                      "goals":  [
+                                    {
+                                        "goalID":  154403,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  22,
+                                        "goalGetterID":  18304,
+                                        "goalGetterName":  "C. Führich",
+                                        "scoringTeamId":  16,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154404,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  47,
+                                        "goalGetterID":  24807,
+                                        "goalGetterName":  "Thomas Keller",
+                                        "scoringTeamId":  177,
+                                        "isPenalty":  true,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  true,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154406,
+                                        "scoreTeam1":  2,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  53,
+                                        "goalGetterID":  23802,
+                                        "goalGetterName":  "B. El Khannouss",
+                                        "scoringTeamId":  16,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    }
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  },
+                  {
+                      "matchID":  88755,
+                      "matchDateTime":  "2026-12-01T18:00:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  4945,
+                      "leagueName":  "DFB Pokal 2026/2027",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "dfb",
+                      "matchDateTimeUTC":  "2026-12-01T17:00:00Z",
+                      "group":  {
+                                    "groupName":  "Achtelfinale",
+                                    "groupOrderID":  3,
+                                    "groupID":  50851
+                                },
+                      "team1":  {
+                                    "teamId":  104,
+                                    "teamName":  "Holstein Kiel",
+                                    "shortName":  "Kiel",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Holstein_Kiel_Logo.svg/330px-Holstein_Kiel_Logo.svg.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "team2":  {
+                                    "teamId":  65,
+                                    "teamName":  "1. FC Köln",
+                                    "shortName":  "Köln",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/0/01/1._FC_Koeln_Logo_2014%E2%80%93.svg",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  "Q104770"
+                                },
+                      "lastUpdateDateTime":  "2026-12-01T19:59:50.977",
+                      "matchIsFinished":  true,
+                      "matchResults":  [
+                                           {
+                                               "resultID":  132047,
+                                               "resultName":  "Halbzeit",
+                                               "pointsTeam1":  2,
+                                               "pointsTeam2":  1,
+                                               "resultOrderID":  1,
+                                               "resultTypeID":  1,
+                                               "resultTypeKind":  "HalfTime",
+                                               "resultDescription":  "Ergebnis nach Ende der ersten Halbzeit"
+                                           },
+                                           {
+                                               "resultID":  132048,
+                                               "resultName":  "Endergebnis",
+                                               "pointsTeam1":  5,
+                                               "pointsTeam2":  2,
+                                               "resultOrderID":  2,
+                                               "resultTypeID":  2,
+                                               "resultTypeKind":  "After90Minutes",
+                                               "resultDescription":  "Ergebnis nach Ende der offiziellen Spielzeit"
+                                           }
+                                       ],
+                      "goals":  [
+                                    {
+                                        "goalID":  154400,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  7,
+                                        "goalGetterID":  28079,
+                                        "goalGetterName":  "Gyan de Regt",
+                                        "scoringTeamId":  104,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154401,
+                                        "scoreTeam1":  2,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  9,
+                                        "goalGetterID":  23655,
+                                        "goalGetterName":  "J. Therkelsen",
+                                        "scoringTeamId":  104,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154402,
+                                        "scoreTeam1":  2,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  17,
+                                        "goalGetterID":  21344,
+                                        "goalGetterName":  "S. El Mala",
+                                        "scoringTeamId":  65,
+                                        "isPenalty":  true,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154405,
+                                        "scoreTeam1":  2,
+                                        "scoreTeam2":  2,
+                                        "matchMinute":  50,
+                                        "goalGetterID":  19086,
+                                        "goalGetterName":  "L. Maina",
+                                        "scoringTeamId":  65,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154409,
+                                        "scoreTeam1":  3,
+                                        "scoreTeam2":  2,
+                                        "matchMinute":  63,
+                                        "goalGetterID":  28079,
+                                        "goalGetterName":  "Gyan de Regt",
+                                        "scoringTeamId":  104,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154410,
+                                        "scoreTeam1":  4,
+                                        "scoreTeam2":  2,
+                                        "matchMinute":  68,
+                                        "goalGetterID":  28079,
+                                        "goalGetterName":  "Gyan de Regt",
+                                        "scoringTeamId":  104,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154412,
+                                        "scoreTeam1":  5,
+                                        "scoreTeam2":  2,
+                                        "matchMinute":  87,
+                                        "goalGetterID":  19870,
+                                        "goalGetterName":  "Phil Harres",
+                                        "scoringTeamId":  104,
+                                        "isPenalty":  true,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    }
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  },
+                  {
+                      "matchID":  88752,
+                      "matchDateTime":  "2026-12-01T20:45:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  4945,
+                      "leagueName":  "DFB Pokal 2026/2027",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "dfb",
+                      "matchDateTimeUTC":  "2026-12-01T19:45:00Z",
+                      "group":  {
+                                    "groupName":  "Achtelfinale",
+                                    "groupOrderID":  3,
+                                    "groupID":  50851
+                                },
+                      "team1":  {
+                                    "teamId":  40,
+                                    "teamName":  "FC Bayern München",
+                                    "shortName":  "Bayern",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/1/1f/Logo_FC_Bayern_M%C3%BCnchen_%282002%E2%80%932017%29.svg",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  "Q15789"
+                                },
+                      "team2":  {
+                                    "teamId":  54,
+                                    "teamName":  "Hertha BSC",
+                                    "shortName":  "Hertha",
+                                    "teamIconUrl":  "https://i.imgur.com/apFwbYZ.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  "Q102720"
+                                },
+                      "lastUpdateDateTime":  "2026-12-01T22:40:28.35",
+                      "matchIsFinished":  true,
+                      "matchResults":  [
+                                           {
+                                               "resultID":  132058,
+                                               "resultName":  "Halbzeit",
+                                               "pointsTeam1":  3,
+                                               "pointsTeam2":  1,
+                                               "resultOrderID":  1,
+                                               "resultTypeID":  1,
+                                               "resultTypeKind":  "HalfTime",
+                                               "resultDescription":  "Ergebnis nach Ende der ersten Halbzeit"
+                                           },
+                                           {
+                                               "resultID":  132059,
+                                               "resultName":  "Endergebnis",
+                                               "pointsTeam1":  6,
+                                               "pointsTeam2":  1,
+                                               "resultOrderID":  2,
+                                               "resultTypeID":  2,
+                                               "resultTypeKind":  "After90Minutes",
+                                               "resultDescription":  "Ergebnis nach Ende der offiziellen Spielzeit"
+                                           }
+                                       ],
+                      "goals":  [
+                                    {
+                                        "goalID":  154422,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  2,
+                                        "goalGetterID":  23135,
+                                        "goalGetterName":  "M. Olise",
+                                        "scoringTeamId":  40,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154425,
+                                        "scoreTeam1":  2,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  12,
+                                        "goalGetterID":  15977,
+                                        "goalGetterName":  "J. Kimmich",
+                                        "scoringTeamId":  40,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  "Direkter Eckball"
+                                    },
+                                    {
+                                        "goalID":  154426,
+                                        "scoreTeam1":  3,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  22,
+                                        "goalGetterID":  24759,
+                                        "goalGetterName":  "Aleksandar Pavlovic",
+                                        "scoringTeamId":  40,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154427,
+                                        "scoreTeam1":  3,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  45,
+                                        "goalGetterID":  18639,
+                                        "goalGetterName":  "K. Sessa",
+                                        "scoringTeamId":  54,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154433,
+                                        "scoreTeam1":  4,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  67,
+                                        "goalGetterID":  19198,
+                                        "goalGetterName":  "D. Upamecano",
+                                        "scoringTeamId":  40,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154434,
+                                        "scoreTeam1":  5,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  82,
+                                        "goalGetterID":  24759,
+                                        "goalGetterName":  "Aleksandar Pavlovic",
+                                        "scoringTeamId":  40,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154436,
+                                        "scoreTeam1":  6,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  91,
+                                        "goalGetterID":  24759,
+                                        "goalGetterName":  "Aleksandar Pavlovic",
+                                        "scoringTeamId":  40,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    }
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  },
+                  {
+                      "matchID":  88753,
+                      "matchDateTime":  "2026-12-01T20:45:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  4945,
+                      "leagueName":  "DFB Pokal 2026/2027",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "dfb",
+                      "matchDateTimeUTC":  "2026-12-01T19:45:00Z",
+                      "group":  {
+                                    "groupName":  "Achtelfinale",
+                                    "groupOrderID":  3,
+                                    "groupID":  50851
+                                },
+                      "team1":  {
+                                    "teamId":  87,
+                                    "teamName":  "Borussia Mönchengladbach",
+                                    "shortName":  "Gladbach",
+                                    "teamIconUrl":  "https://i.imgur.com/KSIk0Eu.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "team2":  {
+                                    "teamId":  118,
+                                    "teamName":  "SV Darmstadt 98",
+                                    "shortName":  "Darmstadt",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/e/e5/SV_Darmstadt_98_Logo.svg",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  "Q479351"
+                                },
+                      "lastUpdateDateTime":  "2026-12-01T22:40:11.2",
+                      "matchIsFinished":  true,
+                      "matchResults":  [
+                                           {
+                                               "resultID":  132060,
+                                               "resultName":  "Halbzeit",
+                                               "pointsTeam1":  0,
+                                               "pointsTeam2":  0,
+                                               "resultOrderID":  1,
+                                               "resultTypeID":  1,
+                                               "resultTypeKind":  "HalfTime",
+                                               "resultDescription":  "Ergebnis nach Ende der ersten Halbzeit"
+                                           },
+                                           {
+                                               "resultID":  132061,
+                                               "resultName":  "Endergebnis",
+                                               "pointsTeam1":  1,
+                                               "pointsTeam2":  2,
+                                               "resultOrderID":  2,
+                                               "resultTypeID":  2,
+                                               "resultTypeKind":  "After90Minutes",
+                                               "resultDescription":  "Ergebnis nach Ende der offiziellen Spielzeit"
+                                           }
+                                       ],
+                      "goals":  [
+                                    {
+                                        "goalID":  154430,
+                                        "scoreTeam1":  0,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  50,
+                                        "goalGetterID":  27234,
+                                        "goalGetterName":  "Milan Smit",
+                                        "scoringTeamId":  118,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154431,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  59,
+                                        "goalGetterID":  19286,
+                                        "goalGetterName":  "K. Itakura",
+                                        "scoringTeamId":  87,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154435,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  2,
+                                        "matchMinute":  83,
+                                        "goalGetterID":  19459,
+                                        "goalGetterName":  "Fynn Lakenmacher",
+                                        "scoringTeamId":  118,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    }
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  },
+                  {
+                      "matchID":  88751,
+                      "matchDateTime":  "2026-12-02T18:00:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  4945,
+                      "leagueName":  "DFB Pokal 2026/2027",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "dfb",
+                      "matchDateTimeUTC":  "2026-12-02T17:00:00Z",
+                      "group":  {
+                                    "groupName":  "Achtelfinale",
+                                    "groupOrderID":  3,
+                                    "groupID":  50851
+                                },
+                      "team1":  {
+                                    "teamId":  6,
+                                    "teamName":  "Bayer 04 Leverkusen",
+                                    "shortName":  "Leverkusen",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/de/f/f7/Bayer_Leverkusen_Logo.svg",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  "Q104761"
+                                },
+                      "team2":  {
+                                    "teamId":  1635,
+                                    "teamName":  "RB Leipzig",
+                                    "shortName":  "Leipzig",
+                                    "teamIconUrl":  "https://i.imgur.com/Rpwsjz1.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  null
+                                },
+                      "lastUpdateDateTime":  "2026-12-02T20:41:52.27",
+                      "matchIsFinished":  true,
+                      "matchResults":  [
+                                           {
+                                               "resultID":  132062,
+                                               "resultName":  "Halbzeit",
+                                               "pointsTeam1":  1,
+                                               "pointsTeam2":  2,
+                                               "resultOrderID":  1,
+                                               "resultTypeID":  1,
+                                               "resultTypeKind":  "HalfTime",
+                                               "resultDescription":  "Ergebnis nach Ende der ersten Halbzeit"
+                                           },
+                                           {
+                                               "resultID":  132063,
+                                               "resultName":  "Endergebnis",
+                                               "pointsTeam1":  3,
+                                               "pointsTeam2":  3,
+                                               "resultOrderID":  2,
+                                               "resultTypeID":  2,
+                                               "resultTypeKind":  "After90Minutes",
+                                               "resultDescription":  "Ergebnis nach Ende der offiziellen Spielzeit"
+                                           },
+                                           {
+                                               "resultID":  132069,
+                                               "resultName":  "Verlängerung",
+                                               "pointsTeam1":  4,
+                                               "pointsTeam2":  5,
+                                               "resultOrderID":  3,
+                                               "resultTypeID":  4,
+                                               "resultTypeKind":  "AfterExtraTime",
+                                               "resultDescription":  "Ergebnis nach Verlängerung"
+                                           }
+                                       ],
+                      "goals":  [
+                                    {
+                                        "goalID":  154437,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  17,
+                                        "goalGetterID":  18331,
+                                        "goalGetterName":  "P. Schick",
+                                        "scoringTeamId":  6,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154438,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  36,
+                                        "goalGetterID":  22891,
+                                        "goalGetterName":  "A. Nusa",
+                                        "scoringTeamId":  1635,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154439,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  2,
+                                        "matchMinute":  38,
+                                        "goalGetterID":  23595,
+                                        "goalGetterName":  "E. Banzuzi",
+                                        "scoringTeamId":  1635,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154443,
+                                        "scoreTeam1":  2,
+                                        "scoreTeam2":  2,
+                                        "matchMinute":  53,
+                                        "goalGetterID":  23648,
+                                        "goalGetterName":  "J. Quansah",
+                                        "scoringTeamId":  6,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154445,
+                                        "scoreTeam1":  3,
+                                        "scoreTeam2":  2,
+                                        "matchMinute":  66,
+                                        "goalGetterID":  20081,
+                                        "goalGetterName":  "Ibrahim Maza",
+                                        "scoringTeamId":  6,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154447,
+                                        "scoreTeam1":  3,
+                                        "scoreTeam2":  3,
+                                        "matchMinute":  74,
+                                        "goalGetterID":  20828,
+                                        "goalGetterName":  "R. Reitz",
+                                        "scoringTeamId":  1635,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154449,
+                                        "scoreTeam1":  3,
+                                        "scoreTeam2":  4,
+                                        "matchMinute":  105,
+                                        "goalGetterID":  20252,
+                                        "goalGetterName":  "B. Henrichs",
+                                        "scoringTeamId":  1635,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154452,
+                                        "scoreTeam1":  4,
+                                        "scoreTeam2":  4,
+                                        "matchMinute":  113,
+                                        "goalGetterID":  23576,
+                                        "goalGetterName":  "C. Kofane",
+                                        "scoringTeamId":  6,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154453,
+                                        "scoreTeam1":  4,
+                                        "scoreTeam2":  5,
+                                        "matchMinute":  119,
+                                        "goalGetterID":  18782,
+                                        "goalGetterName":  "C. Nkunku",
+                                        "scoringTeamId":  1635,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    }
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  },
+                  {
+                      "matchID":  88754,
+                      "matchDateTime":  "2026-12-02T18:00:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  4945,
+                      "leagueName":  "DFB Pokal 2026/2027",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "dfb",
+                      "matchDateTimeUTC":  "2026-12-02T17:00:00Z",
+                      "group":  {
+                                    "groupName":  "Achtelfinale",
+                                    "groupOrderID":  3,
+                                    "groupID":  50851
+                                },
+                      "team1":  {
+                                    "teamId":  76,
+                                    "teamName":  "1. FC Kaiserslautern",
+                                    "shortName":  "Kaiserslautern",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/d/d3/Logo_1_FC_Kaiserslautern.svg",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  "Q8466"
+                                },
+                      "team2":  {
+                                    "teamId":  112,
+                                    "teamName":  "SC Freiburg",
+                                    "shortName":  "Freiburg",
+                                    "teamIconUrl":  "https://i.imgur.com/r3mvi0h.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  "Q106394"
+                                },
+                      "lastUpdateDateTime":  "2026-12-02T19:51:51.807",
+                      "matchIsFinished":  true,
+                      "matchResults":  [
+                                           {
+                                               "resultID":  132064,
+                                               "resultName":  "Halbzeit",
+                                               "pointsTeam1":  0,
+                                               "pointsTeam2":  1,
+                                               "resultOrderID":  1,
+                                               "resultTypeID":  1,
+                                               "resultTypeKind":  "HalfTime",
+                                               "resultDescription":  "Ergebnis nach Ende der ersten Halbzeit"
+                                           },
+                                           {
+                                               "resultID":  132065,
+                                               "resultName":  "Endergebnis",
+                                               "pointsTeam1":  1,
+                                               "pointsTeam2":  2,
+                                               "resultOrderID":  2,
+                                               "resultTypeID":  2,
+                                               "resultTypeKind":  "After90Minutes",
+                                               "resultDescription":  "Ergebnis nach Ende der offiziellen Spielzeit"
+                                           }
+                                       ],
+                      "goals":  [
+                                    {
+                                        "goalID":  154440,
+                                        "scoreTeam1":  0,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  42,
+                                        "goalGetterID":  24246,
+                                        "goalGetterName":  "Y. Suzuki",
+                                        "scoringTeamId":  112,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154442,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  54,
+                                        "goalGetterID":  27206,
+                                        "goalGetterName":  "Ibrahim Kanaté",
+                                        "scoringTeamId":  76,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154446,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  2,
+                                        "matchMinute":  71,
+                                        "goalGetterID":  18472,
+                                        "goalGetterName":  "I. Matanovic",
+                                        "scoringTeamId":  112,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    }
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  },
+                  {
+                      "matchID":  88749,
+                      "matchDateTime":  "2026-12-02T20:45:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  4945,
+                      "leagueName":  "DFB Pokal 2026/2027",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "dfb",
+                      "matchDateTimeUTC":  "2026-12-02T19:45:00Z",
+                      "group":  {
+                                    "groupName":  "Achtelfinale",
+                                    "groupOrderID":  3,
+                                    "groupID":  50851
+                                },
+                      "team1":  {
+                                    "teamId":  91,
+                                    "teamName":  "Eintracht Frankfurt",
+                                    "shortName":  "Frankfurt",
+                                    "teamIconUrl":  "https://i.imgur.com/X8NFkOb.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  "Q38245"
+                                },
+                      "team2":  {
+                                    "teamId":  7,
+                                    "teamName":  "Borussia Dortmund",
+                                    "shortName":  "Dortmund",
+                                    "teamIconUrl":  "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Borussia_Dortmund_logo.svg/960px-Borussia_Dortmund_logo.svg.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  "Q41420"
+                                },
+                      "lastUpdateDateTime":  "2026-12-02T22:40:24.273",
+                      "matchIsFinished":  true,
+                      "matchResults":  [
+                                           {
+                                               "resultID":  132070,
+                                               "resultName":  "Halbzeit",
+                                               "pointsTeam1":  1,
+                                               "pointsTeam2":  0,
+                                               "resultOrderID":  1,
+                                               "resultTypeID":  1,
+                                               "resultTypeKind":  "HalfTime",
+                                               "resultDescription":  "Ergebnis nach Ende der ersten Halbzeit"
+                                           },
+                                           {
+                                               "resultID":  132071,
+                                               "resultName":  "Endergebnis",
+                                               "pointsTeam1":  5,
+                                               "pointsTeam2":  2,
+                                               "resultOrderID":  2,
+                                               "resultTypeID":  2,
+                                               "resultTypeKind":  "After90Minutes",
+                                               "resultDescription":  "Ergebnis nach Ende der offiziellen Spielzeit"
+                                           }
+                                       ],
+                      "goals":  [
+                                    {
+                                        "goalID":  154463,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  15,
+                                        "goalGetterID":  19126,
+                                        "goalGetterName":  "J. Burkardt",
+                                        "scoringTeamId":  91,
+                                        "isPenalty":  true,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154465,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  52,
+                                        "goalGetterID":  24134,
+                                        "goalGetterName":  "Fabio Silva",
+                                        "scoringTeamId":  7,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154467,
+                                        "scoreTeam1":  2,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  67,
+                                        "goalGetterID":  23685,
+                                        "goalGetterName":  "Younes Ebnoutalib",
+                                        "scoringTeamId":  91,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154468,
+                                        "scoreTeam1":  3,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  81,
+                                        "goalGetterID":  23685,
+                                        "goalGetterName":  "Younes Ebnoutalib",
+                                        "scoringTeamId":  91,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154469,
+                                        "scoreTeam1":  3,
+                                        "scoreTeam2":  2,
+                                        "matchMinute":  86,
+                                        "goalGetterID":  19605,
+                                        "goalGetterName":  "F. Nmecha",
+                                        "scoringTeamId":  7,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154470,
+                                        "scoreTeam1":  4,
+                                        "scoreTeam2":  2,
+                                        "matchMinute":  92,
+                                        "goalGetterID":  22918,
+                                        "goalGetterName":  "F. Chaïbi",
+                                        "scoringTeamId":  91,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  true,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154471,
+                                        "scoreTeam1":  5,
+                                        "scoreTeam2":  2,
+                                        "matchMinute":  94,
+                                        "goalGetterID":  23685,
+                                        "goalGetterName":  "Younes Ebnoutalib",
+                                        "scoringTeamId":  91,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  true,
+                                        "comment":  null
+                                    }
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  },
+                  {
+                      "matchID":  88756,
+                      "matchDateTime":  "2026-12-02T20:45:00",
+                      "timeZoneID":  "W. Europe Standard Time",
+                      "leagueId":  4945,
+                      "leagueName":  "DFB Pokal 2026/2027",
+                      "leagueSeason":  2026,
+                      "leagueShortcut":  "dfb",
+                      "matchDateTimeUTC":  "2026-12-02T19:45:00Z",
+                      "group":  {
+                                    "groupName":  "Achtelfinale",
+                                    "groupOrderID":  3,
+                                    "groupID":  50851
+                                },
+                      "team1":  {
+                                    "teamId":  129,
+                                    "teamName":  "VfL Bochum",
+                                    "shortName":  "Bochum",
+                                    "teamIconUrl":  "https://i.imgur.com/5jy3Gfr.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  "Q105861"
+                                },
+                      "team2":  {
+                                    "teamId":  95,
+                                    "teamName":  "FC Augsburg",
+                                    "shortName":  "Augsburg",
+                                    "teamIconUrl":  "https://i.imgur.com/sdE62e2.png",
+                                    "teamGroupName":  null,
+                                    "tla":  null,
+                                    "wikidataId":  "Q15755"
+                                },
+                      "lastUpdateDateTime":  "2026-12-02T22:46:56.883",
+                      "matchIsFinished":  true,
+                      "matchResults":  [
+                                           {
+                                               "resultID":  132072,
+                                               "resultName":  "Halbzeit",
+                                               "pointsTeam1":  1,
+                                               "pointsTeam2":  0,
+                                               "resultOrderID":  1,
+                                               "resultTypeID":  1,
+                                               "resultTypeKind":  "HalfTime",
+                                               "resultDescription":  "Ergebnis nach Ende der ersten Halbzeit"
+                                           },
+                                           {
+                                               "resultID":  132073,
+                                               "resultName":  "Endergebnis",
+                                               "pointsTeam1":  1,
+                                               "pointsTeam2":  2,
+                                               "resultOrderID":  2,
+                                               "resultTypeID":  2,
+                                               "resultTypeKind":  "After90Minutes",
+                                               "resultDescription":  "Ergebnis nach Ende der offiziellen Spielzeit"
+                                           }
+                                       ],
+                      "goals":  [
+                                    {
+                                        "goalID":  154464,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  0,
+                                        "matchMinute":  14,
+                                        "goalGetterID":  17485,
+                                        "goalGetterName":  "Koji Miyoshi",
+                                        "scoringTeamId":  129,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154466,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  1,
+                                        "matchMinute":  54,
+                                        "goalGetterID":  18815,
+                                        "goalGetterName":  "M. Gregoritsch",
+                                        "scoringTeamId":  95,
+                                        "isPenalty":  false,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    },
+                                    {
+                                        "goalID":  154472,
+                                        "scoreTeam1":  1,
+                                        "scoreTeam2":  2,
+                                        "matchMinute":  88,
+                                        "goalGetterID":  627,
+                                        "goalGetterName":  "F. Rieder",
+                                        "scoringTeamId":  95,
+                                        "isPenalty":  true,
+                                        "isOwnGoal":  false,
+                                        "isOvertime":  false,
+                                        "comment":  null
+                                    }
+                                ],
+                      "location":  null,
+                      "numberOfViewers":  null
+                  }
+              ],
+    "Count":  8
+}
