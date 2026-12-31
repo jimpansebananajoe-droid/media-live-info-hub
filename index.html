@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v58'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v59'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -482,15 +482,15 @@
         return e;
       }
 
-      async function fetchWithTimeout(url, options = {}, timeoutMs = 12000) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
-        try {
-          return await fetch(url, { ...options, signal: controller.signal });
-        } finally {
-          clearTimeout(timer);
-        }
-      }
+		async function fetchWithTimeout(url, options = {}, timeoutMs = 12000) {
+		  const ctrl = new AbortController();
+		  const id = setTimeout(() => ctrl.abort(), timeoutMs);
+		  try {
+			return await fetch(url, { ...options, signal: ctrl.signal });
+		  } finally {
+			clearTimeout(id);
+		  }
+		}
 
       // =========================================================
       // 1 & 2. MEDIATHEK KONFIGURATION
@@ -1677,7 +1677,10 @@
         const weekValue = weekSel ? weekSel.value : 'current';
         const q = norm($('nflSearch').value);
 
-        if (forceReload) nflCache.delete(weekValue);
+		if (forceReload) {
+		  nflCache.delete(weekValue);
+		  nflLoaded = false;
+		}
         $('refreshNfl').disabled = true;
         statusEl.textContent = 'Lade aktuelle NFL-Spiele …';
 
@@ -1685,7 +1688,7 @@
           const payload = await fetchNflWeek(weekValue);
           const games = payload.events
             .map(normalizeNflEvent)
-            .sort((a, b) => (a.dateObj?.getTime() || 0) - (b.dateObj?.getTime() || 0));
+            .sort((a, b) => (b.dateObj?.getTime() || 0) - (a.dateObj?.getTime() || 0));
 
           const filtered = games.filter(g => !q || norm(`${g.matchup} ${g.tv} ${g.dateLabel} ${g.detail} ${g.venue}`).includes(q));
           container.replaceChildren();
@@ -1768,62 +1771,6 @@
             }
           }
           container.append(card);
-        }
-      }
-
-      // =========================================================
-      // 6. NFL (KOMBI + VERALTUNGSHINWEIS)
-      // =========================================================
-      const nflSchedule = [
-        {
-          week: 'KW 52 · NFL Week 16 (27.12. – 28.12.2026)',
-          games: [
-            { date: 'So., 27.12.2026 · 19:00 Uhr', match: 'Carolina Panthers @ Pittsburgh Steelers', tv: 'RTL & RTL+' },
-            { date: 'So., 27.12.2026 · 22:25 Uhr', match: 'San Francisco 49ers @ Kansas City Chiefs', tv: 'RTL & RTL+' },
-            { date: 'Mo., 28.12.2026 · 02:20 Uhr', match: 'New York Giants @ Detroit Lions (Sunday Night Football)', tv: 'NITRO & RTL+' }
-          ]
-        },
-        {
-          week: 'KW 53 · NFL Week 17 (03.01. – 04.01.2027)',
-          games: [
-            { date: 'So., 03.01.2027 · 19:00 Uhr', match: 'Detroit Lions @ Chicago Bears (RTL Free-TV-Pick)', tv: 'RTL & RTL+' },
-            { date: 'Mo., 04.01.2027 · 02:20 Uhr', match: 'Buffalo Bills @ Miami Dolphins (Sunday Night Football)', tv: 'NITRO & RTL+' }
-          ]
-        }
-      ];
-
-      function renderNfl() {
-        const container = $('nfl-content');
-        container.replaceChildren();
-        const q = norm($('nflSearch').value);
-
-        if (Date.now() > Date.parse('2027-01-13T00:00:00Z')) {
-          container.append(el('div', 'Hinweis: Die hinterlegte NFL-Vorschau ist abgelaufen. Bitte NFL.com oder RTL NFL öffnen.', 'warn-box'));
-        }
-
-        for (const w of nflSchedule) {
-          const games = w.games.filter(g => !q || norm(`${w.week} ${g.match} ${g.tv} ${g.date}`).includes(q));
-          if (!games.length && q) continue;
-
-          const card = el('section', undefined, 'card');
-          card.append(el('h2', w.week));
-          for (const g of games) {
-            const row = el('div', undefined, 'row');
-            const details = el('div', undefined, 'details');
-            details.append(el('strong', g.match));
-            details.append(el('div', g.date, 'meta'));
-            row.append(details);
-
-            const actions = el('div', undefined, 'actions');
-            actions.append(el('span', '📺 ' + g.tv, 'badge badge-tv'));
-            row.append(actions);
-            card.append(row);
-          }
-          container.append(card);
-        }
-
-        if (!container.children.length) {
-          container.append(el('p', 'Keine passenden NFL-Spiele für den aktuellen Filter.'));
         }
       }
 
@@ -2019,8 +1966,11 @@
         updateButtons();
       });
 
-      $('fubbesLeague').addEventListener('change', () => populateMatchdaySelect().then(renderFubbes));
-      $('fubbesMatchday')?.addEventListener('change', renderFubbes);
+      $('fubbesLeague').addEventListener('change', () => {
+		$('fubbesMatchday').value = 'current';
+		populateMatchdaySelect().then(renderFubbes);
+	  });
+	  $('fubbesMatchday')?.addEventListener('change', renderFubbes);
       $('fubbesSearch').addEventListener('input', renderFubbes);
 
       $('toggleUefaDe').addEventListener('click', () => {
@@ -2029,7 +1979,6 @@
       });
       $('uefaSearch').addEventListener('input', renderUefa);
       $('nflSearch').addEventListener('input', renderNfl);
-	  $('nflSearch').addEventListener('input', renderNfl);
       $('refreshNfl')?.addEventListener('click', () => renderNfl(true));
 	  
       $('refreshFuel').addEventListener('click', loadFuel);
