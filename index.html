@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v52'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v55'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -349,6 +349,7 @@
         <option value="bl2">2. Bundesliga</option>
         <option value="bl3">3. Liga</option>
         <option value="rlno">Regionalliga Nordost</option>
+        <option value="dfb">DFB-Pokal</option>
       </select>
       <label for="fubbesMatchday">Spieltag:</label>
       <select id="fubbesMatchday" aria-label="Spieltag auswählen">
@@ -359,9 +360,10 @@
       <a class="btn" href="https://www.kicker.de/2-bundesliga/spieltag" target="_blank" rel="noopener noreferrer">2. Liga ↗</a>
       <a class="btn" href="https://www.kicker.de/3-liga/spieltag" target="_blank" rel="noopener noreferrer">3. Liga ↗</a>
       <a class="btn" href="https://www.kicker.de/regionalliga-nordost/spieltag" target="_blank" rel="noopener noreferrer">RL Nordost ↗</a>
+      <a class="btn" href="https://www.kicker.de/dfb-pokal/spieltag" target="_blank" rel="noopener noreferrer">DFB-Pokal ↗</a>
     </div>
     <div id="fubbes-content"></div>
-    <p><small>1.–3. Liga über OpenLigaDB (data/bl1*.json, data/bl2*.json, data/bl3*.json), Regionalliga Nordost als lokaler Platzhalter. Für tagesaktuelle Ansetzungen bitte die verlinkten Seiten nutzen.</small></p>
+    <p><small>1.–3. Liga, Regionalliga Nordost &amp; DFB-Pokal über OpenLigaDB (data/bl1*.json, data/bl2*.json, data/bl3*.json, data/rlno*.json, data/dfb*.json). TV-Sender werden anhand von Liga &amp; Anstoßzeit automatisch zugeordnet (bzw. aus <code>tv</code>-Feld der JSON, falls vorhanden). Für tagesaktuelle Ansetzungen bitte die verlinkten Seiten nutzen.</small></p>
   </section>
 
   <!-- TAB 5: CL / EL / UECL -->
@@ -643,22 +645,31 @@
                 return matchesShow && (!ch || ch.includes('mdr') || ch.includes('ard'));
               }
             },
-{
+			{
               name: 'Sportschau',
               channel: 'ARD',
-              ruleInfo: 'Samstags ab 18:00 Uhr · Ohne Gebärdensprache',
+              ruleInfo: 'Samstags ab 18:00 Uhr · Min. 60 Min. · Ohne Gebärdensprache',
               timeRule: 'all',
               queries: [
-                { query: 'Sportschau', fields: ['topic'], channel: 'ARD' },
+                { query: 'Sportschau', fields: ['topic'], channel: 'ARD', minDur: 3600 },
                 'Sportschau'
               ],
               match: (item, text, ch) => {
-                const d = new Date(dateOf(item));
+                const ms = dateOf(item);
+                if (!ms) return false;
+
+                const d = new Date(ms);
                 const isSaturday = d.getDay() === 6; // 6 = Samstag
-                const isFrom18 = d.getHours() >= 18;
+                const minutes = d.getHours() * 60 + d.getMinutes();
+                const isFrom18 = minutes >= 18 * 60;
+
                 const isArd = !ch || ch.includes('ard') || ch.includes('daserste') || ch.includes('sportschau');
                 const matchesShow = text.includes('sportschau') || norm(item.topic).includes('sportschau');
-                return isSaturday && isFrom18 && isArd && matchesShow;
+
+                const dur = Number(item.duration);
+                const hasMinDuration = Number.isFinite(dur) && dur >= 3600;
+
+                return isSaturday && isFrom18 && isArd && matchesShow && hasMinDuration;
               }
             },
             {
@@ -1202,6 +1213,13 @@
           matches: [
             { date: 'Bitte Spieltag prüfen', teams: 'Aktuelle Paarungen über „RL Nordost ↗“ abrufen', tv: 'MDR / Ostsport.tv', highlight: true }
           ]
+        },
+        {
+          id: 'dfb',
+          league: 'DFB-Pokal · Lokaler Platzhalter',
+          matches: [
+            { date: 'Bitte Runde prüfen', teams: 'Aktuelle Paarungen über „DFB-Pokal ↗“ abrufen', tv: 'Sky Sport / ARD / ZDF', highlight: false }
+          ]
         }
       ];
 
@@ -1224,9 +1242,11 @@
       }
 
 const LEAGUE_META = {
-        bl1: { name: '1. Bundesliga', maxMatchdays: 34 },
-        bl2: { name: '2. Bundesliga', maxMatchdays: 34 },
-        bl3: { name: '3. Liga', maxMatchdays: 38 }
+        bl1:  { name: '1. Bundesliga', maxMatchdays: 34 },
+        bl2:  { name: '2. Bundesliga', maxMatchdays: 34 },
+        bl3:  { name: '3. Liga', maxMatchdays: 38 },
+        rlno: { name: 'Regionalliga Nordost', maxMatchdays: 34 },
+        dfb:  { name: 'DFB-Pokal', maxMatchdays: 6 }
       };
 
       const seasonCache = new Map();
@@ -1348,13 +1368,40 @@ const LEAGUE_META = {
         const meta = LEAGUE_META[league];
         if (!meta) return null;
 
+        const getLeagueTv = (lg, m) => {
+          const raw = m.matchDateTimeLocal || m.matchDateTime || '';
+          const d = raw ? new Date(raw) : null;
+          const valid = d && !Number.isNaN(d.getTime());
+          const day = valid ? d.getDay() : -1; // 0=So, 1=Mo, 2=Di, 3=Mi, 4=Do, 5=Fr, 6=Sa
+          const mins = valid ? d.getHours() * 60 + d.getMinutes() : -1;
+
+          if (lg === 'bl1') {
+            if (day === 5) return 'DAZN / Sky'; // Freitag
+            if (day === 6) return mins >= 18 * 60 ? 'Sky Sport Top Event' : 'Sky Sport'; // Samstag
+            if (day === 0) return 'DAZN'; // Sonntag
+            return 'Sky / DAZN';
+          }
+          if (lg === 'bl2') {
+            if (day === 6 && mins >= 20 * 60) return 'Sky / Sport1'; // Samstagabend Topspiel
+            return 'Sky Sport';
+          }
+          if (lg === 'bl3') {
+            if (day === 6 && mins >= 13 * 60 + 30 && mins <= 14 * 60 + 30) return 'MagentaSport / ARD-Dritte';
+            return 'MagentaSport';
+          }
+          if (lg === 'rlno') return 'MDR / Ostsport.tv';
+          if (lg === 'dfb') return 'Sky Sport / ARD / ZDF';
+          return 'TV-Info offen';
+        };
+
         const mapMatches = matches => matches.map(m => {
           const t1 = m.team1?.teamName || 'Team 1';
           const t2 = m.team2?.teamName || 'Team 2';
           const results = Array.isArray(m.matchResults) ? m.matchResults : [];
           const finalRes = results.find(x => x.resultOrderID === 2) || results[results.length - 1];
           const score = finalRes ? ` · ${finalRes.pointsTeam1}:${finalRes.pointsTeam2}` : '';
-          return { date: formatOpenLigaDate(m), teams: `${t1} – ${t2}${score}`, tv: 'OpenLigaDB', highlight: false };
+          const tvLabel = (m.tv && String(m.tv).trim()) || getLeagueTv(league, m);
+          return { date: formatOpenLigaDate(m), teams: `${t1} – ${t2}${score}`, tv: tvLabel, highlight: false };
         });
 
         if (selectedMatchday !== 'current') {
@@ -1383,7 +1430,7 @@ const LEAGUE_META = {
         const matchday = $('fubbesMatchday')?.value || 'current';
         const q = norm($('fubbesSearch').value);
 
-        const targetLeagues = leagueFilter === 'all' ? ['bl1', 'bl2', 'bl3'] : [leagueFilter];
+        const targetLeagues = leagueFilter === 'all' ? ['bl1', 'bl2', 'bl3', 'rlno', 'dfb'] : [leagueFilter];
         const loadedMap = new Map();
 
         await Promise.all(targetLeagues.map(async lg => {
@@ -1756,7 +1803,7 @@ const LEAGUE_META = {
           $('subtitle').textContent = 'Alphabetische Übersicht aller überwachten Mediathek-Formate';
           renderMonitoring();
         } else if (tab === 'fubbes') {
-          $('subtitle').textContent = '1. / 2. / 3. Bundesliga & Regionalliga Nordost · Liga-Auswahl, Filter & Links';
+          $('subtitle').textContent = '1. / 2. / 3. Bundesliga, Regionalliga Nordost & DFB-Pokal · Liga-Auswahl, Filter & Links';
           populateMatchdaySelect().then(renderFubbes);
         } else if (tab === 'uefa') {
           $('subtitle').textContent = 'UEFA Champions League, Europa League & Conference League · Kombi (Filter + Links)';
