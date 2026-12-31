@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v56'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v57'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -350,6 +350,7 @@
         <option value="bl3">3. Liga</option>
         <option value="rlno">Regionalliga Nordost</option>
         <option value="dfb">DFB-Pokal</option>
+		<option value="pl">Premier League</option>
       </select>
       <label for="fubbesMatchday">Spieltag:</label>
       <select id="fubbesMatchday" aria-label="Spieltag auswählen">
@@ -361,7 +362,8 @@
       <a class="btn" href="https://www.kicker.de/3-liga/spieltag" target="_blank" rel="noopener noreferrer">3. Liga ↗</a>
       <a class="btn" href="https://www.kicker.de/regionalliga-nordost/spieltag" target="_blank" rel="noopener noreferrer">RL Nordost ↗</a>
       <a class="btn" href="https://www.kicker.de/dfb-pokal/spieltag" target="_blank" rel="noopener noreferrer">DFB-Pokal ↗</a>
-    </div>
+      <a class="btn" href="https://www.kicker.de/premier-league/spieltag" target="_blank" rel="noopener noreferrer">Premier League ↗</a>
+	</div>
     <div id="fubbes-content"></div>
     <p><small>1.–3. Liga, Regionalliga Nordost &amp; DFB-Pokal über OpenLigaDB (data/bl1*.json, data/bl2*.json, data/bl3*.json, data/rlno*.json, data/dfb*.json). TV-Sender werden anhand von Liga &amp; Anstoßzeit automatisch zugeordnet (bzw. aus <code>tv</code>-Feld der JSON, falls vorhanden). Für tagesaktuelle Ansetzungen bitte die verlinkten Seiten nutzen.</small></p>
   </section>
@@ -1230,7 +1232,14 @@
           matches: [
             { date: 'Bitte Runde prüfen', teams: 'Aktuelle Paarungen über „DFB-Pokal ↗“ abrufen', tv: 'Sky Sport / ARD / ZDF', highlight: false }
           ]
-        }
+        },
+		{
+		  id: 'pl',
+		  league: 'Premier League · Lokaler Platzhalter',
+		  matches: [
+			{ date: 'Bitte Spieltag prüfen', teams: 'Aktuelle Paarungen über „Premier League ↗“ abrufen', tv: 'Sky Sport / WOW', highlight: false }
+		  ]
+		}
       ];
 
       function formatMatchdayDateRange(matches) {
@@ -1251,12 +1260,13 @@
         return first === last ? first : `${first}–${last}`;
       }
 
-const LEAGUE_META = {
+	const LEAGUE_META = {
         bl1:  { name: '1. Bundesliga', maxMatchdays: 34 },
         bl2:  { name: '2. Bundesliga', maxMatchdays: 34 },
         bl3:  { name: '3. Liga', maxMatchdays: 38 },
         rlno: { name: 'Regionalliga Nordost', maxMatchdays: 34 },
         dfb:  { name: 'DFB-Pokal', maxMatchdays: 6 }
+		pl:   { name: 'Premier League', maxMatchdays: 38 }
       };
 
       const seasonCache = new Map();
@@ -1401,6 +1411,7 @@ const LEAGUE_META = {
           }
           if (lg === 'rlno') return 'MDR / Ostsport.tv';
           if (lg === 'dfb') return 'Sky Sport / ARD / ZDF';
+		  if (lg === 'pl') return 'Sky Sport / WOW';
           return 'TV-Info offen';
         };
 
@@ -1440,7 +1451,7 @@ const LEAGUE_META = {
         const matchday = $('fubbesMatchday')?.value || 'current';
         const q = norm($('fubbesSearch').value);
 
-        const targetLeagues = leagueFilter === 'all' ? ['bl1', 'bl2', 'bl3', 'rlno', 'dfb'] : [leagueFilter];
+        const targetLeagues = leagueFilter === 'all' ? ['bl1', 'bl2', 'bl3', 'rlno', 'dfb', 'pl'] : [leagueFilter];
         const loadedMap = new Map();
 
         await Promise.all(targetLeagues.map(async lg => {
@@ -1813,7 +1824,7 @@ const LEAGUE_META = {
           $('subtitle').textContent = 'Alphabetische Übersicht aller überwachten Mediathek-Formate';
           renderMonitoring();
         } else if (tab === 'fubbes') {
-          $('subtitle').textContent = '1. / 2. / 3. Bundesliga, Regionalliga Nordost & DFB-Pokal · Liga-Auswahl, Filter & Links';
+          $('subtitle').textContent = '1. / 2. / 3. Bundesliga, RL Nordost, DFB-Pokal & Premier League · Liga-Auswahl, Filter & Links';
           populateMatchdaySelect().then(renderFubbes);
         } else if (tab === 'uefa') {
           $('subtitle').textContent = 'UEFA Champions League, Europa League & Conference League · Kombi (Filter + Links)';
