@@ -1,0 +1,23 @@
+{
+  "updatedAt": "2027-01-01T16:38:00+01:00",
+  "items": [
+    {
+      "showId": "joko-klaas",
+      "name": "Joko & Klaas",
+      "channel": "ProSieben",
+      "sourceType": "private",
+      "date": "Mi., 13.01.2027 · 20:15 Uhr",
+      "title": "Vorgemerkte Ausgabe (bitte Sendeplan prüfen)",
+      "url": "https://www.prosieben.de/serien-shows/joko-klaas"
+    },
+    {
+      "showId": "urban-priol",
+      "name": "Urban Priol",
+      "channel": "3sat",
+      "sourceType": "oerr",
+      "date": "Offen",
+      "title": "Auf MVW-Vorabeinträge / 3sat-Programm achten",
+      "url": "https://www.3sat.de/"
+    }
+  ]
+}
