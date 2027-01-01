@@ -1,5 +1,5 @@
 {
-  "status": "ok",
-  "updatedAt": "2027-01-01T06:59:42Z",
-  "message": "Automatischer Abruf erfolgreich"
+  "updatedAt": "2027-01-01T21:10:58.447Z",
+  "status": "error",
+  "message": "UNL_FEED_URL nicht gesetzt – bestehende data/unl*.json beibehalten."
 }
