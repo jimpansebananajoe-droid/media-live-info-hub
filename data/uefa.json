@@ -1,0 +1,30 @@
+{
+  "updatedAt": "2027-01-01T19:45:00Z",
+  "blocks": [
+    {
+      "comp": "UEFA Champions League · 7. Spieltag (Ligaphase)",
+      "matches": [
+        { "date": "Di., 19.01.2027 · 18:45 Uhr", "teams": "Galatasaray Istanbul – Feyenoord Rotterdam", "tv": "DAZN", "de": false },
+        { "date": "Di., 19.01.2027 · 18:45 Uhr", "teams": "FK Bodø/Glimt – Atlético Madrid", "tv": "DAZN", "de": false },
+        { "date": "Di., 19.01.2027 · 21:00 Uhr", "teams": "Aston Villa – Borussia Dortmund", "tv": "Amazon Prime Video", "de": true },
+        { "date": "Di., 19.01.2027 · 21:00 Uhr", "teams": "VfB Stuttgart – FC Brügge", "tv": "DAZN", "de": true },
+        { "date": "Mi., 20.01.2027 · 21:00 Uhr", "teams": "Manchester United – FC Bayern München", "tv": "DAZN", "de": true },
+        { "date": "Mi., 20.01.2027 · 21:00 Uhr", "teams": "RB Leipzig – Schachtar Donezk", "tv": "DAZN", "de": true }
+      ]
+    },
+    {
+      "comp": "UEFA Europa League · 7. Spieltag (Ligaphase)",
+      "matches": [
+        { "date": "Do., 21.01.2027 · 18:45 Uhr", "teams": "Olympiakos Piräus – TSG 1899 Hoffenheim", "tv": "RTL / RTL+", "de": true },
+        { "date": "Do., 21.01.2027 · 21:00 Uhr", "teams": "Bayer 04 Leverkusen – FC Red Bull Salzburg", "tv": "RTL / NITRO / RTL+", "de": true }
+      ]
+    },
+    {
+      "comp": "UEFA Conference League · K.-o.-Phase 2027",
+      "matches": [
+        { "date": "Do., 11.03. & 18.03.2027 · 18:45 / 21:00 Uhr", "teams": "Achtelfinale: SC Freiburg – Sieger Play-offs", "tv": "RTL / NITRO / RTL+ / Sky Sport", "de": true, "tbd": true },
+        { "date": "Nach Play-offs (Feb. 2027) · Auslosung/Ansetzung offen", "teams": "Weitere Achtelfinal-Paarungen noch nicht feststehend (siehe UEFA UECL)", "tv": "RTL+ / Sky Sport", "de": false, "tbd": true }
+      ]
+    }
+  ]
+}
