@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v84'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v85'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -1825,15 +1825,26 @@
           : ev.sport;
 
         const dedupedEvents = [];
-        const bySport = new Map();
+        const seenEvents = new Map();
         for (const ev of previewEvents) {
-          const key = norm(ev.sport);
-          const idx = bySport.get(key);
-          if (idx === undefined) {
-            bySport.set(key, dedupedEvents.length);
-            dedupedEvents.push(ev);
-          } else if (Array.isArray(ev.matches) && ev.matches.length && !dedupedEvents[idx].matches?.length) {
-            dedupedEvents[idx] = ev;
+          const key = norm(ev.id || `${ev.sport} ${ev.title}`);
+          const sportKey = norm(ev.sport);
+          const existingIdx = seenEvents.get(key);
+          if (existingIdx === undefined) {
+            // Legacy-Handball-Dubletten aus älteren JSON-Ständen weiterhin zusammenführen
+            const sameSportIdx = sportKey === 'handball'
+              ? dedupedEvents.findIndex(item => norm(item.sport) === 'handball')
+              : -1;
+            if (sameSportIdx !== -1) {
+              if (Array.isArray(ev.matches) && ev.matches.length && !dedupedEvents[sameSportIdx].matches?.length) {
+                dedupedEvents[sameSportIdx] = ev;
+              }
+            } else {
+              seenEvents.set(key, dedupedEvents.length);
+              dedupedEvents.push(ev);
+            }
+          } else if (Array.isArray(ev.matches) && ev.matches.length && !dedupedEvents[existingIdx].matches?.length) {
+            dedupedEvents[existingIdx] = ev;
           }
         }
 
@@ -1856,15 +1867,22 @@
             details.append(el('strong', `${formatEventSport(ev)} · ${ev.title}`));
             details.append(el('div', ev.schedule, 'meta'));
             if (Array.isArray(ev.matches) && ev.matches.length) {
+              const scheduleBox = document.createElement('details');
+              scheduleBox.className = 'err-details';
+              scheduleBox.append(el('summary', `Spielplan anzeigen (${ev.matches.length} Spiele)`));
+              const listBox = el('div', undefined, 'diag-box');
               const lines = ev.matches.map(m => {
                 const dt = m.date ? new Date(m.date) : null;
                 const when = dt && !Number.isNaN(dt.getTime())
                   ? dt.toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr'
                   : (m.date || '');
                 const score = m.score ? ` · ${m.score}` : '';
-                return `${when}: ${m.homeTeam} – ${m.awayTeam}${score} (${m.venue || m.stage || ''})`;
+                const place = [m.stage, m.venue].filter(Boolean).join(', ');
+                return `${when}: ${m.homeTeam} – ${m.awayTeam}${score}${place ? ` (${place})` : ''}`;
               });
-              details.append(el('div', lines.join(' | '), 'diag-box'));
+              listBox.textContent = lines.join('\n');
+              scheduleBox.append(listBox);
+              details.append(scheduleBox);
             }
             row.append(details);
             const actions = el('div', undefined, 'actions');
