@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v74'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v75'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -450,14 +450,15 @@
         .replace(/[^a-z0-9]+/g, ' ')
         .trim();
 
-      function isSignLanguage(item) {
+	  function isSignLanguage(item) {
         const raw = `${item.topic || ''} ${item.title || ''} ${item.url_website || ''} ${item.url_video || ''}`;
         const t = norm(raw);
         return (
-          /geba?rdensprache|gebaerdensprache|gehoerlosenfassung|audiodeskription|klare sprache|leichte sprache|sign language/.test(t) ||
+          /geba?rdensprache|gebaerdensprache|gehoerlosenfassung|audiodeskription|klare sprache|leichte sprache|einfache sprache|sign language/.test(t) ||
           /\bdgs\b/.test(t) ||
-          /\(\s*(dgs|ad|omu)\s*\)/i.test(raw) ||
-          /mit\s+dgs/i.test(t)
+          /\(\s*(dgs|ad|omu|ls|es)\s*\)/i.test(raw) ||
+          /mit\s+dgs/i.test(t) ||
+          /in\s+(einfacher|leichter)\s+sprache/i.test(t)
         );
       }
 
