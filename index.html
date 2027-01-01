@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v67'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v68'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -948,7 +948,62 @@
 				min20(item)
 			}
 		  ]
-		}
+		},
+	  news: {
+          days: 3,
+          altDays: 7,
+          groupBy: 'day',
+          subtitle: d => `Folgen der letzten ${d} Tage · Nach Tag gruppiert · Uhrzeit aufsteigend`,
+          shows: [
+            {
+              name: 'tagesschau',
+              channel: 'ARD',
+              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: [
+                { query: 'tagesschau', fields: ['topic'], channel: 'ARD' }
+              ],
+              match: (item, text, ch) =>
+                (norm(item.topic) === 'tagesschau' || text.includes('tagesschau')) &&
+                (!ch || ch.includes('ard') || ch.includes('daserste') || ch.includes('tagesschau'))
+            },
+            {
+              name: 'tagesthemen',
+              channel: 'ARD',
+              ruleInfo: 'Ab 18:00 Uhr · Ohne Gebärdensprache',
+              timeRule: 'newsEvening',
+              queries: [
+                { query: 'tagesthemen', fields: ['topic'], channel: 'ARD' }
+              ],
+              match: (item, text, ch) =>
+                (norm(item.topic) === 'tagesthemen' || text.includes('tagesthemen')) &&
+                (!ch || ch.includes('ard') || ch.includes('daserste') || ch.includes('tagesschau'))
+            },
+            {
+              name: 'heute',
+              channel: 'ZDF',
+              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: [
+                { query: 'heute', fields: ['topic'], channel: 'ZDF' }
+              ],
+              match: (item, text, ch) =>
+                norm(item.topic) === 'heute' && (!ch || ch.includes('zdf'))
+            },
+            {
+              name: 'heute journal',
+              channel: 'ZDF',
+              ruleInfo: 'Ab 18:00 Uhr · Ohne Gebärdensprache',
+              timeRule: 'newsEvening',
+              queries: [
+                { query: 'heute journal', fields: ['topic'], channel: 'ZDF' }
+              ],
+              match: (item, text, ch) =>
+                (norm(item.topic).includes('heute journal') || text.includes('heute journal')) &&
+                (!ch || ch.includes('zdf'))
+            }
+          ]
+        }
 	  };
 
       let activeTab = 'talks';
@@ -1820,18 +1875,70 @@
         return matchupKey.includes(a) && matchupKey.includes(b);
       }
 	  
-	  function guessGermanNflTv(dateObj, fallbackBroadcast = '', matchup = '', weekKey = '') {
+	  const RTL_NFL_SCHEDULE = [
+        {
+          dateLocal: '2027-01-06',
+          timeLocal: '22:30',
+          pair: ['steelers', 'ravens'],
+          tv: 'NITRO · sport.de Liveticker'
+        },
+        {
+          dateLocal: '2027-01-07',
+          timeLocal: '19:00',
+          pair: ['jaguars', 'titans'],
+          tv: 'RTL · sport.de Liveticker'
+        },
+        {
+          dateLocal: '2027-01-07',
+          timeLocal: '19:00',
+          pair: ['buccaneers', 'panthers'],
+          tv: 'RTL+ Stream · sport.de Liveticker'
+        },
+        {
+          dateLocal: '2027-01-07',
+          timeLocal: '22:25',
+          pair: ['bears', 'packers'],
+          tv: 'RTL · sport.de Liveticker'
+        }
+      ];
+
+      function formatLocalDateKey(dateObj) {
+        if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) return '';
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatLocalTimeKey(dateObj) {
+        if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) return '';
+        const h = String(dateObj.getHours()).padStart(2, '0');
+        const min = String(dateObj.getMinutes()).padStart(2, '0');
+        return `${h}:${min}`;
+      }
+
+      function guessGermanNflTv(dateObj, fallbackBroadcast = '', matchup = '', weekKey = '') {
+        const key = normalizeMatchKey(matchup);
+        const dateKey = formatLocalDateKey(dateObj);
+        const timeKey = formatLocalTimeKey(dateObj);
+
+        const scheduled = RTL_NFL_SCHEDULE.find(entry =>
+          entry.dateLocal === dateKey &&
+          entry.timeLocal === timeKey &&
+          matchesPair(key, entry.pair)
+        );
+        if (scheduled) return scheduled.tv;
+
         if (weekKey === '3-superbowl') {
           return RTL_NFL_ALLOWLIST['3-superbowl']?.tvLabel || 'RTL (Free-TV) · RTL+ · Sky · Game Pass';
         }
 
-        if (/super bowl|afc champion|nfc champion/i.test(matchup) && /lxi|super bowl/i.test(fallbackBroadcast + ' ' + matchup)) {
+        if (weekKey.startsWith('3-') || /super bowl|afc champion|nfc champion|wild card|divisional/i.test(matchup)) {
           return 'RTL (Free-TV) · RTL+ · Sky · Game Pass';
         }
 
         const rule = weekKey ? RTL_NFL_ALLOWLIST[weekKey] : null;
         if (rule) {
-          const key = normalizeMatchKey(matchup);
           if (rule.rtlTv.some(pair => matchesPair(key, pair))) {
             return 'RTL / RTL+ · Sky / Game Pass';
           }
