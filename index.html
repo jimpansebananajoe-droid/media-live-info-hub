@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v66'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v67'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -477,6 +477,13 @@
                safeURL(item.url_video_low);
       }
 
+	  // Dauer-Helper für configs.talks.shows
+      const minDuration = (item, sec) => {
+        const dur = Number(item?.duration);
+        return Number.isFinite(dur) && dur >= sec;
+      };
+      const min20 = item => minDuration(item, 1200);
+
       function el(tag, txt, cls) {
         const e = document.createElement(tag);
         if (txt !== undefined) e.textContent = txt;
@@ -497,313 +504,452 @@
       // =========================================================
       // 1 & 2. MEDIATHEK KONFIGURATION
       // =========================================================
-      const configs = {
-        talks: {
-          days: 30,
-          altDays: 7,
-          groupBy: 'week',
-          subtitle: d => `Folgen der letzten ${d} Tage · Nach Kalenderwoche gruppiert · Uhrzeit aufsteigend`,
-          shows: [
-            {
-              name: 'phoenix runde',
-              channel: 'phoenix',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
-              timeRule: 'all',
-              queries: ['phoenix runde'],
-              match: (item, text, ch) => text.includes('phoenix runde') && (!ch || ch.includes('phoenix'))
-            },
-            {
-              name: 'Markus Lanz',
-              channel: 'ZDF',
-              ruleInfo: 'Ab 18:00 Uhr · Ohne Gebärdensprache',
-              timeRule: 'evening',
-              queries: ['Markus Lanz'],
-              match: (item, text, ch) => text.includes('markus lanz') && (!ch || ch.includes('zdf'))
-            },
-            {
-              name: 'Der radioeins Kommentatoren Talk',
-              channel: 'rbb',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
-              timeRule: 'all',
-              queries: ['Kommentatoren Talk', 'radioeins Kommentatoren'],
-              match: (item, text, ch) => (text.includes('kommentatoren talk') || text.includes('kommentatorentalk')) && (ch.includes('rbb') || ch.includes('radio') || ch.includes('ard'))
-            },
-            {
-              name: 'THADEUSZ und die Beobachter',
-              channel: 'rbb',
-              ruleInfo: 'Ab 18:00 Uhr · Ohne Gebärdensprache',
-              timeRule: 'evening',
-              queries: ['THADEUSZ und die Beobachter', 'Thadeusz'],
-              match: (item, text, ch) => text.includes('thadeusz') && text.includes('beobachter') && (ch.includes('rbb') || ch.includes('ard'))
-            },
-            {
-              name: 'Münchner Runde',
-              channel: 'BR',
-              ruleInfo: 'Ab 18:00 Uhr · Ohne Gebärdensprache',
-              timeRule: 'evening',
-              queries: ['Münchner Runde'],
-              match: (item, text, ch) => text.includes('munchner runde') && ch.includes('br')
-            },
-            {
-              name: 'Django Asyl',
-              channel: 'BR',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
-              timeRule: 'all',
-              queries: ['Django Asyl'],
-              match: (item, text, ch) => text.includes('django asyl') && (!ch || ch.includes('br') || ch.includes('ard'))
-            },
-            {
-              name: 'Zeiglers wunderbare Welt des Fußballs',
-              channel: 'WDR',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
-              timeRule: 'all',
-              queries: ['Zeiglers wunderbare Welt des Fußballs', 'Zeigler'],
-              match: (item, text, ch) => text.includes('zeigler') && (!ch || ch.includes('wdr') || ch.includes('ard'))
-            },
-            {
-              name: 'plan b - die einzeldokus',
-              channel: 'ZDF',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
-              timeRule: 'all',
-              queries: ['plan b', 'plan b einzeldokus'],
-              match: (item, text, ch) => (text.includes('plan b') || text.includes('einzeldoku')) && (!ch || ch.includes('zdf') || ch.includes('3sat') || ch.includes('arte'))
-            },
-            {
-              name: 'heute show',
-              channel: 'ZDF',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache (Fallback mit DGS)',
-              timeRule: 'all',
-              queries: [
-                { query: 'heute-show', fields: ['topic'], channel: 'ZDF' },
-                'heute-show',
-                'heute show'
-              ],
-              match: (item, text, ch) => {
-                const topic = norm(item.topic);
-                const matchesShow =
-                  topic === 'heute show' ||
-                  topic.startsWith('heute show') ||
-                  text.includes('heute show') ||
-                  text.includes('heute-show') ||
-                  text.includes('welkes weihnachts wahnsinn');
-                return matchesShow && (!ch || ch.includes('zdf'));
-              }
-            },
-            {
-              name: 'Harald Lesch',
-              channel: 'ZDF',
-              ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
-              timeRule: 'all',
-              queries: ['Harald Lesch', 'Leschs Kosmos'],
-              match: (item, text, ch) => {
-                const ms = dateOf(item);
-                if (!ms) return false;
-                const isZdf = !ch || ch.includes('zdf');
-                const matchesShow = /\blesch\b/.test(text);
-                const dur = Number(item.duration);
-                const hasMinDuration = Number.isFinite(dur) && dur >= 1200;
-                return isZdf && matchesShow && hasMinDuration;
-              }
-            },
-            {
-              name: 'Die Anstalt',
-              channel: 'ZDF (FDZ)',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
-              timeRule: 'all',
-              queries: ['Die Anstalt'],
-              match: (item, text, ch) => text.includes('anstalt') && (!ch || ch.includes('zdf') || ch.includes('3sat'))
-            },
-            {
-              name: 'Inas Nacht',
-              channel: 'ARD',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
-              timeRule: 'all',
-              queries: ['Inas Nacht'],
-              match: (item, text, ch) => text.includes('inas nacht') && (!ch || ch.includes('ard') || ch.includes('ndr') || ch.includes('daserste'))
-            },
-            {
-              name: 'Visite',
-              channel: 'NDR',
-              ruleInfo: 'Ab 18:00 Uhr · Hauptsendung',
-              timeRule: 'evening',
-              queries: ['Visite'],
-              match: (item, text, ch) => norm(item.topic) === 'visite' && /^visite(?: |$)/.test(norm(item.title)) && ch.includes('ndr')
-            },
-            {
-              name: 'WISO',
-              channel: 'ZDF',
-              ruleInfo: 'Ganztägig · Hauptsendung & Doku ab 25 Min.',
-              timeRule: 'all',
-              queries: ['WISO'],
-              match: (item, text, ch) => ch.includes('zdf') && text.includes('wiso') && (item.duration == null || Number(item.duration) >= 1500)
-            },
+	const configs = {
+		talks: {
+		  days: 30,
+		  altDays: 7,
+		  groupBy: 'week',
+		  subtitle: d => `Folgen der letzten ${d} Tage · Nach Kalenderwoche gruppiert · Uhrzeit aufsteigend`,
+		  shows: [
 			{
-              name: 'FAKT',
-              channel: 'ARD',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
-              timeRule: 'all',
-              queries: [
-                { query: 'FAKT', fields: ['topic'], channel: 'ARD' },
-                'FAKT'
-              ],
-              match: (item, text, ch) => {
-                const topic = norm(item.topic);
-                const matchesShow = topic === 'fakt' || topic.startsWith('fakt ') || /\bfakt\b/.test(text);
-                return matchesShow && !text.includes('fakt ist') && (!ch || ch.includes('ard') || ch.includes('mdr') || ch.includes('rbb') || ch.includes('daserste'));
-              }
-            },
-            {
-              name: 'fakt ist!',
-              channel: 'MDR',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
-              timeRule: 'all',
-              queries: [
-                { query: 'fakt ist', fields: ['topic'], channel: 'MDR' },
-                'fakt ist!'
-              ],
-              match: (item, text, ch) => {
-                const matchesShow = text.includes('fakt ist') || norm(item.topic).includes('fakt ist');
-                return matchesShow && (!ch || ch.includes('mdr') || ch.includes('ard'));
-              }
-            },
+			  name: 'phoenix runde',
+			  channel: 'phoenix',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['phoenix runde'],
+			  match: (item, text, ch) =>
+				text.includes('phoenix runde') && (!ch || ch.includes('phoenix')) && min20(item)
+			},
 			{
-              name: 'Sportschau',
-              channel: 'ARD',
-              ruleInfo: 'Samstags ab 18:00 Uhr · Min. 60 Min. · Ohne Gebärdensprache',
-              timeRule: 'all',
-              queries: [
-                { query: 'Sportschau', fields: ['topic'], channel: 'ARD', minDur: 3600 },
-                'Sportschau'
-              ],
-              match: (item, text, ch) => {
-                const ms = dateOf(item);
-                if (!ms) return false;
-
-                const d = new Date(ms);
-                const isSaturday = d.getDay() === 6; // 6 = Samstag
-                const minutes = d.getHours() * 60 + d.getMinutes();
-                const isFrom18 = minutes >= 18 * 60;
-
-                const isArd = !ch || ch.includes('ard') || ch.includes('daserste') || ch.includes('sportschau');
-                const matchesShow = text.includes('sportschau') || norm(item.topic).includes('sportschau');
-
-                const dur = Number(item.duration);
-                const hasMinDuration = Number.isFinite(dur) && dur >= 3600;
-
-                return isSaturday && isFrom18 && isArd && matchesShow && hasMinDuration;
-              }
-            },
-            {
-              name: 'das aktuelle sportstudio',
-              channel: 'ZDF',
-              ruleInfo: 'Samstags 21:45–23:30 Uhr · Ohne Gebärdensprache',
-              timeRule: 'all',
-              queries: [
-                { query: 'sportstudio', fields: ['topic'], channel: 'ZDF' },
-                'das aktuelle sportstudio'
-              ],
-              match: (item, text, ch) => {
-                const d = new Date(dateOf(item));
-                const isSaturday = d.getDay() === 6; // 6 = Samstag
-                const minutes = d.getHours() * 60 + d.getMinutes();
-                const inWindow = minutes >= (21 * 60 + 45) && minutes <= (23 * 60 + 30);
-                const isZdf = !ch || ch.includes('zdf');
-                const matchesShow = text.includes('sportstudio') || norm(item.topic).includes('sportstudio');
-                return isSaturday && inWindow && isZdf && matchesShow;
-              }
-            }
-          ]
-        },
-        news: {
-          days: 3,
-          altDays: 7,
-          groupBy: 'day',
-          subtitle: d => `Nachrichten der letzten ${d} Tage · Nur 18:00–23:59 Uhr · Nach Tag gruppiert · Uhrzeit aufsteigend`,
-          shows: [
-            {
-              name: 'ZDF heute (19:00 Uhr)',
-              channel: 'ZDF',
-              ruleInfo: '18:00–23:59 Uhr · Ab 10 Min. · Ohne Gebärdensprache',
-              timeRule: 'newsEvening',
-              queries: ['heute 19:00', 'ZDF heute'],
-              match: (item, text, ch) => {
-                if (!ch.includes('zdf')) return false;
-                if (text.includes('journal') || text.includes('xpress') || text.includes('100 sekunden') || text.includes('wetter') || text.includes('sport') || text.includes('in europe') || text.includes('shabbat')) return false;
-                const dur = Number(item.duration);
-                if (Number.isFinite(dur) && dur > 0 && dur < 480) return false;
-                const topic = norm(item.topic);
-                const title = norm(item.title);
-                if (topic === 'heute' || topic.startsWith('zdf heute') || topic.startsWith('heute 19')) return true;
-                return / heute /.test(title) && (title.includes('19 00') || title.includes('sendung vom') || title.includes('ganze sendung'));
-              }
-            },
-            {
-              name: 'MDR aktuell (19:30 Uhr)',
-              channel: 'MDR',
-              ruleInfo: '18:00–23:59 Uhr · Ab 10 Min.',
-              timeRule: 'newsEvening',
-              queries: ['MDR aktuell 19:30', 'MDR aktuell'],
-              match: (item, text, ch) => {
-                if (!ch.includes('mdr')) return false;
-                if (!text.includes('mdr aktuell')) return false;
-                const dur = Number(item.duration);
-                if (Number.isFinite(dur) && dur > 0 && dur < 600) return false;
-                return !text.includes('11 00') && !text.includes('14 00') && !text.includes('16 00') && !text.includes('17 45');
-              }
-            },
-            {
-              name: 'ARD tagesschau (20:00 Uhr)',
-              channel: 'ARD',
-              ruleInfo: '18:00–23:59 Uhr · Ab 10 Min. · Ohne Gebärdensprache',
-              timeRule: 'newsEvening',
-              queries: ['tagesschau 20:00', 'tagesschau'],
-              match: (item, text, ch) => {
-                if (!ch.includes('ard') && !ch.includes('daserste')) return false;
-                if (!text.includes('tagesschau')) return false;
-                if (text.includes('100 sekunden') || text.includes('tagesthemen') || text.includes('nachtmagazin') || text.includes('vor 20') || text.includes('in einfacher sprache')) return false;
-                const dur = Number(item.duration);
-                if (Number.isFinite(dur) && dur > 0 && dur < 600) return false;
-                return !text.includes('12 00') && !text.includes('14 00') && !text.includes('15 00') && !text.includes('16 00') && !text.includes('17 00');
-              }
-            },
-            {
-              name: 'ZDF heute journal',
-              channel: 'ZDF',
-              ruleInfo: '18:00–23:59 Uhr · Ab 10 Min. · Ohne update',
-              timeRule: 'newsEvening',
-              queries: [
-                { query: 'heute journal', channel: 'ZDF', minDur: 600 },
-                { query: 'heute journal', fields: ['topic'], channel: 'ZDF' },
-                'heute journal vom',
-                'heute journal Sendung'
-              ],
-              match: (item, text, ch) => {
-                if (!ch.includes('zdf')) return false;
-                if (!text.includes('heute journal')) return false;
-                if (text.includes('update')) return false;
-                const dur = Number(item.duration);
-                return !Number.isFinite(dur) || dur === 0 || dur >= 600;
-              }
-            },
-            {
-              name: 'ARD tagesthemen',
-              channel: 'ARD',
-              ruleInfo: '18:00–23:59 Uhr · Ab 10 Min.',
-              timeRule: 'newsEvening',
-              queries: [
-                { query: 'tagesthemen', channel: 'ARD', minDur: 600 },
-                'tagesthemen'
-              ],
-              match: (item, text, ch) => {
-                if (!ch.includes('ard') && !ch.includes('daserste')) return false;
-                if (!text.includes('tagesthemen')) return false;
-                const dur = Number(item.duration);
-                return !Number.isFinite(dur) || dur === 0 || dur >= 600;
-              }
-            }
-          ]
-        }
-      };
+			  name: 'Markus Lanz',
+			  channel: 'ZDF',
+			  ruleInfo: 'Ab 18:00 Uhr · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'evening',
+			  queries: ['Markus Lanz'],
+			  match: (item, text, ch) =>
+				text.includes('markus lanz') && (!ch || ch.includes('zdf')) && min20(item)
+			},
+			{
+			  name: 'Der radioeins Kommentatoren Talk',
+			  channel: 'rbb',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['Kommentatoren Talk', 'radioeins Kommentatoren'],
+			  match: (item, text, ch) =>
+				(text.includes('kommentatoren talk') || text.includes('kommentatorentalk')) &&
+				(ch.includes('rbb') || ch.includes('radio') || ch.includes('ard')) &&
+				min20(item)
+			},
+			{
+			  name: 'THADEUSZ und die Beobachter',
+			  channel: 'rbb',
+			  ruleInfo: 'Ab 18:00 Uhr · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'evening',
+			  queries: ['THADEUSZ und die Beobachter', 'Thadeusz'],
+			  match: (item, text, ch) =>
+				text.includes('thadeusz') &&
+				text.includes('beobachter') &&
+				(ch.includes('rbb') || ch.includes('ard')) &&
+				min20(item)
+			},
+			{
+			  name: 'Münchner Runde',
+			  channel: 'BR',
+			  ruleInfo: 'Ab 18:00 Uhr · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'evening',
+			  queries: ['Münchner Runde'],
+			  match: (item, text, ch) =>
+				text.includes('munchner runde') && ch.includes('br') && min20(item)
+			},
+			{
+			  name: 'Django Asyl',
+			  channel: 'BR',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['Django Asyl'],
+			  match: (item, text, ch) =>
+				text.includes('django asyl') && (!ch || ch.includes('br') || ch.includes('ard')) && min20(item)
+			},
+			{
+			  name: 'Zeiglers wunderbare Welt des Fußballs',
+			  channel: 'WDR',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['Zeiglers wunderbare Welt des Fußballs', 'Zeigler'],
+			  match: (item, text, ch) =>
+				text.includes('zeigler') && (!ch || ch.includes('wdr') || ch.includes('ard')) && min20(item)
+			},
+			{
+			  name: 'plan b - die einzeldokus',
+			  channel: 'ZDF',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['plan b', 'plan b einzeldokus'],
+			  match: (item, text, ch) =>
+				(text.includes('plan b') || text.includes('einzeldoku')) &&
+				(!ch || ch.includes('zdf') || ch.includes('3sat') || ch.includes('arte')) &&
+				min20(item)
+			},
+			{
+			  name: 'heute show',
+			  channel: 'ZDF',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache (Fallback mit DGS)',
+			  timeRule: 'all',
+			  queries: [
+				{ query: 'heute-show', fields: ['topic'], channel: 'ZDF' },
+				'heute-show',
+				'heute show'
+			  ],
+			  match: (item, text, ch) => {
+				const topic = norm(item.topic);
+				const matchesShow =
+				  topic === 'heute show' ||
+				  topic.startsWith('heute show') ||
+				  text.includes('heute show') ||
+				  text.includes('heute-show') ||
+				  text.includes('welkes weihnachts wahnsinn');
+				return matchesShow && (!ch || ch.includes('zdf')) && min20(item);
+			  }
+			},
+			{
+			  name: 'Harald Lesch',
+			  channel: 'ZDF',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['Harald Lesch', 'Leschs Kosmos'],
+			  match: (item, text, ch) =>
+				Boolean(dateOf(item)) && (!ch || ch.includes('zdf')) && /\blesch\b/.test(text) && min20(item)
+			},
+			{
+			  name: 'Die Anstalt',
+			  channel: 'ZDF (FDZ)',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['Die Anstalt'],
+			  match: (item, text, ch) =>
+				text.includes('anstalt') && (!ch || ch.includes('zdf') || ch.includes('3sat')) && min20(item)
+			},
+			{
+			  name: 'Inas Nacht',
+			  channel: 'ARD',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['Inas Nacht'],
+			  match: (item, text, ch) =>
+				text.includes('inas nacht') &&
+				(!ch || ch.includes('ard') || ch.includes('ndr') || ch.includes('daserste')) &&
+				min20(item)
+			},
+			{
+			  name: 'Visite',
+			  channel: 'NDR',
+			  ruleInfo: 'Ab 18:00 Uhr · Min. 20 Min. · Hauptsendung',
+			  timeRule: 'evening',
+			  queries: ['Visite'],
+			  match: (item, text, ch) =>
+				norm(item.topic) === 'visite' &&
+				/^visite(?: |$)/.test(norm(item.title)) &&
+				ch.includes('ndr') &&
+				min20(item)
+			},
+			{
+			  name: 'WISO',
+			  channel: 'ZDF',
+			  ruleInfo: 'Ganztägig · Hauptsendung & Doku ab 25 Min.',
+			  timeRule: 'all',
+			  queries: ['WISO'],
+			  match: (item, text, ch) =>
+				ch.includes('zdf') && text.includes('wiso') && (item.duration == null || minDuration(item, 1500))
+			},
+			{
+			  name: 'FAKT',
+			  channel: 'ARD',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: [
+				{ query: 'FAKT', fields: ['topic'], channel: 'ARD' },
+				'FAKT'
+			  ],
+			  match: (item, text, ch) => {
+				const topic = norm(item.topic);
+				const matchesShow = topic === 'fakt' || topic.startsWith('fakt ') || /\bfakt\b/.test(text);
+				return matchesShow &&
+				  !text.includes('fakt ist') &&
+				  (!ch || ch.includes('ard') || ch.includes('mdr') || ch.includes('rbb') || ch.includes('daserste')) &&
+				  min20(item);
+			  }
+			},
+			{
+			  name: 'fakt ist!',
+			  channel: 'MDR',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: [
+				{ query: 'fakt ist', fields: ['topic'], channel: 'MDR' },
+				'fakt ist!'
+			  ],
+			  match: (item, text, ch) =>
+				(text.includes('fakt ist') || norm(item.topic).includes('fakt ist')) &&
+				(!ch || ch.includes('mdr') || ch.includes('ard')) &&
+				min20(item)
+			},
+			{
+			  name: 'Sportschau',
+			  channel: 'ARD',
+			  ruleInfo: 'Samstags ab 18:00 Uhr · Min. 60 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: [
+				{ query: 'Sportschau', fields: ['topic'], channel: 'ARD', minDur: 3600 },
+				'Sportschau'
+			  ],
+			  match: (item, text, ch) => {
+				const ms = dateOf(item);
+				if (!ms) return false;
+				const d = new Date(ms);
+				const mins = d.getHours() * 60 + d.getMinutes();
+				const isArd = !ch || ch.includes('ard') || ch.includes('daserste') || ch.includes('sportschau');
+				const matchesShow = text.includes('sportschau') || norm(item.topic).includes('sportschau');
+				return d.getDay() === 6 && mins >= 18 * 60 && isArd && matchesShow && minDuration(item, 3600);
+			  }
+			},
+			{
+			  name: 'das aktuelle sportstudio',
+			  channel: 'ZDF',
+			  ruleInfo: 'Samstags 21:45–23:30 Uhr · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: [
+				{ query: 'sportstudio', fields: ['topic'], channel: 'ZDF' },
+				'das aktuelle sportstudio'
+			  ],
+			  match: (item, text, ch) => {
+				const d = new Date(dateOf(item));
+				const mins = d.getHours() * 60 + d.getMinutes();
+				const isZdf = !ch || ch.includes('zdf');
+				const matchesShow = text.includes('sportstudio') || norm(item.topic).includes('sportstudio');
+				return d.getDay() === 6 && mins >= 21 * 60 + 45 && mins <= 23 * 60 + 30 && isZdf && matchesShow;
+			  }
+			},
+			{
+			  name: 'Quarks',
+			  channel: 'WDR / ARD',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['Quarks'],
+			  match: (item, text, ch) =>
+				text.includes('quarks') &&
+				(!ch || ch.includes('wdr') || ch.includes('ard') || ch.includes('daserste')) &&
+				min20(item)
+			},
+			{
+			  name: 'maybrit illner',
+			  channel: 'ZDF',
+			  ruleInfo: 'Ab 18:00 Uhr · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'evening',
+			  queries: ['maybrit illner'],
+			  match: (item, text, ch) =>
+				text.includes('maybrit illner') && (!ch || ch.includes('zdf')) && min20(item)
+			},
+			{
+			  name: 'Reschke Fernsehen',
+			  channel: 'NDR / ARD',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['Reschke Fernsehen'],
+			  match: (item, text, ch) =>
+				text.includes('reschke fernsehen') &&
+				(!ch || ch.includes('ndr') || ch.includes('ard') || ch.includes('daserste')) &&
+				min20(item)
+			},
+			{
+			  name: 'frontal',
+			  channel: 'ZDF',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['frontal'],
+			  match: (item, text, ch) =>
+				/\bfrontal\b/.test(text) && (!ch || ch.includes('zdf')) && min20(item)
+			},
+			{
+			  name: 'REPORT MAINZ',
+			  channel: 'SWR / ARD',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['REPORT MAINZ'],
+			  match: (item, text, ch) =>
+				text.includes('report mainz') &&
+				(!ch || ch.includes('swr') || ch.includes('ard') || ch.includes('daserste')) &&
+				min20(item)
+			},
+			{
+			  name: 'auslandsjournal',
+			  channel: 'ZDF',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['auslandsjournal'],
+			  match: (item, text, ch) =>
+				text.includes('auslandsjournal') && (!ch || ch.includes('zdf')) && min20(item)
+			},
+			{
+			  name: 'Hart aber fair',
+			  channel: 'WDR / ARD',
+			  ruleInfo: 'Ab 18:00 Uhr · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'evening',
+			  queries: ['Hart aber fair'],
+			  match: (item, text, ch) =>
+				text.includes('hart aber fair') &&
+				(!ch || ch.includes('wdr') || ch.includes('ard') || ch.includes('daserste')) &&
+				min20(item)
+			},
+			{
+			  name: 'maischberger',
+			  channel: 'WDR / ARD',
+			  ruleInfo: 'Ab 18:00 Uhr · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'evening',
+			  queries: ['maischberger'],
+			  match: (item, text, ch) =>
+				text.includes('maischberger') &&
+				(!ch || ch.includes('wdr') || ch.includes('ard') || ch.includes('daserste')) &&
+				min20(item)
+			},
+			{
+			  name: 'Plusminus',
+			  channel: 'ARD',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['Plusminus'],
+			  match: (item, text, ch) =>
+				text.includes('plusminus') &&
+				(!ch ||
+				  ch.includes('ard') ||
+				  ch.includes('daserste') ||
+				  ch.includes('hr') ||
+				  ch.includes('mdr') ||
+				  ch.includes('ndr') ||
+				  ch.includes('swr') ||
+				  ch.includes('wdr')) &&
+				min20(item)
+			},
+			{
+			  name: 'aspekte',
+			  channel: 'ZDF',
+			  ruleInfo: 'Ab 18:00 Uhr · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'evening',
+			  queries: ['aspekte'],
+			  match: (item, text, ch) =>
+				/\baspekte\b/.test(text) && (!ch || ch.includes('zdf')) && min20(item)
+			},
+			{
+			  name: 'Monitor',
+			  channel: 'WDR / ARD',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['Monitor'],
+			  match: (item, text, ch) =>
+				/\bmonitor\b/.test(text) &&
+				(!ch || ch.includes('wdr') || ch.includes('ard') || ch.includes('daserste')) &&
+				min20(item)
+			},
+			{
+			  name: 'extra 3',
+			  channel: 'NDR / ARD',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['extra 3'],
+			  match: (item, text, ch) =>
+				text.includes('extra 3') &&
+				(!ch || ch.includes('ndr') || ch.includes('ard') || ch.includes('daserste')) &&
+				min20(item)
+			},
+			{
+			  name: 'Eingesperrt mit Jan Fleischhauer',
+			  channel: 'ZDF',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['Eingesperrt', 'Jan Fleischhauer'],
+			  match: (item, text, ch) =>
+				(text.includes('eingesperrt') || text.includes('fleischhauer')) &&
+				(!ch || ch.includes('zdf')) &&
+				min20(item)
+			},
+			{
+			  name: 'Precht',
+			  channel: 'ZDF',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['Precht'],
+			  match: (item, text, ch) =>
+				/\bprecht\b/.test(text) && (!ch || ch.includes('zdf')) && min20(item)
+			},
+			{
+			  name: 'ttt – titel, thesen, temperamente',
+			  channel: 'ARD',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['ttt', 'titel thesen temperamente'],
+			  match: (item, text, ch) =>
+				(/\bttt\b/.test(text) || text.includes('titel thesen temperamente')) &&
+				(!ch ||
+				  ch.includes('ard') ||
+				  ch.includes('daserste') ||
+				  ch.includes('mdr') ||
+				  ch.includes('br') ||
+				  ch.includes('ndr') ||
+				  ch.includes('swr') ||
+				  ch.includes('rbb')) &&
+				min20(item)
+			},
+			{
+			  name: 'Kontraste',
+			  channel: 'rbb / ARD',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['Kontraste'],
+			  match: (item, text, ch) =>
+				text.includes('kontraste') &&
+				(!ch || ch.includes('rbb') || ch.includes('ard') || ch.includes('daserste')) &&
+				min20(item)
+			},
+			{
+			  name: 'Europamagazin',
+			  channel: 'ARD',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['Europamagazin'],
+			  match: (item, text, ch) =>
+				text.includes('europamagazin') &&
+				(!ch ||
+				  ch.includes('ard') ||
+				  ch.includes('daserste') ||
+				  ch.includes('wdr') ||
+				  ch.includes('swr') ||
+				  ch.includes('mdr')) &&
+				min20(item)
+			},
+			{
+			  name: 'Presseclub',
+			  channel: 'WDR / ARD',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'all',
+			  queries: ['Presseclub'],
+			  match: (item, text, ch) =>
+				text.includes('presseclub') &&
+				(!ch || ch.includes('wdr') || ch.includes('ard') || ch.includes('phoenix')) &&
+				min20(item)
+			},
+			{
+			  name: 'Caren Miosga',
+			  channel: 'NDR / ARD',
+			  ruleInfo: 'Ab 18:00 Uhr · Min. 20 Min. · Ohne Gebärdensprache',
+			  timeRule: 'evening',
+			  queries: ['Caren Miosga'],
+			  match: (item, text, ch) =>
+				text.includes('miosga') &&
+				(!ch || ch.includes('ndr') || ch.includes('ard') || ch.includes('daserste')) &&
+				min20(item)
+			}
+		  ]
+		}
+	  };
 
       let activeTab = 'talks';
       let entries = [];
@@ -1173,10 +1319,10 @@
       // 3. MONITORING TAB
       // =========================================================
       function renderMonitoring() {
-        const allShows = [
-          ...configs.talks.shows.map(s => ({ ...s, area: 'Talks & Mags', days: configs.talks.days })),
-          ...configs.news.shows.map(s => ({ ...s, area: 'News', days: configs.news.days }))
-        ].sort((a, b) => a.name.localeCompare(b.name, 'de'));
+		const allShows = [
+		  ...configs.talks.shows.map(s => ({ ...s, area: 'Talks & Mags', days: configs.talks.days })),
+		  ...configs.news.shows.map(s => ({ ...s, area: 'News', days: configs.news.days }))
+		].sort((a, b) => a.name.localeCompare(b.name, 'de'));
 
         const container = $('monitoring-content');
         container.replaceChildren();
