@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v60'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v61'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -1293,8 +1293,11 @@
         try {
           const res = await fetch(`./data/${league}-season.json`, { cache: 'no-store' });
           if (res.ok) {
-            const all = await res.json();
-            if (Array.isArray(all) && all.length) result = all;
+			const raw = await res.json();
+			const matches = Array.isArray(raw)
+			  ? raw
+			  : (Array.isArray(raw?.value) ? raw.value : []);
+			if (matches.length) result = matches;
           }
         } catch {
           // Fallback auf OpenLigaDB-API
