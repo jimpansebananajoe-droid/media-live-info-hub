@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v62'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v63'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -1674,35 +1674,31 @@
           }
         }
 
-        if (!data) {
+		if (!data) {
           try {
             const resLocal = await fetch('./data/nfl.json', { cache: 'no-store' });
-		   if (!data) {
-			  try {
-				const resLocal = await fetch('./data/nfl.json', { cache: 'no-store' });
-				if (resLocal.ok) {
-				  const localJson = await resLocal.json();
-				  const allEvents = Array.isArray(localJson?.events)
-					? localJson.events
-					: (Array.isArray(localJson?.value) ? localJson.value : (Array.isArray(localJson) ? localJson : []));
+            if (resLocal.ok) {
+              const localJson = await resLocal.json();
+              const allEvents = Array.isArray(localJson?.events)
+                ? localJson.events
+                : (Array.isArray(localJson?.value) ? localJson.value : (Array.isArray(localJson) ? localJson : []));
 
-				  let events = allEvents;
-				  let weekLabel = key;
-				  if (key === 'post') {
-					events = allEvents.filter(ev => Number(ev?.seasonType) === 3);
-					weekLabel = 'Playoffs';
-				  } else if (key === '17' || key === '18') {
-					const wNum = Number(key);
-					events = allEvents.filter(ev => Number(ev?.seasonType ?? 2) === 2 && Number(ev?.week) === wNum);
-					weekLabel = `Week ${wNum}`;
-				  }
+              let events = allEvents;
+              let weekLabel = key;
+              if (key === 'post') {
+                events = allEvents.filter(ev => Number(ev?.seasonType) === 3);
+                weekLabel = 'Playoffs';
+              } else if (key === '17' || key === '18') {
+                const wNum = Number(key);
+                events = allEvents.filter(ev => Number(ev?.seasonType ?? 2) === 2 && Number(ev?.week) === wNum);
+                weekLabel = `Week ${wNum}`;
+              }
 
-				  if (events.length) {
-					data = { source: 'Lokaler Fallback (data/nfl.json)', events, weekLabel };
-				  }
-				}
-			  } catch {}
-			}
+              if (events.length) {
+                data = { source: 'Lokaler Fallback (data/nfl.json)', events, weekLabel };
+              }
+            }
+          } catch {}
         }
 
         if (!data) throw Error(lastErr || 'Keine NFL-Daten verfügbar');
