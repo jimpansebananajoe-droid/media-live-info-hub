@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v86'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v87'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -1818,7 +1818,7 @@
             }
           }
         } catch {
-          // Fallback auf fallbackEvents
+          eventsUpdatedLabel = ' · Events-JSON: Fallback aktiv (nicht erreichbar)';
         }
 
         const formatEventSport = ev => Array.isArray(ev.categories) && ev.categories.length
