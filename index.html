@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v81'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v82'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -1755,34 +1755,44 @@
 
         const previewEvents = [
           {
-            sport: 'Fußball (Frauen + Männer)',
+            sport: 'Fußball (F + M)',
             title: 'WM / EM / Klub-WM',
             schedule: 'Termine je nach Turnierzyklus (FIFA/UEFA) · teils offen',
-            tv: 'ARD / ZDF / RTL / DAZN / MagentaTV (je nach Rechtepaket)'
+            tv: 'ARD / ZDF / RTL / DAZN / MagentaTV (je nach Rechtepaket)',
+            url: 'https://www.uefa.com/',
+            linkLabel: 'Spielplan ↗'
           },
           {
-            sport: 'Handball (Frauen + Männer)',
+            sport: 'Handball (F + M)',
             title: 'EM / WM',
             schedule: 'Januar / Dezember (saisonal; genaue Spieltage über EHF/IHF)',
-            tv: 'ARD / ZDF / Eurosport / Dyn'
+            tv: 'ARD / ZDF / Eurosport / Dyn',
+            url: 'https://www.eurohandball.com/',
+            linkLabel: 'Spielplan ↗'
           },
           {
-            sport: 'Eishockey (Männer)',
+            sport: 'Eishockey (M)',
             title: 'EM / WM',
             schedule: 'Mai (IIHF-WM; genaue Ansetzungen über IIHF/DEB)',
-            tv: 'ProSieben / SAT.1 / Joyn / MagentaSport'
+            tv: 'ProSieben / SAT.1 / Joyn / MagentaSport',
+            url: 'https://www.iihf.com/',
+            linkLabel: 'Spielplan ↗'
           },
           {
-            sport: 'Olympia (Frauen + Männer)',
+            sport: 'Olympia (F + M)',
             title: 'Olympische Spiele',
             schedule: 'Sommer- & Winterspiele (nächste Zyklen über IOC)',
-            tv: 'ARD / ZDF / Eurosport'
+            tv: 'ARD / ZDF / Eurosport',
+            url: 'https://olympics.com/en/olympic-games',
+            linkLabel: 'Termine ↗'
           },
           {
-            sport: 'Turnen (Frauen)',
+            sport: 'Turnen (F)',
             title: 'EM / WM / Weltcup',
             schedule: 'Termine je nach Wettkampfkalender (DTB/FIG)',
-            tv: 'ARD / ZDF / sportschau.de / Sportdeutschland.TV'
+            tv: 'ARD / ZDF / sportschau.de / Sportdeutschland.TV',
+            url: 'https://www.dtb.de/termine',
+            linkLabel: 'Terminliste ↗'
           }
         ];
 
@@ -1804,6 +1814,13 @@
             row.append(details);
             const actions = el('div', undefined, 'actions');
             actions.append(el('span', '📺 ' + ev.tv, 'badge badge-tv'));
+            if (ev.url && safeURL(ev.url)) {
+              const link = el('a', ev.linkLabel || 'Spielplan ↗', 'btn');
+              link.href = safeURL(ev.url);
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+              actions.append(link);
+            }
             row.append(actions);
             eventsCard.append(row);
           }
@@ -1914,9 +1931,9 @@
 		},
         {
           id: 'unl',
-          league: 'UEFA Nations League · Lokaler Platzhalter',
+          league: 'UEFA Nations League · Platzhalter',
           matches: [
-            { date: 'Bitte Spieltag / Fenster prüfen', teams: 'Aktuelle Paarungen über UEFA / Sender prüfen', tv: 'RTL / RTL+ / DAZN (je nach Rechtepaket)', highlight: false }
+            { date: 'Spieltag offen', teams: 'Live-Daten über data/unl.json prüfen', tv: 'RTL / RTL+ / DAZN', highlight: false }
           ]
         }
       ];
@@ -2709,13 +2726,13 @@
         if (ueclExpired) {
           container.append(el(
             'div',
-            `Hinweis: Der hinterlegte Spielplan (${APP_VERSION}) liegt in der Vergangenheit. Bitte die externen UEFA-Links nutzen.`,
+            'Hinweis: Der hinterlegte Spielplan liegt in der Vergangenheit. Bitte die externen UEFA-Links nutzen.',
             'warn-box'
           ));
         } else if (clElExpired) {
           container.append(el(
             'div',
-            `Hinweis: Der 7. Spieltag von CL & EL (${APP_VERSION}) ist vorbei; die UECL-Termine im März sind noch nicht abgelaufen. Bitte aktuelle Ansetzungen über die UEFA-Links prüfen.`,
+            'Hinweis: Der 7. Spieltag von CL & EL ist vorbei; die UECL-Termine im März sind noch nicht abgelaufen. Bitte aktuelle Ansetzungen über die UEFA-Links prüfen.',
             'warn-box'
           ));
         }
