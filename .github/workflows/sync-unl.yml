@@ -1,0 +1,38 @@
+name: Sync UEFA Nations League JSON
+
+on:
+  schedule:
+    - cron: '0 6 * * 1,4' # Mo & Do 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-unl:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run UNL sync script
+        env:
+          UNL_FEED_URL: ${{ vars.UNL_FEED_URL }}
+        run: node scripts/sync-unl.mjs
+
+      - name: Commit updated UNL data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/unl.json data/unl-season.json data/status.json
+          if git diff --staged --quiet; then
+            echo "Keine Änderungen an den UNL-Daten."
+            exit 0
+          fi
+          git commit -m "chore: sync UNL schedule data"
+          git push
