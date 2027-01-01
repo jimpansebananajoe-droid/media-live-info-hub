@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v63'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v64'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -1633,15 +1633,19 @@
       const nflCache = new Map();
       let nflLoaded = false;
 
-      function guessGermanNflTv(dateObj, fallbackBroadcast = '') {
-        if (fallbackBroadcast) return fallbackBroadcast;
-        if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) return 'NFL Game Pass / RTL+';
-        const day = dateObj.getDay(); // 0=So, 1=Mo, 4=Do
+	  function guessGermanNflTv(dateObj, fallbackBroadcast = '') {
+        if (fallbackBroadcast) {
+          return /rtl|nitro/i.test(fallbackBroadcast)
+            ? fallbackBroadcast
+            : `${fallbackBroadcast} · DE: RTL / RTL+`;
+        }
+        if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) return 'RTL / RTL+ / NFL Game Pass';
+        const day = dateObj.getDay();
         const mins = dateObj.getHours() * 60 + dateObj.getMinutes();
         if (day === 0 && mins >= 18 * 60 && mins < 21 * 60) return 'RTL & RTL+ (19:00 CET)';
         if (day === 0 && mins >= 21 * 60) return 'RTL / DAZN / RTL+';
         if (day === 1 && mins < 6 * 60) return 'NITRO & RTL+ (SNF)';
-        return 'DAZN / NFL Game Pass';
+        return 'RTL+ / DAZN / NFL Game Pass';
       }
 
       async function fetchNflWeek(weekValue) {
@@ -1660,13 +1664,22 @@
         let data = null;
         let lastErr = '';
 
-        for (const url of urls) {
+		for (const url of urls) {
           try {
             const res = await fetchWithTimeout(url, {}, 12000);
             if (!res.ok) throw Error('HTTP ' + res.status);
             const json = await res.json();
-            if (Array.isArray(json?.events)) {
-              data = { source: 'ESPN Live', events: json.events, weekLabel: json.week?.number ? `Week ${json.week.number}` : key };
+            const rawEvents = Array.isArray(json?.events) ? json.events : [];
+            const validEvents = key === 'post'
+              ? rawEvents.filter(ev => Number(ev?.season?.type ?? json?.season?.type ?? 3) === 3)
+              : rawEvents;
+
+            if (validEvents.length) {
+              data = {
+                source: 'ESPN Live',
+                events: validEvents,
+                weekLabel: key === 'post' ? 'Playoffs' : (json.week?.number ? `Week ${json.week.number}` : key)
+              };
               break;
             }
           } catch (err) {
@@ -1687,7 +1700,7 @@
               let weekLabel = key;
               if (key === 'post') {
                 events = allEvents.filter(ev => Number(ev?.seasonType) === 3);
-                weekLabel = 'Playoffs';
+                weekLabel = events.length ? 'Playoffs' : 'Playoffs (noch keine Paarungen)';
               } else if (key === '17' || key === '18') {
                 const wNum = Number(key);
                 events = allEvents.filter(ev => Number(ev?.seasonType ?? 2) === 2 && Number(ev?.week) === wNum);
@@ -1721,7 +1734,10 @@
 
         const hasScore = state === 'in' || state === 'post';
         const scorePart = hasScore ? ` (${away.score ?? 0}:${home.score ?? 0})` : '';
-        const broadcast = comp?.broadcasts?.[0]?.names?.join(', ') || '';
+		const rawBroadcasts = Array.isArray(ev?.broadcasts) && ev.broadcasts.length
+          ? ev.broadcasts
+          : (comp?.broadcasts || []).flatMap(b => Array.isArray(b?.names) ? b.names : []);
+        const broadcast = [...new Set(rawBroadcasts.filter(Boolean))].join(', ');
 
         return {
           dateObj: startDate,
