@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v77'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v78'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -384,7 +384,7 @@
       <a class="btn" href="https://www.kicker.de/premier-league/spieltag" target="_blank" rel="noopener noreferrer">Premier League ↗</a>
 	</div>
     <div id="fubbes-content"></div>
-    <p><small>1.–3. Liga, Regionalliga Nordost &amp; DFB-Pokal über OpenLigaDB (data/bl1*.json, data/bl2*.json, data/bl3*.json, data/rlno*.json, data/dfb*.json). TV-Sender werden anhand von Liga &amp; Anstoßzeit automatisch zugeordnet (bzw. aus <code>tv</code>-Feld der JSON, falls vorhanden). Für tagesaktuelle Ansetzungen bitte die verlinkten Seiten nutzen.</small></p>
+    <p><small>1.–3. Liga, Regionalliga Nordost &amp; DFB-Pokal über OpenLigaDB (data/<liga>.json / data/<liga>-season.json). TV-Sender werden anhand von Liga &amp; Anstoßzeit automatisch zugeordnet (bzw. aus <code>tv</code>-Feld der JSON, falls vorhanden). Für tagesaktuelle Ansetzungen bitte die verlinkten Seiten nutzen.</small></p>
   </section>
 
   <!-- TAB 6: CL / EL / UECL -->
@@ -398,7 +398,7 @@
       <a class="btn btn-odds" href="https://www.oddsportal.com/football/europe/champions-league/" target="_blank" rel="noopener noreferrer">Oddsportal CL ↗</a>
     </div>
     <div id="uefa-content"></div>
-    <p><small>Lokaler Stand (7. Spieltag 2026/27, ohne automatischen Server-Abgleich). Für tagesaktuelle Änderungen und Quoten bitte die verlinkten UEFA- bzw. Oddsportal-Seiten nutzen.</small></p>
+    <p><small id="uefaFootnote">Lokaler Stand (CL/EL: 7. Spieltag · UECL: K.-o.-Slots teils offen, ohne automatischen Server-Abgleich). Für tagesaktuelle Änderungen und Quoten bitte die verlinkten UEFA- bzw. Oddsportal-Seiten nutzen.</small></p>
   </section>
 
   <!-- TAB 7: NFL -->
@@ -754,8 +754,9 @@
 				'das aktuelle sportstudio'
 			  ],
 			  match: (item, text, ch) => {
-				const ms = dateOf(item); if (!ms) return false;
-				const d = new Date(dateOf(item));
+				const ms = dateOf(item);
+				if (!ms) return false;
+				const d = new Date(ms);
 				const mins = d.getHours() * 60 + d.getMinutes();
 				const isZdf = !ch || ch.includes('zdf');
 				const matchesShow = text.includes('sportstudio') || norm(item.topic).includes('sportstudio');
@@ -905,17 +906,19 @@
 				min20(item)
 			},
 			{
-              name: 'Precht',
-              channel: 'ZDF',
-              ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Lanz & Precht · Ohne Barrierefrei-Fassungen',
-              timeRule: 'all',
-              queries: ['Precht'],
-              match: (item, text, ch) =>
-                /\bprecht\b/.test(text) &&
-                !/\blanz\s*(und|&)\s*precht\b/.test(text) &&
-                (!ch || ch.includes('zdf')) &&
-                min20(item)
-            },
+			  name: 'Precht',
+			  channel: 'ZDF',
+			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Lanz & Precht · Ohne Barrierefrei-Fassungen',
+			  timeRule: 'all',
+			  queries: ['Precht'],
+			  match: (item, text, ch) => {
+				const url = norm(item.url_website || item.url_video || '');
+				const isCombo =
+				  /\blanz\s*(und|&)\s*precht\b/.test(text) ||
+				  /lanz.*precht|precht.*lanz/.test(url);
+				return !isCombo && /\bprecht\b/.test(text) && (!ch || ch.includes('zdf')) && min20(item);
+			}
+			},
 			{
 			  name: 'ttt – titel, thesen, temperamente',
 			  channel: 'ARD',
@@ -1239,6 +1242,15 @@
           for (const item of group.items) {
             const url = bestURL(item);
             if (!url) continue;
+
+            // Sicherheits-Check: "Lanz & Precht" auch anhand der URL/Metadaten rauswerfen
+            const checkUrl = norm(item.url_website || item.url_video || url);
+            const checkText = norm(`${item.topic || ''} ${item.title || ''}`);
+            const isLanzPrecht =
+              /\blanz\s*(und|&)\s*precht\b/.test(checkText) ||
+              /lanz.*precht|precht.*lanz/.test(checkUrl);
+            if (isLanzPrecht) { crossDupes++; continue; }
+
             const dayKey = dayStart(dateOf(item));
             const key = `${norm(item.channel || group.show.channel)}|${norm(item.title || item.topic || '')}|${dayKey}`;
             if (seenKeys.has(key)) { crossDupes++; continue; }
@@ -1368,7 +1380,8 @@
         const errors = [];
         const tasks = cfg.shows.flatMap((show, showIndex) => show.queries.map(q => ({ showIndex, q })));
         const combined = cfg.shows.map(() => []);
-        let cursor = 0;
+        	
+		let cursor = 0;
         let done = 0;
 
         $('status').textContent = `Aktuelle Folgen werden gesucht (0/${tasks.length}) …`;
@@ -1421,7 +1434,8 @@
             const text = norm((item.topic || '') + ' ' + (item.title || ''));
             const ch = norm(item.channel);
             if (!time || time < cutoff || time > Date.now() || !url) continue;
-            if (/\blanz\s*(und|&)\s*precht\b/.test(text)) continue;
+            const checkUrl = norm(item.url_website || item.url_video || url);
+			if (/\blanz\s*(und|&)\s*precht\b/.test(text) || /lanz.*precht|precht.*lanz/.test(checkUrl)) continue;
 
             if (activeTab === 'news') {
               const d = new Date(time);
@@ -1498,15 +1512,21 @@
       let previewExternalItems = [];
       let previewMvwHits = new Map();
       let previewLoaded = false;
-
+	  let previewUpdatedAt = null;
+	  
       async function loadPreviewJson() {
         try {
           const res = await fetch('./data/preview.json', { cache: 'no-store' });
-          if (!res.ok) return [];
+          if (!res.ok) {
+            previewUpdatedAt = null;
+            return [];
+          }
           const raw = await res.json();
+          previewUpdatedAt = typeof raw?.updatedAt === 'string' ? raw.updatedAt : null;
           const list = Array.isArray(raw) ? raw : (Array.isArray(raw?.items) ? raw.items : []);
           return list.filter(x => x && x.name);
         } catch {
+          previewUpdatedAt = null;
           return [];
         }
       }
@@ -1609,8 +1629,9 @@
               norm(ext.showId || ext.name) === norm(s.id) || norm(ext.name) === norm(s.name)
             );
             for (const ext of localMatches) {
+              const statusLabel = ext.verified === false ? 'Unbestätigt' : 'Bestätigt';
               const when = ext.date ? `${ext.date} · ` : '';
-              details.append(el('div', `JSON-Termin: ${when}${ext.title || 'Vorgemerkt'}`, 'diag-box'));
+              details.append(el('div', `JSON (${statusLabel}): ${when}${ext.title || 'Vorgemerkt'}`, 'diag-box'));
             }
 
             const mvwHits = previewMvwHits.get(s.id) || [];
@@ -1646,8 +1667,18 @@
         }
 
         container.append(card);
+
+        let updatedLabel = '';
+        if (previewUpdatedAt) {
+          const parsed = new Date(previewUpdatedAt);
+          updatedLabel = Number.isNaN(parsed.getTime())
+            ? ` · JSON-Stand: ${previewUpdatedAt}`
+            : ` · JSON-Stand: ${parsed.toLocaleString('de-DE')}`;
+        }
+
         statusEl.textContent =
           `Watchlist aktiv · data/preview.json: ${previewExternalItems.length} Einträge` +
+          updatedLabel +
           (previewMvwHits.size ? ` · MVW-Check vorhanden` : '');
       }
 
@@ -2110,8 +2141,8 @@
         {
           comp: 'UEFA Conference League · K.-o.-Phase 2027',
           matches: [
-            { date: 'Do., 11.03. & 18.03.2027 · 18:45 / 21:00 Uhr', teams: 'Achtelfinale: SC Freiburg – Sieger Play-offs', tv: 'RTL / NITRO / RTL+ / Sky Sport', de: true },
-            { date: 'Nach Play-offs (Feb. 2027) · Auslosung/Ansetzung offen', teams: 'Weitere Achtelfinal-Paarungen noch nicht feststehend (siehe UEFA UECL)', tv: 'RTL+ / Sky Sport', de: false }
+            { date: 'Do., 11.03. & 18.03.2027 · 18:45 / 21:00 Uhr', teams: 'Achtelfinale: SC Freiburg – Sieger Play-offs', tv: 'RTL / NITRO / RTL+ / Sky Sport', de: true, tbd: true },
+            { date: 'Nach Play-offs (Feb. 2027) · Auslosung/Ansetzung offen', teams: 'Weitere Achtelfinal-Paarungen noch nicht feststehend (siehe UEFA UECL)', tv: 'RTL+ / Sky Sport', de: false, tbd: true }
           ]
         }
       ];
@@ -2482,7 +2513,34 @@
           $('refreshNfl').disabled = false;
         }
       }
-	  
+
+	  let uefaActiveData = uefaData;
+      let uefaUpdatedAt = null;
+      let uefaSourceLabel = 'Lokaler Stand';
+
+      async function loadUefaJson() {
+        const resetLocal = () => {
+          uefaActiveData = uefaData;
+          uefaUpdatedAt = null;
+          uefaSourceLabel = 'Lokaler Stand';
+        };
+        try {
+          const res = await fetch('./data/uefa.json', { cache: 'no-store' });
+          if (!res.ok) { resetLocal(); return false; }
+          const raw = await res.json();
+          const blocks = Array.isArray(raw) ? raw : (Array.isArray(raw?.blocks) ? raw.blocks : null);
+          if (!blocks || !blocks.length) { resetLocal(); return false; }
+
+          uefaActiveData = blocks;
+          uefaUpdatedAt = typeof raw?.updatedAt === 'string' ? raw.updatedAt : null;
+          uefaSourceLabel = 'data/uefa.json';
+          return true;
+        } catch {
+          resetLocal();
+          return false;
+        }
+      }
+
       function renderUefa() {
         const container = $('uefa-content');
         container.replaceChildren();
@@ -2491,11 +2549,33 @@
           ? 'Filter: Nur deutsche Teams ⇄ Alle Spiele'
           : 'Filter: Alle Spiele ⇄ Nur deutsche Teams';
 
-	  if (Date.now() > Date.parse('2027-03-20T00:00:00Z')) {
-          container.append(el('div', `Hinweis: Der hinterlegte Spielplan (${APP_VERSION}) liegt in der Vergangenheit. Bitte die externen UEFA-Links nutzen.`, 'warn-box'));
+	    const clElExpired = Date.now() > Date.parse('2027-01-22T23:59:59Z');
+        const ueclExpired = Date.now() > Date.parse('2027-03-20T00:00:00Z');
+
+        if (ueclExpired) {
+          container.append(el(
+            'div',
+            `Hinweis: Der hinterlegte Spielplan (${APP_VERSION}) liegt in der Vergangenheit. Bitte die externen UEFA-Links nutzen.`,
+            'warn-box'
+          ));
+        } else if (clElExpired) {
+          container.append(el(
+            'div',
+            `Hinweis: Der 7. Spieltag von CL & EL (${APP_VERSION}) ist vorbei; die UECL-Termine im März sind noch nicht abgelaufen. Bitte aktuelle Ansetzungen über die UEFA-Links prüfen.`,
+            'warn-box'
+          ));
         }
 
-        for (const block of uefaData) {
+		let updatedText = '';
+        if (uefaUpdatedAt) {
+          const parsed = new Date(uefaUpdatedAt);
+          updatedText = Number.isNaN(parsed.getTime())
+            ? ` · Stand: ${uefaUpdatedAt}`
+            : ` · Stand: ${parsed.toLocaleString('de-DE')}`;
+        }
+        container.append(el('div', `Quelle: ${uefaSourceLabel}${updatedText}`, 'status'));
+		
+        for (const block of uefaActiveData) {
           const list = block.matches.filter(m => {
             if (onlyGermanUefa && !m.de) return false;
             if (!q) return true;
@@ -2511,8 +2591,9 @@
               const row = el('div', undefined, 'row');
               const details = el('div', undefined, 'details');
               const strong = el('strong');
-              if (m.de) strong.append(el('span', 'DE-Team', 'badge badge-de'));
-              strong.append(document.createTextNode(m.teams));
+			  if (m.de) strong.append(el('span', 'DE-Team', 'badge badge-de'));
+			  if (m.tbd) strong.append(el('span', 'Offen / TBA', 'badge badge-dgs'));
+			  strong.append(document.createTextNode(m.teams));
               details.append(strong);
               details.append(el('div', m.date, 'meta'));
               row.append(details);
@@ -2690,8 +2771,8 @@
           $('subtitle').textContent = '1. / 2. / 3. Bundesliga, RL Nordost, DFB-Pokal & Premier League · Liga-Auswahl, Filter & Links';
           populateMatchdaySelect().then(renderFubbes);
         } else if (tab === 'uefa') {
-          $('subtitle').textContent = 'UEFA Champions League, Europa League & Conference League · Kombi (Filter + Links)';
-          renderUefa();
+		  $('subtitle').textContent = 'UEFA Champions League, Europa League & Conference League · Kombi (Filter + Links)';
+		  loadUefaJson().finally(renderUefa);
         } else if (tab === 'nfl') {
           $('subtitle').textContent = 'NFL Free-TV-Vorschau (RTL & NITRO) · Kombi (Filter + Links)';
           if (!nflLoaded) renderNfl();
@@ -2742,7 +2823,10 @@
       $('uefaSearch').addEventListener('input', renderUefa);
       $('nflSearch').addEventListener('input', renderNfl);
       $('refreshNfl')?.addEventListener('click', () => renderNfl(true));
-	  $('nflWeek')?.addEventListener('change', () => renderNfl());
+	  $('nflWeek')?.addEventListener('change', () => {
+        const val = $('nflWeek').value;
+        renderNfl(val === 'current');
+      });
 	  
       $('refreshFuel').addEventListener('click', loadFuel);
       $('fuelSort').addEventListener('change', () => {
