@@ -20,12 +20,16 @@ function normalizeMatches(raw) {
       const hasScore =
         m.HomeTeamScore !== null && m.HomeTeamScore !== undefined &&
         m.AwayTeamScore !== null && m.AwayTeamScore !== undefined;
+      const matchResults = hasScore
+        ? [{ resultOrderID: 2, pointsTeam1: Number(m.HomeTeamScore), pointsTeam2: Number(m.AwayTeamScore) }]
+        : [];
       return {
         group: { groupOrderID: Number(m?.group?.groupOrderID ?? m?.matchday ?? m?.RoundNumber ?? 1) || 1 },
         matchDateTimeLocal: isoDate,
         matchIsFinished: Boolean(m.matchIsFinished ?? m.finished ?? hasScore),
         team1: { teamName: m.team1?.teamName || m.home || m.HomeTeam || `Team A ${idx + 1}` },
         team2: { teamName: m.team2?.teamName || m.away || m.AwayTeam || `Team B ${idx + 1}` },
+        matchResults,
         tv: String(m.tv || 'RTL / RTL+ / DAZN').trim()
       };
     });
