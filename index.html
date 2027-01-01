@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v82'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v83'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -1753,9 +1753,10 @@
 
         container.append(card);
 
-        const previewEvents = [
+        const fallbackEvents = [
           {
-            sport: 'Fußball (F + M)',
+            sport: 'Fußball',
+            categories: ['F', 'M'],
             title: 'WM / EM / Klub-WM',
             schedule: 'Termine je nach Turnierzyklus (FIFA/UEFA) · teils offen',
             tv: 'ARD / ZDF / RTL / DAZN / MagentaTV (je nach Rechtepaket)',
@@ -1763,7 +1764,8 @@
             linkLabel: 'Spielplan ↗'
           },
           {
-            sport: 'Handball (F + M)',
+            sport: 'Handball',
+            categories: ['F', 'M'],
             title: 'EM / WM',
             schedule: 'Januar / Dezember (saisonal; genaue Spieltage über EHF/IHF)',
             tv: 'ARD / ZDF / Eurosport / Dyn',
@@ -1771,7 +1773,8 @@
             linkLabel: 'Spielplan ↗'
           },
           {
-            sport: 'Eishockey (M)',
+            sport: 'Eishockey',
+            categories: ['M'],
             title: 'EM / WM',
             schedule: 'Mai (IIHF-WM; genaue Ansetzungen über IIHF/DEB)',
             tv: 'ProSieben / SAT.1 / Joyn / MagentaSport',
@@ -1779,7 +1782,8 @@
             linkLabel: 'Spielplan ↗'
           },
           {
-            sport: 'Olympia (F + M)',
+            sport: 'Olympia',
+            categories: ['F', 'M'],
             title: 'Olympische Spiele',
             schedule: 'Sommer- & Winterspiele (nächste Zyklen über IOC)',
             tv: 'ARD / ZDF / Eurosport',
@@ -1787,7 +1791,8 @@
             linkLabel: 'Termine ↗'
           },
           {
-            sport: 'Turnen (F)',
+            sport: 'Turnen',
+            categories: ['F'],
             title: 'EM / WM / Weltcup',
             schedule: 'Termine je nach Wettkampfkalender (DTB/FIG)',
             tv: 'ARD / ZDF / sportschau.de / Sportdeutschland.TV',
@@ -1795,6 +1800,29 @@
             linkLabel: 'Terminliste ↗'
           }
         ];
+
+        let previewEvents = fallbackEvents;
+        let eventsUpdatedLabel = '';
+        try {
+          const evRes = await fetch('./data/events.json', { cache: 'no-store' });
+          if (evRes.ok) {
+            const evJson = await evRes.json();
+            const list = Array.isArray(evJson) ? evJson : (Array.isArray(evJson?.events) ? evJson.events : []);
+            if (list.length) previewEvents = list;
+            if (typeof evJson?.updatedAt === 'string' && evJson.updatedAt) {
+              const parsed = new Date(evJson.updatedAt);
+              eventsUpdatedLabel = Number.isNaN(parsed.getTime())
+                ? ` · Events-JSON: ${evJson.updatedAt}`
+                : ` · Events-JSON: ${parsed.toLocaleString('de-DE')}`;
+            }
+          }
+        } catch {
+          // Fallback auf fallbackEvents
+        }
+
+        const formatEventSport = ev => Array.isArray(ev.categories) && ev.categories.length
+          ? `${ev.sport} (${ev.categories.join(' + ')})`
+          : ev.sport;
 
         const filteredEvents = previewEvents.filter(ev => {
           if (!q) return true;
@@ -1809,7 +1837,7 @@
           for (const ev of filteredEvents) {
             const row = el('div', undefined, 'row');
             const details = el('div', undefined, 'details');
-            details.append(el('strong', `${ev.sport} · ${ev.title}`));
+            details.append(el('strong', `${formatEventSport(ev)} · ${ev.title}`));
             details.append(el('div', ev.schedule, 'meta'));
             row.append(details);
             const actions = el('div', undefined, 'actions');
@@ -1839,6 +1867,7 @@
           `Watchlist aktiv · data/preview.json: ${activeExternalItems.length} aktiv` +
           (expiredCount ? ` (${expiredCount} >7 Tage ausgeblendet)` : '') +
           updatedLabel +
+          eventsUpdatedLabel +
           (previewMvwHits.size ? ` · MVW-Check vorhanden` : '');
       }
 
