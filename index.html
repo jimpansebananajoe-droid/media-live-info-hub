@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v71'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v72'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -477,12 +477,18 @@
                safeURL(item.url_video_low);
       }
 
-	  // Dauer-Helper für configs.talks.shows
+	  // Dauer-Helper für configs.talks.shows & configs.news.shows
       const minDuration = (item, sec) => {
         const dur = Number(item?.duration);
         return Number.isFinite(dur) && dur >= sec;
       };
       const min20 = item => minDuration(item, 1200);
+      const isNewsClip = item => {
+        const dur = Number(item?.duration);
+        const title = norm(`${item?.topic || ''} ${item?.title || ''}`);
+        if (Number.isFinite(dur) && dur > 0 && dur < 300) return true; // unter 5 Min.
+        return /\b100\s*sekunden\b|\bkurzfassung\b|\bkurzclip\b/.test(title);
+      };
 
       function el(tag, txt, cls) {
         const e = document.createElement(tag);
