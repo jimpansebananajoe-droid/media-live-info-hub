@@ -1,7 +1,4 @@
 {
-  "updatedAt": "2027-01-02T00:18:00+01:00",
-  "events": [
-    {
       "id": "handball-wm-2027-maenner",
       "sport": "Handball",
       "categories": [
@@ -48,5 +45,3 @@
         }
       ]
     }
-  ]
-}
