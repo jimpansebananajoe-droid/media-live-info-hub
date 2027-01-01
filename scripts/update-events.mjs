@@ -19,11 +19,12 @@ function getCetIsoTimestamp() {
 
 async function fetchApiMatches() {
   try {
-    const response = await fetch(OPENLIGADB_API_URL);
+    const response = await fetch(OPENLIGADB_API_URL, { signal: AbortSignal.timeout(12000) });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
-    return await response.json();
+    const payload = await response.json();
+    return Array.isArray(payload) ? payload : [];
   } catch (err) {
     console.log(`API-Abruf fehlgeschlagen oder Liga noch nicht aktiv: ${err.message}`);
     return [];
@@ -51,8 +52,8 @@ async function updateJson() {
           if (homeApi.includes(localMatch.homeTeam) && awayApi.includes(localMatch.awayTeam)) {
             const results = apiMatch.matchResults ?? [];
             if (results.length > 0) {
-              // ResultTypeID 2 = Endergebnis, ansonsten letzter verfügbarer Zwischenstand
-              const finalRes = results.find((r) => r.resultTypeID === 2) ?? results[results.length - 1];
+              // resultOrderID / resultTypeID 2 = Endergebnis, ansonsten letzter verfügbarer Zwischenstand
+              const finalRes = results.find((r) => (r.resultOrderID ?? r.resultTypeID) === 2) ?? results[results.length - 1];
               const newScore = `${finalRes.pointsTeam1}:${finalRes.pointsTeam2}`;
               const newStatus = apiMatch.matchIsFinished ? 'finished' : 'live';
 
