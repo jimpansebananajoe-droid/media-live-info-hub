@@ -1,0 +1,13 @@
+{
+  "updatedAt": "2027-01-01T20:00:00Z",
+  "value": [
+    {
+      "group": { "groupOrderID": 1 },
+      "matchDateTimeLocal": "2027-09-23T20:45:00",
+      "matchIsFinished": false,
+      "team1": { "teamName": "Deutschland" },
+      "team2": { "teamName": "Niederlande" },
+      "tv": "RTL / RTL+"
+    }
+  ]
+}
