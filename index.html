@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v65'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v66'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -383,16 +383,18 @@
   </section>
 
   <!-- TAB 6: NFL -->
-<section id="panel-nfl" class="hidden">
-    <div class="toolbar">
-      <button id="refreshNfl" type="button">↻ Aktualisieren</button>
-      <label for="nflWeek">Woche:</label>
-      <select id="nflWeek" aria-label="NFL-Woche auswählen">
-        <option value="current">Aktuell</option>
-        <option value="17">Week 17</option>
-        <option value="18">Week 18</option>
-        <option value="post">Playoffs</option>
-      </select>
+  <section id="panel-nfl" class="hidden">
+   <div class="toolbar">
+    <button id="refreshNfl" type="button">↻ Aktualisieren</button>
+    <label for="nflWeek">Woche:</label>
+    <select id="nflWeek" aria-label="NFL-Woche auswählen">
+      <option value="current">Aktuell</option>
+      <option value="17">Week 17</option>
+      <option value="18">Week 18</option>
+      <option value="post">Playoffs (alle)</option>
+      <option value="superbowl">Super Bowl LXI</option>
+    </select>
+    <span id="nflConferenceBadge" class="badge badge-tv hidden"></span>
       <input id="nflSearch" type="search" placeholder="Team, Woche oder Sender (RTL/NITRO) …" aria-label="NFL-Spiele filtern">
       <a class="btn" href="https://www.nfl.com/schedules/" target="_blank" rel="noopener noreferrer">NFL.com ↗</a>
       <a class="btn" href="https://www.rtl.de/sport/nfl/" target="_blank" rel="noopener noreferrer">RTL NFL ↗</a>
@@ -1633,64 +1635,108 @@
       const nflCache = new Map();
       let nflLoaded = false;
 
-function guessGermanNflTv(dateObj, fallbackBroadcast = '', matchup = '') {
-        // Super Bowl LXI immer eindeutig ausweisen
+	  const RTL_NFL_ALLOWLIST = {
+        // SeasonType 2, Week 17 (Quelle: rtl.de / RTL+ Week 17)
+        '2-17': {
+          rtlTv: [
+            ['ravens', 'bengals'],
+            ['seahawks', 'panthers'],
+            ['lions', 'bears'],
+            ['broncos', 'patriots'],
+            ['texans', 'packers']
+          ],
+          rtlPlusOnly: [
+            ['giants', 'cowboys']
+          ],
+          nitroConference: true
+        },
+        // SeasonType 2, Week 18: erst eintragen, wenn RTL die Spiele offiziell veröffentlicht
+        '2-18': {
+          rtlTv: [],
+          rtlPlusOnly: [],
+          nitroConference: false
+        },
+        // SeasonType 3, Super Bowl LXI
+        '3-superbowl': {
+          rtlTv: [],
+          rtlPlusOnly: [],
+          nitroConference: false,
+          tvLabel: 'RTL (Free-TV) · RTL+ · Sky · Game Pass'
+        }
+      };
+
+      function normalizeMatchKey(matchup) {
+        return norm(matchup).replace(/\b(at|vs|@)\b/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
+      function matchesPair(matchupKey, pair) {
+        const [a, b] = pair;
+        return matchupKey.includes(a) && matchupKey.includes(b);
+      }
+	  
+	  function guessGermanNflTv(dateObj, fallbackBroadcast = '', matchup = '', weekKey = '') {
+        if (weekKey === '3-superbowl') {
+          return RTL_NFL_ALLOWLIST['3-superbowl']?.tvLabel || 'RTL (Free-TV) · RTL+ · Sky · Game Pass';
+        }
+
         if (/super bowl|afc champion|nfc champion/i.test(matchup) && /lxi|super bowl/i.test(fallbackBroadcast + ' ' + matchup)) {
           return 'RTL (Free-TV) · RTL+ · Sky · Game Pass';
         }
-        if (fallbackBroadcast) {
-          return /\b(rtl|nitro|sky|wow|game pass)\b/i.test(fallbackBroadcast)
-            ? fallbackBroadcast
-            : `${fallbackBroadcast} · DE: Sky/WOW o. Game Pass (Auswahl RTL/NITRO)`;
-        }
-        if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) {
-          return 'Sky/WOW · Game Pass (Auswahl RTL/NITRO)';
-        }
-        const day = dateObj.getDay(); // 0=So, 1=Mo, 2=Di, 5=Fr
-        const mins = dateObj.getHours() * 60 + dateObj.getMinutes();
 
-        // Night Games (TNF Fr 02:15, SNF Mo 02:20, MNF Di 02:15 MEZ) -> RTL & Sky
-        if ((day === 5 || day === 1 || day === 2) && mins >= 1 * 60 && mins <= 4 * 60) {
-          return 'RTL / NITRO (Free-TV) · Sky · Game Pass';
+        const rule = weekKey ? RTL_NFL_ALLOWLIST[weekKey] : null;
+        if (rule) {
+          const key = normalizeMatchKey(matchup);
+          if (rule.rtlTv.some(pair => matchesPair(key, pair))) {
+            return 'RTL / RTL+ · Sky / Game Pass';
+          }
+          if (rule.rtlPlusOnly.some(pair => matchesPair(key, pair))) {
+            return 'RTL+ · Game Pass';
+          }
+          return 'Kein RTL-Einzelspiel · Sky/WOW o. Game Pass';
         }
-        // Sonntag 19:00 Uhr & 22:00 Uhr -> RTL zeigt je 1 Spiel, Sky weitere + Konferenz
-        if (day === 0 && mins >= 18 * 60 && mins < 23 * 60 + 30) {
-          return 'RTL (Auswahl) · Sky/WOW · Game Pass';
+
+        if (fallbackBroadcast) {
+          return /\b(rtl|nitro)\b/i.test(fallbackBroadcast)
+            ? fallbackBroadcast
+            : `${fallbackBroadcast} · DE: Sky/WOW o. Game Pass`;
         }
+
         return 'Sky/WOW · NFL Game Pass (DAZN)';
       }
 
-      async function fetchNflWeek(weekValue) {
+	  async function fetchNflWeek(weekValue) {
         const key = weekValue || 'current';
         if (nflCache.has(key)) return nflCache.get(key);
 
+        const isLocalOnly = key === 'post' || key === 'superbowl';
         const urls = [];
-        if (key === 'current') {
-          urls.push('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard');
-        } else if (key === 'post') {
-          urls.push('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=3');
-        } else {
-          urls.push(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${encodeURIComponent(key)}`);
+
+        if (!isLocalOnly) {
+          if (key === 'current') {
+            urls.push('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard');
+          } else {
+            urls.push(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${encodeURIComponent(key)}`);
+          }
         }
 
         let data = null;
         let lastErr = '';
 
-		for (const url of urls) {
+        for (const url of urls) {
           try {
             const res = await fetchWithTimeout(url, {}, 12000);
             if (!res.ok) throw Error('HTTP ' + res.status);
             const json = await res.json();
             const rawEvents = Array.isArray(json?.events) ? json.events : [];
-            const validEvents = key === 'post'
-              ? rawEvents.filter(ev => Number(ev?.season?.type ?? json?.season?.type ?? 3) === 3)
-              : rawEvents;
 
-            if (validEvents.length) {
+            if (rawEvents.length) {
+              const espnWeek = json?.week?.number ?? (key !== 'current' ? Number(key) : null);
+              const seasonType = Number(json?.season?.type ?? 2);
               data = {
                 source: 'ESPN Live',
-                events: validEvents,
-                weekLabel: key === 'post' ? 'Playoffs' : (json.week?.number ? `Week ${json.week.number}` : key)
+                events: rawEvents,
+                weekLabel: espnWeek ? `Week ${espnWeek}` : key,
+                weekKey: espnWeek ? `${seasonType}-${espnWeek}` : ''
               };
               break;
             }
@@ -1699,31 +1745,61 @@ function guessGermanNflTv(dateObj, fallbackBroadcast = '', matchup = '') {
           }
         }
 
-		if (!data) {
+        if (!data) {
           try {
             const resLocal = await fetch('./data/nfl.json', { cache: 'no-store' });
-            if (resLocal.ok) {
-              const localJson = await resLocal.json();
-              const allEvents = Array.isArray(localJson?.events)
-                ? localJson.events
-                : (Array.isArray(localJson?.value) ? localJson.value : (Array.isArray(localJson) ? localJson : []));
+            if (!resLocal.ok) throw Error('Lokale Datei HTTP ' + resLocal.status);
 
-              let events = allEvents;
-              let weekLabel = key;
-              if (key === 'post') {
-			    events = allEvents.filter(ev => Number(ev?.seasonType) === 3);
-			    weekLabel = events.length ? 'Playoffs' : 'Playoffs (noch keine Paarungen)';
-			  } else if (key === '17' || key === '18') {
-                const wNum = Number(key);
-                events = allEvents.filter(ev => Number(ev?.seasonType ?? 2) === 2 && Number(ev?.week) === wNum);
-                weekLabel = `Week ${wNum}`;
-              }
+            const localJson = await resLocal.json();
+            const allEvents = Array.isArray(localJson?.events)
+              ? localJson.events
+              : (Array.isArray(localJson?.value) ? localJson.value : (Array.isArray(localJson) ? localJson : []));
 
-              if (events.length) {
-                data = { source: 'Lokaler Fallback (data/nfl.json)', events, weekLabel };
+            let events = allEvents;
+            let weekLabel = key;
+            let weekKey = '';
+
+            if (key === 'post') {
+              events = allEvents.filter(ev => Number(ev?.seasonType) === 3);
+              weekLabel = events.length ? 'Playoffs (alle Runden)' : 'Playoffs (noch keine Paarungen)';
+              weekKey = '3-post';
+            } else if (key === 'superbowl') {
+              events = allEvents.filter(ev =>
+                Number(ev?.seasonType) === 3 &&
+                /super\s*bowl/i.test(`${ev?.weekLabel || ''} ${ev?.statusText || ''} ${ev?.matchID || ''}`)
+              );
+              weekLabel = 'Super Bowl LXI';
+              weekKey = '3-superbowl';
+            } else if (key === '17' || key === '18') {
+              const wNum = Number(key);
+              events = allEvents.filter(ev => Number(ev?.seasonType ?? 2) === 2 && Number(ev?.week) === wNum);
+              weekLabel = `Week ${wNum}`;
+              weekKey = `2-${wNum}`;
+            } else if (key === 'current') {
+              const regEvents = allEvents.filter(ev => Number(ev?.seasonType ?? 2) === 2);
+              const maxWeek = regEvents.reduce((acc, ev) => Math.max(acc, Number(ev?.week) || 0), 0);
+              if (maxWeek > 0) {
+                events = regEvents.filter(ev => Number(ev?.week) === maxWeek);
+                weekLabel = `Week ${maxWeek}`;
+                weekKey = `2-${maxWeek}`;
               }
             }
-          } catch {}
+
+            if (events.length) {
+              data = {
+                source: 'Lokaler Fallback (data/nfl.json)',
+                events,
+                weekLabel,
+                weekKey
+              };
+            } else if (isLocalOnly) {
+              lastErr = key === 'superbowl'
+                ? 'Super Bowl LXI nicht in data/nfl.json gefunden'
+                : 'Keine Playoff-Einträge (seasonType 3) in data/nfl.json gefunden';
+            }
+          } catch (err) {
+            lastErr = err?.message || lastErr || 'Fallback fehlgeschlagen';
+          }
         }
 
         if (!data) throw Error(lastErr || 'Keine NFL-Daten verfügbar');
@@ -1731,36 +1807,69 @@ function guessGermanNflTv(dateObj, fallbackBroadcast = '', matchup = '') {
         return data;
       }
 
-      function normalizeNflEvent(ev) {
-        const comp = ev?.competitions?.[0] || {};
-        const competitors = Array.isArray(comp.competitors) ? comp.competitors : [];
-        const home = competitors.find(c => c.homeAway === 'home') || competitors[0] || {};
-        const away = competitors.find(c => c.homeAway === 'away') || competitors[1] || {};
+	  function normalizeNflEvent(ev, weekKey = '') {
+        const isLocal = Boolean(ev?.team1 || ev?.team2 || ev?.matchDateTime);
 
-        const awayName = away.team?.displayName || away.team?.shortDisplayName || 'Away';
-        const homeName = home.team?.displayName || home.team?.shortDisplayName || 'Home';
-        const startDate = ev?.date ? new Date(ev.date) : null;
-        const statusType = comp?.status?.type || ev?.status?.type || {};
-        const state = statusType.state || 'pre'; // pre | in | post
-        const detail = statusType.shortDetail || statusType.detail || 'Geplant';
+        let awayName = 'Away';
+        let homeName = 'Home';
+        let startDate = null;
+        let state = 'pre';
+        let detail = 'Geplant';
+        let scorePart = '';
+        let broadcast = '';
+        let venue = '';
 
-        const hasScore = state === 'in' || state === 'post';
-        const scorePart = hasScore ? ` (${away.score ?? 0}:${home.score ?? 0})` : '';
-		const rawBroadcasts = Array.isArray(ev?.broadcasts) && ev.broadcasts.length
-          ? ev.broadcasts
-          : (comp?.broadcasts || []).flatMap(b => Array.isArray(b?.names) ? b.names : []);
-        const broadcast = [...new Set(rawBroadcasts.filter(Boolean))].join(', ');
+        if (isLocal) {
+          homeName = ev?.team1?.teamName || 'Home';
+          awayName = ev?.team2?.teamName || 'Away';
+          startDate = ev?.matchDateTime ? new Date(ev.matchDateTime) : null;
+          state = ev?.matchIsFinished ? 'post' : 'pre';
+          detail = ev?.statusText || ev?.weekLabel || 'Geplant';
+          if (ev?.matchIsFinished) {
+            scorePart = ` (${ev?.team2?.score ?? 0}:${ev?.team1?.score ?? 0})`;
+          }
+          broadcast = Array.isArray(ev?.broadcasts) ? ev.broadcasts.join(', ') : '';
+          venue = ev?.venue || '';
+        } else {
+          const comp = ev?.competitions?.[0] || {};
+          const competitors = Array.isArray(comp.competitors) ? comp.competitors : [];
+          const home = competitors.find(c => c.homeAway === 'home') || competitors[0] || {};
+          const away = competitors.find(c => c.homeAway === 'away') || competitors[1] || {};
+
+          awayName = away.team?.displayName || away.team?.shortDisplayName || 'Away';
+          homeName = home.team?.displayName || home.team?.shortDisplayName || 'Home';
+          startDate = ev?.date ? new Date(ev.date) : null;
+          const statusType = comp?.status?.type || ev?.status?.type || {};
+          state = statusType.state || 'pre';
+          detail = statusType.shortDetail || statusType.detail || 'Geplant';
+          const hasScore = state === 'in' || state === 'post';
+          scorePart = hasScore ? ` (${away.score ?? 0}:${home.score ?? 0})` : '';
+          const rawBroadcasts = Array.isArray(ev?.broadcasts) && ev.broadcasts.length
+            ? ev.broadcasts
+            : (comp?.broadcasts || []).flatMap(b => Array.isArray(b?.names) ? b.names : []);
+          broadcast = [...new Set(rawBroadcasts.filter(Boolean))].join(', ');
+          venue = comp?.venue?.fullName || '';
+        }
+
+        // Falls ein einzelnes Event eigene seasonType/week-Felder hat, den konkreten Schlüssel bevorzugen
+		const eventWeekKey = weekKey === '3-superbowl'
+          ? '3-superbowl'
+          : ((ev?.seasonType != null && ev?.week != null)
+            ? `${Number(ev.seasonType)}-${Number(ev.week)}`
+            : weekKey);
+
+        const matchup = `${awayName} @ ${homeName}${scorePart}`;
 
         return {
           dateObj: startDate,
           dateLabel: startDate && !Number.isNaN(startDate.getTime())
-            ? startDate.toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr'
+            ? startDate.toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr'
             : 'Termin offen',
-          matchup: `${awayName} @ ${homeName}${scorePart}`,
+          matchup,
           state,
           detail,
-          tv: guessGermanNflTv(startDate, broadcast, `${awayName} @ ${homeName}`),
-          venue: comp?.venue?.fullName || ''
+          tv: guessGermanNflTv(startDate, broadcast, matchup, eventWeekKey),
+          venue
         };
       }
 
@@ -1779,11 +1888,22 @@ function guessGermanNflTv(dateObj, fallbackBroadcast = '', matchup = '') {
         statusEl.textContent = 'Lade aktuelle NFL-Spiele …';
 
         try {
-          const payload = await fetchNflWeek(weekValue);
+		  const payload = await fetchNflWeek(weekValue);
+          const weekKey = payload.weekKey || '';
+		const confBadge = $('nflConferenceBadge');
+		if (confBadge) {
+		  const confRule = RTL_NFL_ALLOWLIST[weekKey];
+		  if (confRule?.nitroConference) {
+			confBadge.textContent = 'NITRO / RTL+ Konferenz (So. 19:00)';
+			confBadge.classList.remove('hidden');
+		  } else {
+			confBadge.textContent = '';
+			confBadge.classList.add('hidden');
+		  }
+		}
           const games = payload.events
-            .map(normalizeNflEvent)
+            .map(ev => normalizeNflEvent(ev, weekKey))
             .sort((a, b) => (a.dateObj?.getTime() || 0) - (b.dateObj?.getTime() || 0));
-
           const filtered = games.filter(g => !q || norm(`${g.matchup} ${g.tv} ${g.dateLabel} ${g.detail} ${g.venue}`).includes(q));
           container.replaceChildren();
 
@@ -1832,8 +1952,8 @@ function guessGermanNflTv(dateObj, fallbackBroadcast = '', matchup = '') {
           ? 'Filter: Nur deutsche Teams ⇄ Alle Spiele'
           : 'Filter: Alle Spiele ⇄ Nur deutsche Teams';
 
-        if (Date.now() > Date.parse('2027-03-20T00:00:00Z')) {
-          container.append(el('div', 'Hinweis: Der hinterlegte v36-Spielplan liegt in der Vergangenheit. Bitte die externen UEFA-Links nutzen.', 'warn-box'));
+	  if (Date.now() > Date.parse('2027-03-20T00:00:00Z')) {
+          container.append(el('div', `Hinweis: Der hinterlegte Spielplan (${APP_VERSION}) liegt in der Vergangenheit. Bitte die externen UEFA-Links nutzen.`, 'warn-box'));
         }
 
         for (const block of uefaData) {
