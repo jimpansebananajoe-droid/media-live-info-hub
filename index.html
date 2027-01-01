@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v73'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v74'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -1382,6 +1382,12 @@
             const text = norm((item.topic || '') + ' ' + (item.title || ''));
             const ch = norm(item.channel);
             if (!time || time < cutoff || time > Date.now() || !url) continue;
+
+            if (activeTab === 'news') {
+              const d = new Date(time);
+              const mins = d.getHours() * 60 + d.getMinutes();
+              if (mins < 19 * 60 || mins >= 24 * 60) continue;
+            }
 
             const dur = Number(item.duration);
             if (activeTab === 'talks' && Number.isFinite(dur) && dur > 0 && dur < 600) continue;
