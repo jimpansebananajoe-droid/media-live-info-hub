@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v64'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v65'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -1633,19 +1633,31 @@
       const nflCache = new Map();
       let nflLoaded = false;
 
-	  function guessGermanNflTv(dateObj, fallbackBroadcast = '') {
-        if (fallbackBroadcast) {
-          return /rtl|nitro/i.test(fallbackBroadcast)
-            ? fallbackBroadcast
-            : `${fallbackBroadcast} · DE: RTL / RTL+`;
+function guessGermanNflTv(dateObj, fallbackBroadcast = '', matchup = '') {
+        // Super Bowl LXI immer eindeutig ausweisen
+        if (/super bowl|afc champion|nfc champion/i.test(matchup) && /lxi|super bowl/i.test(fallbackBroadcast + ' ' + matchup)) {
+          return 'RTL (Free-TV) · RTL+ · Sky · Game Pass';
         }
-        if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) return 'RTL / RTL+ / NFL Game Pass';
-        const day = dateObj.getDay();
+        if (fallbackBroadcast) {
+          return /\b(rtl|nitro|sky|wow|game pass)\b/i.test(fallbackBroadcast)
+            ? fallbackBroadcast
+            : `${fallbackBroadcast} · DE: Sky/WOW o. Game Pass (Auswahl RTL/NITRO)`;
+        }
+        if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) {
+          return 'Sky/WOW · Game Pass (Auswahl RTL/NITRO)';
+        }
+        const day = dateObj.getDay(); // 0=So, 1=Mo, 2=Di, 5=Fr
         const mins = dateObj.getHours() * 60 + dateObj.getMinutes();
-        if (day === 0 && mins >= 18 * 60 && mins < 21 * 60) return 'RTL & RTL+ (19:00 CET)';
-        if (day === 0 && mins >= 21 * 60) return 'RTL / DAZN / RTL+';
-        if (day === 1 && mins < 6 * 60) return 'NITRO & RTL+ (SNF)';
-        return 'RTL+ / DAZN / NFL Game Pass';
+
+        // Night Games (TNF Fr 02:15, SNF Mo 02:20, MNF Di 02:15 MEZ) -> RTL & Sky
+        if ((day === 5 || day === 1 || day === 2) && mins >= 1 * 60 && mins <= 4 * 60) {
+          return 'RTL / NITRO (Free-TV) · Sky · Game Pass';
+        }
+        // Sonntag 19:00 Uhr & 22:00 Uhr -> RTL zeigt je 1 Spiel, Sky weitere + Konferenz
+        if (day === 0 && mins >= 18 * 60 && mins < 23 * 60 + 30) {
+          return 'RTL (Auswahl) · Sky/WOW · Game Pass';
+        }
+        return 'Sky/WOW · NFL Game Pass (DAZN)';
       }
 
       async function fetchNflWeek(weekValue) {
@@ -1699,9 +1711,9 @@
               let events = allEvents;
               let weekLabel = key;
               if (key === 'post') {
-                events = allEvents.filter(ev => Number(ev?.seasonType) === 3);
-                weekLabel = events.length ? 'Playoffs' : 'Playoffs (noch keine Paarungen)';
-              } else if (key === '17' || key === '18') {
+			    events = allEvents.filter(ev => Number(ev?.seasonType) === 3);
+			    weekLabel = events.length ? 'Playoffs' : 'Playoffs (noch keine Paarungen)';
+			  } else if (key === '17' || key === '18') {
                 const wNum = Number(key);
                 events = allEvents.filter(ev => Number(ev?.seasonType ?? 2) === 2 && Number(ev?.week) === wNum);
                 weekLabel = `Week ${wNum}`;
@@ -1747,7 +1759,7 @@
           matchup: `${awayName} @ ${homeName}${scorePart}`,
           state,
           detail,
-          tv: guessGermanNflTv(startDate, broadcast),
+          tv: guessGermanNflTv(startDate, broadcast, `${awayName} @ ${homeName}`),
           venue: comp?.venue?.fullName || ''
         };
       }
