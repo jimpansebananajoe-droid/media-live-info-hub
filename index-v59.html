@@ -1,0 +1,1994 @@
+<!doctype html>
+<html lang="de" data-device="desktop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meine Mediathek &amp; Live-Info</title>
+  <script>
+    const APP_VERSION = 'v59'; // <-- Nur noch hier ganz oben anpassen!
+    document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
+    document.addEventListener('DOMContentLoaded', () => {
+      const versionEl = document.getElementById('appVersion');
+      if (versionEl) versionEl.textContent = APP_VERSION;
+    });
+  </script>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, Arial, sans-serif;
+      color-scheme: light dark;
+      --tap-pad: 9px 12px;
+      --card-pad: 16px;
+      --gap: 9px;
+    }
+    html[data-device="mobile"] {
+      --tap-pad: 11px 13px;
+      --card-pad: 13px;
+      --gap: 8px;
+    }
+    body {
+      max-width: 1080px;
+      margin: auto;
+      padding: 22px;
+      background: Canvas;
+      color: CanvasText;
+    }
+    h1 {
+      margin-bottom: 4px;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+    }
+    .hint {
+      opacity: .75;
+      margin-top: 0;
+    }
+    .device-pill {
+      display: inline-block;
+      font-size: .78em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #8886;
+      margin-left: 8px;
+      vertical-align: middle;
+      opacity: .85;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 14px;
+      border-bottom: 2px solid #8884;
+      padding-bottom: 10px;
+    }
+    html[data-device="mobile"] .tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      border: 1px solid #8b9bb0;
+      border-radius: 8px;
+      padding: var(--tap-pad);
+      background: transparent;
+      color: CanvasText;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .tab-btn.active {
+      background: #205da4;
+      color: white;
+      border-color: #205da4;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gap);
+      margin: 16px 0;
+      align-items: center;
+    }
+    html[data-device="mobile"] .toolbar {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+    button, .btn, select, input[type=search] {
+      border: 1px solid #8b9bb0;
+      border-radius: 8px;
+      padding: var(--tap-pad);
+      font: inherit;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    button, .btn {
+      background: #205da4;
+      color: white;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    select, input[type=search] {
+      background: Canvas;
+      color: CanvasText;
+    }
+    input[type=search] {
+      min-width: 210px;
+    }
+    html[data-device="mobile"] input[type=search] {
+      min-width: 170px;
+    }
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+    .card {
+      border: 1px solid #8886;
+      border-radius: 13px;
+      padding: var(--card-pad);
+      margin: 17px 0;
+    }
+    .card h2, .card h3 {
+      margin-top: 0;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid #8884;
+      flex-wrap: wrap;
+    }
+    .row:first-of-type {
+      border-top: none;
+      padding-top: 4px;
+    }
+    .details {
+      flex: 1;
+      min-width: 240px;
+    }
+    .details strong {
+      display: block;
+    }
+    .meta {
+      font-size: .88em;
+      opacity: .75;
+      margin-top: 3px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: .78em;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #8886;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .badge-de {
+      background: #1b6b3a;
+      color: #fff;
+      border-color: #1b6b3a;
+    }
+    .badge-tv {
+      background: #205da422;
+      border-color: #205da488;
+    }
+    .badge-dgs {
+      background: #8a5a00;
+      color: #fff;
+      border-color: #8a5a00;
+    }
+    .badge-open {
+      background: #1b6b3a;
+      color: #fff;
+      border-color: #1b6b3a;
+    }
+    .badge-closed {
+      background: #9e2a2b;
+      color: #fff;
+      border-color: #9e2a2b;
+    }
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .price-box {
+      border: 1px solid #8886;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .price-val {
+      font-size: 1.6em;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+    a {
+      color: LinkText;
+    }
+    .btn {
+      color: white;
+    }
+    .status {
+      padding: 8px 0;
+      font-size: .95em;
+    }
+    input[type=checkbox] {
+      width: 20px;
+      height: 20px;
+    }
+    html[data-device="mobile"] input[type=checkbox] {
+      width: 24px;
+      height: 24px;
+    }
+    .actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .hidden {
+      display: none !important;
+    }
+    small {
+      opacity: .72;
+    }
+    .diag-box {
+      font-size: .85em;
+      opacity: .85;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #8882;
+    }
+    .warn-box {
+      font-size: .88em;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #b5890088;
+      background: #b5890022;
+    }
+    details.err-details {
+      margin-top: 8px;
+      font-size: .88em;
+    }
+    textarea.copy-box {
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 8px;
+      padding: 10px;
+      font: inherit;
+      background: Canvas;
+      color: CanvasText;
+      border: 1px solid #8b9bb0;
+    }
+    @media (max-width: 680px), (pointer: coarse) {
+      body { padding: 12px; }
+      html[data-device="mobile"] .actions { width: 100%; }
+      html[data-device="mobile"] .actions .btn,
+      html[data-device="mobile"] .actions button { flex: 1 1 auto; justify-content: center; }
+    }
+    .btn-odds {
+      background: #1b6b3a;
+      border-color: #1b6b3a;
+      padding: 7px 10px;
+      font-size: .9em;
+    }
+    .sync-status {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9em;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .sync-ok {
+      background: #1b6b3a22;
+      border: 1px solid #1b6b3a;
+      color: #1b6b3a;
+    }
+    .sync-err {
+      background: #9e2a2b22;
+      border: 1px solid #9e2a2b;
+      color: #9e2a2b;
+    }
+  </style>
+</head>
+<body>
+<h1>
+    Meine Mediathek &amp; Live-Info · <span id="appVersion"></span>
+    <span class="device-pill" id="deviceBadge">Modus: wird erkannt …</span>
+  </h1>
+  <p class="hint" id="subtitle">Folgen der letzten 30 Tage · Nach Kalenderwoche gruppiert · Uhrzeit aufsteigend</p>
+
+  <nav class="tabs" role="tablist" aria-label="Bereiche">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="talks">Talks &amp; Mags</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="news">News</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="monitoring">Tracking</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="fubbes">Fubbes</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="uefa">CL / EL / UECL</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="nfl">NFL</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="fuel">Sprit</button>
+  </nav>
+
+  <!-- TAB 1 & 2: MEDIATHEK (TALKS & NEWS) -->
+  <section id="panel-mediathek">
+    <div class="toolbar">
+      <button id="refresh" type="button">↻ Aktualisieren</button>
+      <button id="toggleDays" type="button" aria-label="Zeitraum ändern">Zeitraum: 30 Tage ⇄ 7 Tage</button>
+      <button id="copySelected" type="button" disabled>Ausgewählte Links kopieren</button>
+      <button id="copyAll" type="button" disabled>Alle Links kopieren</button>
+      <button id="selectAll" type="button" disabled>Alle auswählen</button>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite">Lade Sendungen …</div>
+    <details id="errorDetails" class="err-details hidden">
+      <summary>API-Fehlerdetails anzeigen</summary>
+      <div id="errorList" class="diag-box"></div>
+    </details>
+    <main id="content"></main>
+    <div id="copyFallback"></div>
+    <p><small>Datenquelle: <a href="https://mediathekviewweb.de/" target="_blank" rel="noopener noreferrer">MediathekViewWeb</a>. Sendungen unter 10 Minuten, Gebärdensprache &amp; Barrierefrei-Zusatzfassungen sowie Dubletten werden herausgefiltert (Fallback mit [DGS]-Badge bei leeren Sendungen).</small></p>
+  </section>
+
+  <!-- TAB 3: MONITORING -->
+  <section id="panel-monitoring" class="hidden">
+    <div id="monitoring-content"></div>
+  </section>
+
+  <!-- TAB 4: FUBBES (1.–3. LIGA & REGIONALLIGA NORDOST) -->
+  <section id="panel-fubbes" class="hidden">
+    <div class="toolbar">
+      <label for="fubbesLeague">Liga:</label>
+      <select id="fubbesLeague" aria-label="Liga auswählen">
+        <option value="all">Alle Ligen</option>
+        <option value="bl1">1. Bundesliga</option>
+        <option value="bl2">2. Bundesliga</option>
+        <option value="bl3">3. Liga</option>
+        <option value="rlno">Regionalliga Nordost</option>
+        <option value="dfb">DFB-Pokal</option>
+		<option value="pl">Premier League</option>
+      </select>
+      <label for="fubbesMatchday">Spieltag:</label>
+      <select id="fubbesMatchday" aria-label="Spieltag auswählen">
+        <option value="current">Aktuell</option>
+      </select>
+      <input id="fubbesSearch" type="search" placeholder="Verein, Sender oder Tag filtern …" aria-label="Fußball-Spiele filtern">
+      <a class="btn" href="https://www.kicker.de/bundesliga/spieltag" target="_blank" rel="noopener noreferrer">1. Liga ↗</a>
+      <a class="btn" href="https://www.kicker.de/2-bundesliga/spieltag" target="_blank" rel="noopener noreferrer">2. Liga ↗</a>
+      <a class="btn" href="https://www.kicker.de/3-liga/spieltag" target="_blank" rel="noopener noreferrer">3. Liga ↗</a>
+      <a class="btn" href="https://www.kicker.de/regionalliga-nordost/spieltag" target="_blank" rel="noopener noreferrer">RL Nordost ↗</a>
+      <a class="btn" href="https://www.kicker.de/dfb-pokal/spieltag" target="_blank" rel="noopener noreferrer">DFB-Pokal ↗</a>
+      <a class="btn" href="https://www.kicker.de/premier-league/spieltag" target="_blank" rel="noopener noreferrer">Premier League ↗</a>
+	</div>
+    <div id="fubbes-content"></div>
+    <p><small>1.–3. Liga, Regionalliga Nordost &amp; DFB-Pokal über OpenLigaDB (data/bl1*.json, data/bl2*.json, data/bl3*.json, data/rlno*.json, data/dfb*.json). TV-Sender werden anhand von Liga &amp; Anstoßzeit automatisch zugeordnet (bzw. aus <code>tv</code>-Feld der JSON, falls vorhanden). Für tagesaktuelle Ansetzungen bitte die verlinkten Seiten nutzen.</small></p>
+  </section>
+
+  <!-- TAB 5: CL / EL / UECL -->
+  <section id="panel-uefa" class="hidden">
+    <div class="toolbar">
+      <button id="toggleUefaDe" type="button">Filter: Alle Spiele ⇄ Nur deutsche Teams</button>
+      <input id="uefaSearch" type="search" placeholder="Team, Sender oder Tag filtern …" aria-label="UEFA-Spiele filtern">
+      <a class="btn" href="https://www.uefa.com/uefachampionsleague/fixtures-results/" target="_blank" rel="noopener noreferrer">UEFA CL ↗</a>
+      <a class="btn" href="https://www.uefa.com/uefaeuropaleague/fixtures-results/" target="_blank" rel="noopener noreferrer">UEFA EL ↗</a>
+      <a class="btn" href="https://www.uefa.com/uefaconferenceleague/fixtures-results/" target="_blank" rel="noopener noreferrer">UEFA UECL ↗</a>
+      <a class="btn btn-odds" href="https://www.oddsportal.com/football/europe/champions-league/" target="_blank" rel="noopener noreferrer">Oddsportal CL ↗</a>
+    </div>
+    <div id="uefa-content"></div>
+    <p><small>Lokaler Stand (7. Spieltag 2026/27, ohne automatischen Server-Abgleich). Für tagesaktuelle Änderungen und Quoten bitte die verlinkten UEFA- bzw. Oddsportal-Seiten nutzen.</small></p>
+  </section>
+
+  <!-- TAB 6: NFL -->
+<section id="panel-nfl" class="hidden">
+    <div class="toolbar">
+      <button id="refreshNfl" type="button">↻ Aktualisieren</button>
+      <label for="nflWeek">Woche:</label>
+      <select id="nflWeek" aria-label="NFL-Woche auswählen">
+        <option value="current">Aktuell</option>
+        <option value="17">Week 17</option>
+        <option value="18">Week 18</option>
+        <option value="post">Playoffs</option>
+      </select>
+      <input id="nflSearch" type="search" placeholder="Team, Woche oder Sender (RTL/NITRO) …" aria-label="NFL-Spiele filtern">
+      <a class="btn" href="https://www.nfl.com/schedules/" target="_blank" rel="noopener noreferrer">NFL.com ↗</a>
+      <a class="btn" href="https://www.rtl.de/sport/nfl/" target="_blank" rel="noopener noreferrer">RTL NFL ↗</a>
+    </div>
+    <div id="nfl-status" class="status" role="status" aria-live="polite">Bereit zum Laden des NFL-Spielplans …</div>
+    <div id="nfl-content"></div>
+    <p><small>Dynamischer Abruf über ESPN Scoreboard API (mit optionalem Fallback auf <code>data/nfl.json</code>). Free-TV-Angaben (RTL/NITRO) sind Richtwerte.</small></p>
+  </section>
+
+  <!-- TAB 7: SPRIT -->
+  <section id="panel-fuel" class="hidden">
+    <div class="toolbar">
+      <button id="refreshFuel" type="button">↻ Aktualisieren</button>
+      <label for="fuelSort">Sortieren nach:</label>
+      <select id="fuelSort">
+        <option value="e5">Super E5</option>
+        <option value="e10">Super E10</option>
+        <option value="dist">Entfernung</option>
+      </select>
+      <a class="btn" href="https://www.clever-tanken.de/tankstelle_liste?ort=06217&spritsorte=7" target="_blank" rel="noopener noreferrer">Super E5 auf clever-tanken.de ↗</a>
+      <a class="btn" href="https://www.clever-tanken.de/tankstelle_liste?ort=06217&spritsorte=5" target="_blank" rel="noopener noreferrer">Super E10 auf clever-tanken.de ↗</a>
+    </div>
+    <div id="fuel-status" class="status" role="status" aria-live="polite">Bereit zum Laden der Spritpreise für PLZ 06217 …</div>
+    <div id="fuel-content"></div>
+    <p><small>Datenquelle: Offene Schnittstelle der Markttransparenzstelle für Kraftstoffe (MTS-K / Tankerkönig Creative Commons) für den PLZ-Bereich 06217 (Merseburg / Schkopau, Umkreis 6 km).</small></p>
+  </section>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const $ = id => document.getElementById(id);
+
+      // =========================================================
+      // 0. PC / MOBILE ERKENNUNG
+      // =========================================================
+      function detectDeviceMode() {
+        const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        const narrow = window.innerWidth <= 680;
+        const touchPoints = (navigator.maxTouchPoints || 0) > 0;
+        const mode = (coarse && narrow) || (touchPoints && narrow) ? 'mobile' : 'desktop';
+        document.documentElement.dataset.device = mode;
+        $('deviceBadge').textContent = mode === 'mobile' ? 'Modus: Mobile' : 'Modus: PC';
+      }
+
+      window.addEventListener('resize', detectDeviceMode, { passive: true });
+      detectDeviceMode();
+
+      const norm = s => String(s || '')
+        .toLocaleLowerCase('de')
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+
+      function isSignLanguage(item) {
+        const raw = `${item.topic || ''} ${item.title || ''} ${item.url_website || ''} ${item.url_video || ''}`;
+        const t = norm(raw);
+        return (
+          /geba?rdensprache|gebaerdensprache|gehoerlosenfassung|audiodeskription|klare sprache|leichte sprache|sign language/.test(t) ||
+          /\bdgs\b/.test(t) ||
+          /\(\s*(dgs|ad|omu)\s*\)/i.test(raw) ||
+          /mit\s+dgs/i.test(t)
+        );
+      }
+
+      function safeURL(s) {
+        try {
+          const u = new URL(s);
+          return ['https:', 'http:'].includes(u.protocol) ? u.href : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function bestURL(item) {
+        return safeURL(item.url_website) ||
+               safeURL(item.url_video) ||
+               safeURL(item.url_video_hd) ||
+               safeURL(item.url_video_low);
+      }
+
+      function el(tag, txt, cls) {
+        const e = document.createElement(tag);
+        if (txt !== undefined) e.textContent = txt;
+        if (cls) e.className = cls;
+        return e;
+      }
+
+		async function fetchWithTimeout(url, options = {}, timeoutMs = 12000) {
+		  const ctrl = new AbortController();
+		  const id = setTimeout(() => ctrl.abort(), timeoutMs);
+		  try {
+			return await fetch(url, { ...options, signal: ctrl.signal });
+		  } finally {
+			clearTimeout(id);
+		  }
+		}
+
+      // =========================================================
+      // 1 & 2. MEDIATHEK KONFIGURATION
+      // =========================================================
+      const configs = {
+        talks: {
+          days: 30,
+          altDays: 7,
+          groupBy: 'week',
+          subtitle: d => `Folgen der letzten ${d} Tage · Nach Kalenderwoche gruppiert · Uhrzeit aufsteigend`,
+          shows: [
+            {
+              name: 'phoenix runde',
+              channel: 'phoenix',
+              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: ['phoenix runde'],
+              match: (item, text, ch) => text.includes('phoenix runde') && (!ch || ch.includes('phoenix'))
+            },
+            {
+              name: 'Markus Lanz',
+              channel: 'ZDF',
+              ruleInfo: 'Ab 18:00 Uhr · Ohne Gebärdensprache',
+              timeRule: 'evening',
+              queries: ['Markus Lanz'],
+              match: (item, text, ch) => text.includes('markus lanz') && (!ch || ch.includes('zdf'))
+            },
+            {
+              name: 'Der radioeins Kommentatoren Talk',
+              channel: 'rbb',
+              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: ['Kommentatoren Talk', 'radioeins Kommentatoren'],
+              match: (item, text, ch) => (text.includes('kommentatoren talk') || text.includes('kommentatorentalk')) && (ch.includes('rbb') || ch.includes('radio') || ch.includes('ard'))
+            },
+            {
+              name: 'THADEUSZ und die Beobachter',
+              channel: 'rbb',
+              ruleInfo: 'Ab 18:00 Uhr · Ohne Gebärdensprache',
+              timeRule: 'evening',
+              queries: ['THADEUSZ und die Beobachter', 'Thadeusz'],
+              match: (item, text, ch) => text.includes('thadeusz') && text.includes('beobachter') && (ch.includes('rbb') || ch.includes('ard'))
+            },
+            {
+              name: 'Münchner Runde',
+              channel: 'BR',
+              ruleInfo: 'Ab 18:00 Uhr · Ohne Gebärdensprache',
+              timeRule: 'evening',
+              queries: ['Münchner Runde'],
+              match: (item, text, ch) => text.includes('munchner runde') && ch.includes('br')
+            },
+            {
+              name: 'Django Asyl',
+              channel: 'BR',
+              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: ['Django Asyl'],
+              match: (item, text, ch) => text.includes('django asyl') && (!ch || ch.includes('br') || ch.includes('ard'))
+            },
+            {
+              name: 'Zeiglers wunderbare Welt des Fußballs',
+              channel: 'WDR',
+              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: ['Zeiglers wunderbare Welt des Fußballs', 'Zeigler'],
+              match: (item, text, ch) => text.includes('zeigler') && (!ch || ch.includes('wdr') || ch.includes('ard'))
+            },
+            {
+              name: 'plan b - die einzeldokus',
+              channel: 'ZDF',
+              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: ['plan b', 'plan b einzeldokus'],
+              match: (item, text, ch) => (text.includes('plan b') || text.includes('einzeldoku')) && (!ch || ch.includes('zdf') || ch.includes('3sat') || ch.includes('arte'))
+            },
+            {
+              name: 'heute show',
+              channel: 'ZDF',
+              ruleInfo: 'Ganztägig · Ohne Gebärdensprache (Fallback mit DGS)',
+              timeRule: 'all',
+              queries: [
+                { query: 'heute-show', fields: ['topic'], channel: 'ZDF' },
+                'heute-show',
+                'heute show'
+              ],
+              match: (item, text, ch) => {
+                const topic = norm(item.topic);
+                const matchesShow =
+                  topic === 'heute show' ||
+                  topic.startsWith('heute show') ||
+                  text.includes('heute show') ||
+                  text.includes('heute-show') ||
+                  text.includes('welkes weihnachts wahnsinn');
+                return matchesShow && (!ch || ch.includes('zdf'));
+              }
+            },
+            {
+              name: 'Harald Lesch',
+              channel: 'ZDF',
+              ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: ['Harald Lesch', 'Leschs Kosmos'],
+              match: (item, text, ch) => {
+                const ms = dateOf(item);
+                if (!ms) return false;
+                const isZdf = !ch || ch.includes('zdf');
+                const matchesShow = /\blesch\b/.test(text);
+                const dur = Number(item.duration);
+                const hasMinDuration = Number.isFinite(dur) && dur >= 1200;
+                return isZdf && matchesShow && hasMinDuration;
+              }
+            },
+            {
+              name: 'Die Anstalt',
+              channel: 'ZDF (FDZ)',
+              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: ['Die Anstalt'],
+              match: (item, text, ch) => text.includes('anstalt') && (!ch || ch.includes('zdf') || ch.includes('3sat'))
+            },
+            {
+              name: 'Inas Nacht',
+              channel: 'ARD',
+              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: ['Inas Nacht'],
+              match: (item, text, ch) => text.includes('inas nacht') && (!ch || ch.includes('ard') || ch.includes('ndr') || ch.includes('daserste'))
+            },
+            {
+              name: 'Visite',
+              channel: 'NDR',
+              ruleInfo: 'Ab 18:00 Uhr · Hauptsendung',
+              timeRule: 'evening',
+              queries: ['Visite'],
+              match: (item, text, ch) => norm(item.topic) === 'visite' && /^visite(?: |$)/.test(norm(item.title)) && ch.includes('ndr')
+            },
+            {
+              name: 'WISO',
+              channel: 'ZDF',
+              ruleInfo: 'Ganztägig · Hauptsendung & Doku ab 25 Min.',
+              timeRule: 'all',
+              queries: ['WISO'],
+              match: (item, text, ch) => ch.includes('zdf') && text.includes('wiso') && (item.duration == null || Number(item.duration) >= 1500)
+            },
+			{
+              name: 'FAKT',
+              channel: 'ARD',
+              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: [
+                { query: 'FAKT', fields: ['topic'], channel: 'ARD' },
+                'FAKT'
+              ],
+              match: (item, text, ch) => {
+                const topic = norm(item.topic);
+                const matchesShow = topic === 'fakt' || topic.startsWith('fakt ') || /\bfakt\b/.test(text);
+                return matchesShow && !text.includes('fakt ist') && (!ch || ch.includes('ard') || ch.includes('mdr') || ch.includes('rbb') || ch.includes('daserste'));
+              }
+            },
+            {
+              name: 'fakt ist!',
+              channel: 'MDR',
+              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: [
+                { query: 'fakt ist', fields: ['topic'], channel: 'MDR' },
+                'fakt ist!'
+              ],
+              match: (item, text, ch) => {
+                const matchesShow = text.includes('fakt ist') || norm(item.topic).includes('fakt ist');
+                return matchesShow && (!ch || ch.includes('mdr') || ch.includes('ard'));
+              }
+            },
+			{
+              name: 'Sportschau',
+              channel: 'ARD',
+              ruleInfo: 'Samstags ab 18:00 Uhr · Min. 60 Min. · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: [
+                { query: 'Sportschau', fields: ['topic'], channel: 'ARD', minDur: 3600 },
+                'Sportschau'
+              ],
+              match: (item, text, ch) => {
+                const ms = dateOf(item);
+                if (!ms) return false;
+
+                const d = new Date(ms);
+                const isSaturday = d.getDay() === 6; // 6 = Samstag
+                const minutes = d.getHours() * 60 + d.getMinutes();
+                const isFrom18 = minutes >= 18 * 60;
+
+                const isArd = !ch || ch.includes('ard') || ch.includes('daserste') || ch.includes('sportschau');
+                const matchesShow = text.includes('sportschau') || norm(item.topic).includes('sportschau');
+
+                const dur = Number(item.duration);
+                const hasMinDuration = Number.isFinite(dur) && dur >= 3600;
+
+                return isSaturday && isFrom18 && isArd && matchesShow && hasMinDuration;
+              }
+            },
+            {
+              name: 'das aktuelle sportstudio',
+              channel: 'ZDF',
+              ruleInfo: 'Samstags 21:45–23:30 Uhr · Ohne Gebärdensprache',
+              timeRule: 'all',
+              queries: [
+                { query: 'sportstudio', fields: ['topic'], channel: 'ZDF' },
+                'das aktuelle sportstudio'
+              ],
+              match: (item, text, ch) => {
+                const d = new Date(dateOf(item));
+                const isSaturday = d.getDay() === 6; // 6 = Samstag
+                const minutes = d.getHours() * 60 + d.getMinutes();
+                const inWindow = minutes >= (21 * 60 + 45) && minutes <= (23 * 60 + 30);
+                const isZdf = !ch || ch.includes('zdf');
+                const matchesShow = text.includes('sportstudio') || norm(item.topic).includes('sportstudio');
+                return isSaturday && inWindow && isZdf && matchesShow;
+              }
+            }
+          ]
+        },
+        news: {
+          days: 3,
+          altDays: 7,
+          groupBy: 'day',
+          subtitle: d => `Nachrichten der letzten ${d} Tage · Nur 18:00–23:59 Uhr · Nach Tag gruppiert · Uhrzeit aufsteigend`,
+          shows: [
+            {
+              name: 'ZDF heute (19:00 Uhr)',
+              channel: 'ZDF',
+              ruleInfo: '18:00–23:59 Uhr · Ab 10 Min. · Ohne Gebärdensprache',
+              timeRule: 'newsEvening',
+              queries: ['heute 19:00', 'ZDF heute'],
+              match: (item, text, ch) => {
+                if (!ch.includes('zdf')) return false;
+                if (text.includes('journal') || text.includes('xpress') || text.includes('100 sekunden') || text.includes('wetter') || text.includes('sport') || text.includes('in europe') || text.includes('shabbat')) return false;
+                const dur = Number(item.duration);
+                if (Number.isFinite(dur) && dur > 0 && dur < 480) return false;
+                const topic = norm(item.topic);
+                const title = norm(item.title);
+                if (topic === 'heute' || topic.startsWith('zdf heute') || topic.startsWith('heute 19')) return true;
+                return / heute /.test(title) && (title.includes('19 00') || title.includes('sendung vom') || title.includes('ganze sendung'));
+              }
+            },
+            {
+              name: 'MDR aktuell (19:30 Uhr)',
+              channel: 'MDR',
+              ruleInfo: '18:00–23:59 Uhr · Ab 10 Min.',
+              timeRule: 'newsEvening',
+              queries: ['MDR aktuell 19:30', 'MDR aktuell'],
+              match: (item, text, ch) => {
+                if (!ch.includes('mdr')) return false;
+                if (!text.includes('mdr aktuell')) return false;
+                const dur = Number(item.duration);
+                if (Number.isFinite(dur) && dur > 0 && dur < 600) return false;
+                return !text.includes('11 00') && !text.includes('14 00') && !text.includes('16 00') && !text.includes('17 45');
+              }
+            },
+            {
+              name: 'ARD tagesschau (20:00 Uhr)',
+              channel: 'ARD',
+              ruleInfo: '18:00–23:59 Uhr · Ab 10 Min. · Ohne Gebärdensprache',
+              timeRule: 'newsEvening',
+              queries: ['tagesschau 20:00', 'tagesschau'],
+              match: (item, text, ch) => {
+                if (!ch.includes('ard') && !ch.includes('daserste')) return false;
+                if (!text.includes('tagesschau')) return false;
+                if (text.includes('100 sekunden') || text.includes('tagesthemen') || text.includes('nachtmagazin') || text.includes('vor 20') || text.includes('in einfacher sprache')) return false;
+                const dur = Number(item.duration);
+                if (Number.isFinite(dur) && dur > 0 && dur < 600) return false;
+                return !text.includes('12 00') && !text.includes('14 00') && !text.includes('15 00') && !text.includes('16 00') && !text.includes('17 00');
+              }
+            },
+            {
+              name: 'ZDF heute journal',
+              channel: 'ZDF',
+              ruleInfo: '18:00–23:59 Uhr · Ab 10 Min. · Ohne update',
+              timeRule: 'newsEvening',
+              queries: [
+                { query: 'heute journal', channel: 'ZDF', minDur: 600 },
+                { query: 'heute journal', fields: ['topic'], channel: 'ZDF' },
+                'heute journal vom',
+                'heute journal Sendung'
+              ],
+              match: (item, text, ch) => {
+                if (!ch.includes('zdf')) return false;
+                if (!text.includes('heute journal')) return false;
+                if (text.includes('update')) return false;
+                const dur = Number(item.duration);
+                return !Number.isFinite(dur) || dur === 0 || dur >= 600;
+              }
+            },
+            {
+              name: 'ARD tagesthemen',
+              channel: 'ARD',
+              ruleInfo: '18:00–23:59 Uhr · Ab 10 Min.',
+              timeRule: 'newsEvening',
+              queries: [
+                { query: 'tagesthemen', channel: 'ARD', minDur: 600 },
+                'tagesthemen'
+              ],
+              match: (item, text, ch) => {
+                if (!ch.includes('ard') && !ch.includes('daserste')) return false;
+                if (!text.includes('tagesthemen')) return false;
+                const dur = Number(item.duration);
+                return !Number.isFinite(dur) || dur === 0 || dur >= 600;
+              }
+            }
+          ]
+        }
+      };
+
+      let activeTab = 'talks';
+      let entries = [];
+
+      function getSearchURL(show) {
+        const last = show.queries && show.queries[show.queries.length - 1];
+        const term = typeof last === 'string' ? last : (last?.query || show.name);
+        return 'https://mediathekviewweb.de/#query=' + encodeURIComponent(term);
+      }
+
+      function dateOf(item) {
+        const t = Number(item.timestamp);
+        return Number.isFinite(t) && t > 0 ? t * 1000 : 0;
+      }
+
+      function isAllowedTime(ms, timeRule) {
+        if (timeRule === 'all') return true;
+        const h = new Date(ms).getHours();
+        if (timeRule === 'newsEvening') return h >= 18;
+        return h >= 18 || h < 6;
+      }
+
+      async function queryMediathek(qDef) {
+        let queries;
+        let minDur = 0;
+        if (typeof qDef === 'string') {
+          queries = [{ fields: ['title', 'topic'], query: qDef }];
+        } else {
+          queries = [{ fields: qDef.fields || ['title', 'topic'], query: qDef.query }];
+          if (qDef.channel) queries.push({ fields: ['channel'], query: qDef.channel });
+          if (qDef.minDur) minDur = qDef.minDur;
+        }
+        const body = {
+          queries,
+          sortBy: 'timestamp',
+          sortOrder: 'desc',
+          future: false,
+          offset: 0,
+          size: 300
+        };
+        if (minDur > 0) body.duration_min = minDur;
+
+        const r = await fetchWithTimeout('https://mediathekviewweb.de/api/query', {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify(body)
+        });
+        if (!r.ok) throw Error('HTTP ' + r.status);
+        const j = await r.json();
+        if (j?.err?.length) throw Error(j.err.join('; '));
+        if (!Array.isArray(j?.result?.results)) throw Error('Ungültige API-Antwort');
+        return j.result.results;
+      }
+
+      function selected() {
+        return entries.filter(x => x.box?.checked);
+      }
+
+      function updateButtons() {
+        $('copySelected').disabled = !selected().length;
+        $('copyAll').disabled = !entries.length;
+        $('selectAll').disabled = !entries.length;
+      }
+
+      async function copyText(text) {
+        const fb = $('copyFallback');
+        fb.replaceChildren();
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const t = el('textarea');
+            t.value = text;
+            t.style.position = 'fixed';
+            t.style.opacity = '0';
+            document.body.append(t);
+            t.select();
+            if (!document.execCommand('copy')) throw Error('Kopieren nicht erlaubt');
+            t.remove();
+          }
+          $('status').textContent = 'In die Zwischenablage kopiert.';
+        } catch {
+          $('status').textContent = 'Automatisches Kopieren blockiert. Bitte Links unten markieren und kopieren.';
+          const t = el('textarea', text, 'copy-box');
+          t.rows = 5;
+          t.readOnly = true;
+          fb.append(t);
+          t.focus();
+          t.select();
+        }
+      }
+
+      function getISOWeek(ms) {
+        const d = new Date(ms);
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7));
+        const week1 = new Date(d.getFullYear(), 0, 4);
+        return 1 + Math.round(((d.getTime() - week1.getTime()) / 86400000 - 3 + ((week1.getDay() + 6) % 7)) / 7);
+      }
+
+      function weekStart(ms) {
+        const d = new Date(ms);
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+        return d.getTime();
+      }
+
+      function dayStart(ms) {
+        const d = new Date(ms);
+        d.setHours(0, 0, 0, 0);
+        return d.getTime();
+      }
+
+      function deduplicate(items) {
+        const kept = [];
+        const ids = new Set();
+        let removed = 0;
+        const sorted = [...items].sort((a, b) => dateOf(a) - dateOf(b));
+
+        for (const item of sorted) {
+          const t = dateOf(item);
+          if (!t) { removed++; continue; }
+
+          const url = bestURL(item);
+          const exact = item.id ? 'id:' + item.id : 'url:' + url;
+          if (ids.has(exact)) { removed++; continue; }
+
+          const title = norm(item.title || item.topic || '');
+          const channel = norm(item.channel || '');
+          const duration = Number(item.duration) || 0;
+
+          const duplicate = kept.some(k => {
+            const kTitle = norm(k.title || k.topic || '');
+            const kChannel = norm(k.channel || '');
+            const kDuration = Number(k.duration) || 0;
+            const diffMs = Math.abs(t - dateOf(k));
+            const sameChannel = !channel || !kChannel || channel === kChannel;
+            const sameDuration = !duration || !kDuration || Math.abs(kDuration - duration) <= 180;
+
+            if (title && title === kTitle && sameChannel && sameDuration && diffMs <= 48 * 3600 * 1000) return true;
+            if (sameChannel && diffMs <= 2 * 3600 * 1000 && Math.abs(kDuration - duration) <= 60) return true;
+            return false;
+          });
+
+          if (duplicate) {
+            removed++;
+            continue;
+          }
+          kept.push(item);
+          ids.add(exact);
+        }
+        return { kept, removed };
+      }
+
+      function renderMediathek(cfg, groups, errors, removedCount) {
+        entries = [];
+        $('content').replaceChildren();
+        const all = [];
+        const seenKeys = new Set();
+        let crossDupes = 0;
+
+        for (const group of groups) {
+          for (const item of group.items) {
+            const url = bestURL(item);
+            if (!url) continue;
+            const dayKey = dayStart(dateOf(item));
+            const key = `${norm(item.channel || group.show.channel)}|${norm(item.title || item.topic || '')}|${dayKey}`;
+            if (seenKeys.has(key)) { crossDupes++; continue; }
+            seenKeys.add(key);
+            all.push({ item, url, show: group.show, isDgsFallback: Boolean(item._isDgsFallback) });
+          }
+        }
+
+        const bucketMap = new Map();
+        for (const x of all) {
+          const key = cfg.groupBy === 'week' ? weekStart(dateOf(x.item)) : dayStart(dateOf(x.item));
+          if (!bucketMap.has(key)) bucketMap.set(key, []);
+          bucketMap.get(key).push(x);
+        }
+
+        const sortedBuckets = Array.from(bucketMap.entries()).sort((a, b) => b[0] - a[0]);
+        if (!all.length) {
+          $('content').append(el('p', 'Keine passenden Folgen im gewählten Zeitraum gefunden.'));
+        }
+
+        const fmtDate = d => d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+        for (const [bucketKey, items] of sortedBuckets) {
+          items.sort((a, b) => dateOf(a.item) - dateOf(b.item));
+          const section = el('section', undefined, 'card');
+
+          if (cfg.groupBy === 'week') {
+            const monday = new Date(bucketKey);
+            const sunday = new Date(bucketKey);
+            sunday.setDate(sunday.getDate() + 6);
+            const kw = String(getISOWeek(bucketKey)).padStart(2, '0');
+            section.append(el('h2', `KW ${kw}: ${fmtDate(monday)} bis ${fmtDate(sunday)}`));
+          } else {
+            const d = new Date(bucketKey);
+            const weekday = d.toLocaleDateString('de-DE', { weekday: 'long' });
+            section.append(el('h2', `${weekday}, ${fmtDate(d)}`));
+          }
+
+          for (const x of items) {
+            const entry = { url: x.url, box: null };
+            entries.push(entry);
+
+            const row = el('div', undefined, 'row');
+            const box = document.createElement('input');
+            box.type = 'checkbox';
+            box.setAttribute('aria-label', 'Folge auswählen: ' + (x.item.title || x.show.name));
+            box.addEventListener('change', updateButtons);
+            entry.box = box;
+            row.append(box);
+
+            const details = el('div', undefined, 'details');
+            const titleEl = el('strong');
+            if (x.isDgsFallback) titleEl.append(el('span', 'DGS', 'badge badge-dgs'));
+            titleEl.append(document.createTextNode(x.item.title || x.item.topic || x.show.name));
+            details.append(titleEl);
+
+            const date = new Date(dateOf(x.item));
+            const stamp = date.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' }) +
+              ' · ' + date.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
+            const durMin = x.item.duration ? ` · ${Math.round(Number(x.item.duration) / 60)} Min.` : '';
+            details.append(el('div', `${stamp} · ${x.show.name} (${x.item.channel || x.show.channel})${durMin}`, 'meta'));
+            row.append(details);
+
+            const actions = el('div', undefined, 'actions');
+            const link = el('a', 'Folge öffnen ↗', 'btn');
+            link.href = x.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            actions.append(link);
+
+            const b = el('button', 'Link kopieren');
+            b.type = 'button';
+            b.addEventListener('click', () => copyText(x.url));
+            actions.append(b);
+
+            row.append(actions);
+            section.append(row);
+          }
+          $('content').append(section);
+        }
+
+        for (const group of groups) {
+          if (!group.items.length) {
+            const section = el('section', undefined, 'card');
+            section.append(el('h3', group.show.name));
+            section.append(el('p', 'Keine passenden Folgen im Zeitraum gefunden.'));
+            if (group.diag) section.append(el('div', group.diag, 'diag-box'));
+            const a = el('a', 'In MediathekViewWeb suchen ↗');
+            a.href = getSearchURL(group.show);
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.style.display = 'inline-block';
+            a.style.marginTop = '8px';
+            section.append(a);
+            $('content').append(section);
+          }
+        }
+
+        const totalDupes = removedCount + crossDupes;
+        const fallbackGroups = groups.filter(g => g.usedFallback).length;
+        $('status').textContent = `${entries.length} Folgen gefunden` +
+          (totalDupes ? ` · ${totalDupes} Dubletten/Wiederholungen ausgeblendet` : '') +
+          (fallbackGroups ? ` · ${fallbackGroups}× DGS-Fallback` : '') +
+          (errors.length ? ` · ${errors.length} API-Fehler` : '') +
+          ` · Stand: ${new Date().toLocaleString('de-DE')}`;
+
+        if (errors.length) {
+          $('errorDetails').classList.remove('hidden');
+          $('errorList').textContent = errors.join('\n');
+        } else {
+          $('errorDetails').classList.add('hidden');
+        }
+        updateButtons();
+      }
+
+      let loadVersion = 0;
+      async function loadMediathek() {
+        const version = ++loadVersion;
+        const cfg = configs[activeTab];
+        if (!cfg) return;
+        $('refresh').disabled = true;
+        $('subtitle').textContent = cfg.subtitle(cfg.days);
+        $('toggleDays').textContent = `Zeitraum: ${cfg.days} Tage ⇄ ${cfg.altDays} Tage`;
+        $('status').textContent = 'Aktuelle Folgen werden gesucht …';
+
+        const cutoff = Date.now() - cfg.days * 86400000;
+        const errors = [];
+        const tasks = cfg.shows.flatMap((show, showIndex) => show.queries.map(q => ({ showIndex, q })));
+        const combined = cfg.shows.map(() => []);
+        let cursor = 0;
+
+        async function worker() {
+          while (cursor < tasks.length) {
+            const task = tasks[cursor++];
+            try {
+              combined[task.showIndex].push(...await queryMediathek(task.q));
+            } catch (e) {
+              errors.push(`${cfg.shows[task.showIndex].name}: ${e?.message || 'API-Fehler'}`);
+            }
+          }
+        }
+
+        await Promise.all(Array.from({ length: Math.min(4, tasks.length) }, worker));
+        if (version !== loadVersion || configs[activeTab] !== cfg) return;
+
+        let totalRemoved = 0;
+        const groups = cfg.shows.map((show, i) => {
+          const raw = combined[i];
+          const seen = new Set();
+          const seenFallback = new Set();
+          const filtered = [];
+          const fallbackPool = [];
+
+          for (const item of raw) {
+            const time = dateOf(item);
+            const url = bestURL(item);
+            const text = norm((item.topic || '') + ' ' + (item.title || ''));
+            const ch = norm(item.channel);
+            if (!time || time < cutoff || time > Date.now() || !url) continue;
+            const dur = Number(item.duration);
+            if (Number.isFinite(dur) && dur > 0 && dur < 600) continue; // Generell < 10 Min. ausschließen
+            if (show.timeRule === 'newsEvening' && !isAllowedTime(time, show.timeRule)) continue;
+            if (!show.match(item, text, ch)) continue;
+
+            const key = item.id || url;
+            if (isSignLanguage(item)) {
+              if (!seenFallback.has(key)) {
+                seenFallback.add(key);
+                fallbackPool.push({ ...item, _isDgsFallback: true });
+              }
+              continue;
+            }
+
+            if (seen.has(key)) continue;
+            seen.add(key);
+            filtered.push(item);
+          }
+
+          let { kept, removed } = deduplicate(filtered);
+          totalRemoved += removed;
+
+          let usedFallback = false;
+          if (!kept.length && fallbackPool.length) {
+            const fb = deduplicate(fallbackPool);
+            kept = fb.kept;
+            totalRemoved += fb.removed;
+            usedFallback = kept.length > 0;
+          }
+
+          const items = kept.sort((a, b) => dateOf(a) - dateOf(b));
+          const diag = !items.length
+            ? `${raw.length} Rohtreffer; ${errors.some(e => e.startsWith(show.name + ':')) ? 'Abfrage teilweise fehlgeschlagen.' : 'keine Treffer nach Filterung.'}`
+            : '';
+          return { show, items, diag, usedFallback };
+        });
+
+        renderMediathek(cfg, groups, errors, totalRemoved);
+        $('refresh').disabled = false;
+      }
+
+      // =========================================================
+      // 3. MONITORING TAB
+      // =========================================================
+      function renderMonitoring() {
+        const allShows = [
+          ...configs.talks.shows.map(s => ({ ...s, area: 'Talks & Mags', days: configs.talks.days })),
+          ...configs.news.shows.map(s => ({ ...s, area: 'News', days: configs.news.days }))
+        ].sort((a, b) => a.name.localeCompare(b.name, 'de'));
+
+        const container = $('monitoring-content');
+        container.replaceChildren();
+        const card = el('section', undefined, 'card');
+        card.append(el('h2', `Überwachte Sendungen (${allShows.length} Formate · A–Z)`));
+
+        for (const s of allShows) {
+          const row = el('div', undefined, 'row');
+          const details = el('div', undefined, 'details');
+          const titleLine = el('strong');
+          titleLine.append(el('span', s.area, 'badge'), document.createTextNode(s.name));
+          details.append(titleLine);
+          details.append(el('div', `Sender: ${s.channel} · Zeitraum: ${s.days} Tage · Filter: ${s.ruleInfo}`, 'meta'));
+          row.append(details);
+
+          const actions = el('div', undefined, 'actions');
+          const a = el('a', 'In MediathekViewWeb ↗', 'btn');
+          a.href = getSearchURL(s);
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          actions.append(a);
+          row.append(actions);
+
+          card.append(row);
+        }
+        container.append(card);
+      }
+
+      // =========================================================
+      // 4. FUBBES (1.–3. LIGA & REGIONALLIGA NORDOST)
+      // =========================================================
+      const fubbesData = [
+        {
+          id: 'bl1',
+          league: '1. Bundesliga · Lokaler Platzhalter (Winterpause)',
+          matches: [
+            { date: 'Bitte Spieltag prüfen', teams: 'Aktuelle Paarungen über „1. Liga ↗“ abrufen', tv: 'Sky / DAZN / SAT.1', highlight: false }
+          ]
+        },
+        {
+          id: 'bl2',
+          league: '2. Bundesliga · Lokaler Platzhalter (Winterpause)',
+          matches: [
+            { date: 'Bitte Spieltag prüfen', teams: 'Aktuelle Paarungen über „2. Liga ↗“ abrufen', tv: 'Sky / Sport1', highlight: false }
+          ]
+        },
+        {
+          id: 'bl3',
+          league: '3. Liga · Lokaler Platzhalter (Winterpause)',
+          matches: [
+            { date: 'Bitte Spieltag prüfen', teams: 'Aktuelle Paarungen über „3. Liga ↗“ abrufen', tv: 'MagentaSport / MDR / NDR / WDR', highlight: false }
+          ]
+        },
+        {
+          id: 'rlno',
+          league: 'Regionalliga Nordost · Lokaler Platzhalter (Winterpause)',
+          matches: [
+            { date: 'Bitte Spieltag prüfen', teams: 'Aktuelle Paarungen über „RL Nordost ↗“ abrufen', tv: 'MDR / Ostsport.tv', highlight: true }
+          ]
+        },
+        {
+          id: 'dfb',
+          league: 'DFB-Pokal · Lokaler Platzhalter',
+          matches: [
+            { date: 'Bitte Runde prüfen', teams: 'Aktuelle Paarungen über „DFB-Pokal ↗“ abrufen', tv: 'Sky Sport / ARD / ZDF', highlight: false }
+          ]
+        },
+		{
+		  id: 'pl',
+		  league: 'Premier League · Lokaler Platzhalter',
+		  matches: [
+			{ date: 'Bitte Spieltag prüfen', teams: 'Aktuelle Paarungen über „Premier League ↗“ abrufen', tv: 'Sky Sport / WOW', highlight: false }
+		  ]
+		}
+      ];
+
+      function formatMatchdayDateRange(matches) {
+        const timestamps = (matches || [])
+          .map(m => Date.parse(m.matchDateTimeLocal || m.matchDateTime || ''))
+          .filter(ts => Number.isFinite(ts))
+          .sort((a, b) => a - b);
+
+        if (!timestamps.length) return '';
+
+        const fmt = ts => new Date(ts).toLocaleDateString('de-DE', {
+          day: '2-digit',
+          month: '2-digit'
+        });
+
+        const first = fmt(timestamps[0]);
+        const last = fmt(timestamps[timestamps.length - 1]);
+        return first === last ? first : `${first}–${last}`;
+      }
+
+	const LEAGUE_META = {
+        bl1:  { name: '1. Bundesliga', maxMatchdays: 34 },
+        bl2:  { name: '2. Bundesliga', maxMatchdays: 34 },
+        bl3:  { name: '3. Liga', maxMatchdays: 38 },
+        rlno: { name: 'Regionalliga Nordost', maxMatchdays: 34 },
+        dfb:  { name: 'DFB-Pokal', maxMatchdays: 6 },
+		pl:   { name: 'Premier League', maxMatchdays: 38 }
+      };
+
+      const seasonCache = new Map();
+      const currentCache = new Map();
+
+      function getMatchdayId(m) {
+        return Number(m?.group?.groupOrderID ?? m?.groupOrderID ?? m?.GroupOrderID ?? 0) || 0;
+      }
+
+      async function getSeasonMatches(league) {
+        if (!LEAGUE_META[league]) return null;
+        if (seasonCache.has(league)) return seasonCache.get(league);
+
+        let result = null;
+        try {
+          const res = await fetch(`./data/${league}-season.json`, { cache: 'no-store' });
+          if (res.ok) {
+            const all = await res.json();
+            if (Array.isArray(all) && all.length) result = all;
+          }
+        } catch {
+          // Fallback auf OpenLigaDB-API
+        }
+
+        if (!result) {
+          try {
+            const resApi = await fetchWithTimeout(`https://api.openligadb.de/getmatchdata/${league}/2026`, {}, 12000);
+            if (resApi.ok) {
+              const allApi = await resApi.json();
+              if (Array.isArray(allApi) && allApi.length) result = allApi;
+            }
+          } catch {
+            // Fallback fehlgeschlagen
+          }
+        }
+
+        seasonCache.set(league, result);
+        return result;
+      }
+
+      async function getCurrentMatches(league) {
+        if (!LEAGUE_META[league]) return null;
+        if (currentCache.has(league)) return currentCache.get(league);
+
+        let result = null;
+        try {
+          const rCur = await fetch(`./data/${league}.json`, { cache: 'no-store' });
+          if (rCur.ok) {
+            const matches = await rCur.json();
+            if (Array.isArray(matches) && matches.length) result = matches;
+          }
+        } catch {
+          // Kein stiller Fallback auf andere Ligen
+        }
+
+        currentCache.set(league, result);
+        return result;
+      }
+
+      async function populateMatchdaySelect() {
+        const sel = $('fubbesMatchday');
+        const leagueFilter = $('fubbesLeague')?.value || 'all';
+        if (!sel) return;
+
+        const prevValue = sel.value || 'current';
+        const showDates = Boolean(LEAGUE_META[leagueFilter]);
+        const maxDays = showDates ? LEAGUE_META[leagueFilter].maxMatchdays : 38;
+        const byDay = new Map();
+
+        if (showDates) {
+          const all = await getSeasonMatches(leagueFilter);
+          if (Array.isArray(all)) {
+            for (const m of all) {
+              const md = getMatchdayId(m);
+              if (!md) continue;
+              if (!byDay.has(md)) byDay.set(md, []);
+              byDay.get(md).push(m);
+            }
+          }
+        }
+
+        sel.replaceChildren();
+        const cur = document.createElement('option');
+        cur.value = 'current';
+        cur.textContent = showDates ? `Aktuell (${leagueFilter}.json)` : 'Aktuell (alle Ligen)';
+        sel.append(cur);
+
+        for (let i = 1; i <= maxDays; i++) {
+          const opt = document.createElement('option');
+          opt.value = String(i);
+          if (showDates) {
+            const range = byDay.has(i) ? formatMatchdayDateRange(byDay.get(i)) : '';
+            opt.textContent = range ? `${i}. Spieltag (${range})` : `${i}. Spieltag`;
+            if (byDay.size > 0 && !byDay.has(i)) opt.textContent += ' · keine Daten';
+          } else {
+            opt.textContent = `${i}. Spieltag`;
+          }
+          sel.append(opt);
+        }
+
+        sel.value = [...sel.options].some(o => o.value === prevValue) ? prevValue : 'current';
+      }
+
+      function formatOpenLigaDate(m) {
+        const raw = m.matchDateTimeLocal || m.matchDateTime || '';
+        if (raw) {
+          const d = new Date(raw);
+          if (!Number.isNaN(d.getTime())) {
+            return d.toLocaleDateString('de-DE', {
+              weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric'
+            }) + ' · ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
+          }
+        }
+        const md = getMatchdayId(m);
+        return `${md ? `${md}. Spieltag · ` : ''}Termin offen`;
+      }
+
+      async function loadLeagueFromRepo(league, selectedMatchday = 'current') {
+        const meta = LEAGUE_META[league];
+        if (!meta) return null;
+
+        const getLeagueTv = (lg, m) => {
+          const raw = m.matchDateTimeLocal || m.matchDateTime || '';
+          const d = raw ? new Date(raw) : null;
+          const valid = d && !Number.isNaN(d.getTime());
+          const day = valid ? d.getDay() : -1; // 0=So, 1=Mo, 2=Di, 3=Mi, 4=Do, 5=Fr, 6=Sa
+          const mins = valid ? d.getHours() * 60 + d.getMinutes() : -1;
+
+          if (lg === 'bl1') {
+            if (day === 5) return 'DAZN / Sky'; // Freitag
+            if (day === 6) return mins >= 18 * 60 ? 'Sky Sport Top Event' : 'Sky Sport'; // Samstag
+            if (day === 0) return 'DAZN'; // Sonntag
+            return 'Sky / DAZN';
+          }
+          if (lg === 'bl2') {
+            if (day === 6 && mins >= 20 * 60) return 'Sky / Sport1'; // Samstagabend Topspiel
+            return 'Sky Sport';
+          }
+          if (lg === 'bl3') {
+            if (day === 6 && mins >= 13 * 60 + 30 && mins <= 14 * 60 + 30) return 'MagentaSport / ARD-Dritte';
+            return 'MagentaSport';
+          }
+          if (lg === 'rlno') return 'MDR / Ostsport.tv';
+          if (lg === 'dfb') return 'Sky Sport / ARD / ZDF';
+		  if (lg === 'pl') return 'Sky Sport / WOW';
+          return 'TV-Info offen';
+        };
+
+        const mapMatches = matches => matches.map(m => {
+          const t1 = m.team1?.teamName || 'Team 1';
+          const t2 = m.team2?.teamName || 'Team 2';
+          const results = Array.isArray(m.matchResults) ? m.matchResults : [];
+          const finalRes = results.find(x => x.resultOrderID === 2) || results[results.length - 1];
+          const score = finalRes ? ` · ${finalRes.pointsTeam1}:${finalRes.pointsTeam2}` : '';
+          const tvLabel = (m.tv && String(m.tv).trim()) || getLeagueTv(league, m);
+          return { date: formatOpenLigaDate(m), teams: `${t1} – ${t2}${score}`, tv: tvLabel, highlight: false };
+        });
+
+        if (selectedMatchday !== 'current') {
+          const target = Number(selectedMatchday);
+          const all = await getSeasonMatches(league);
+          if (Array.isArray(all)) {
+            const filtered = all.filter(m => getMatchdayId(m) === target);
+            if (filtered.length) return { matches: mapMatches(filtered), label: `${target}. Spieltag`, notice: '' };
+            return { matches: [], label: `${target}. Spieltag`, notice: `Für den ${target}. Spieltag sind in data/${league}-season.json keine Partien enthalten.` };
+          }
+          return { matches: [], label: `${target}. Spieltag`, notice: `Spieltag-Umschaltung für ${meta.name} nicht möglich: data/${league}-season.json konnte nicht geladen werden.` };
+        }
+
+        const matches = await getCurrentMatches(league);
+        if (!Array.isArray(matches) || !matches.length) return null;
+        const md = getMatchdayId(matches[0]);
+        return { matches: mapMatches(matches), label: md ? `${md}. Spieltag (Aktuell)` : 'Aktueller Spieltag', notice: '' };
+      }
+
+      let fubbesRenderVersion = 0;
+
+      async function renderFubbes() {
+        const version = ++fubbesRenderVersion;
+        const container = $('fubbes-content');
+        const leagueFilter = $('fubbesLeague').value;
+        const matchday = $('fubbesMatchday')?.value || 'current';
+        const q = norm($('fubbesSearch').value);
+
+        const targetLeagues = leagueFilter === 'all' ? ['bl1', 'bl2', 'bl3', 'rlno', 'dfb', 'pl'] : [leagueFilter];
+        const loadedMap = new Map();
+
+        await Promise.all(targetLeagues.map(async lg => {
+          if (!LEAGUE_META[lg]) return;
+          loadedMap.set(lg, await loadLeagueFromRepo(lg, matchday));
+        }));
+
+        if (version !== fubbesRenderVersion) return;
+
+        container.replaceChildren();
+        const notices = [];
+        for (const [lg, data] of loadedMap.entries()) {
+          if (!data && leagueFilter !== 'all') {
+            notices.push(`Hinweis: Für ${LEAGUE_META[lg].name} ist aktuell keine Live-Datei (data/${lg}.json) hinterlegt.`);
+          } else if (data?.notice) {
+            notices.push(data.notice);
+          }
+        }
+        if (notices.length) container.append(el('div', notices.join(' '), 'warn-box'));
+
+        const blocks = fubbesData.map(block => {
+          const lgData = loadedMap.get(block.id);
+          if (!lgData) return block;
+          const meta = LEAGUE_META[block.id];
+          return { ...block, league: `${meta.name} · ${lgData.label} (${lgData.matches.length} Partien)`, matches: lgData.matches };
+        });
+
+        for (const block of blocks) {
+          if (leagueFilter !== 'all' && block.id !== leagueFilter) continue;
+          const list = block.matches.filter(m => !q || norm(`${block.league} ${m.teams} ${m.tv} ${m.date}`).includes(q));
+          const card = el('section', undefined, 'card');
+          card.append(el('h2', block.league));
+          if (!list.length) {
+            card.append(el('p', 'Keine passenden Einträge für den aktuellen Filter.'));
+          } else {
+            for (const m of list) {
+              const row = el('div', undefined, 'row');
+              const details = el('div', undefined, 'details');
+              const strong = el('strong');
+              if (m.highlight) strong.append(el('span', 'NOFV', 'badge badge-de'));
+              strong.append(document.createTextNode(m.teams));
+              details.append(strong);
+              details.append(el('div', m.date, 'meta'));
+              row.append(details);
+              const actions = el('div', undefined, 'actions');
+              actions.append(el('span', '📺 ' + m.tv, 'badge badge-tv'));
+              row.append(actions);
+              card.append(row);
+            }
+          }
+          container.append(card);
+        }
+        await loadSyncStatus('fubbes-content');
+      }
+
+      // =========================================================
+      // 5. UEFA CL / EL / UECL (KOMBI + VERALTUNGSHINWEIS)
+      // =========================================================
+      let onlyGermanUefa = false;
+
+      const uefaData = [
+        {
+          comp: 'UEFA Champions League · 7. Spieltag (Ligaphase)',
+          matches: [
+            { date: 'Di., 19.01.2027 · 18:45 Uhr', teams: 'Galatasaray Istanbul – Feyenoord Rotterdam', tv: 'DAZN', de: false },
+            { date: 'Di., 19.01.2027 · 18:45 Uhr', teams: 'FK Bodø/Glimt – Atlético Madrid', tv: 'DAZN', de: false },
+            { date: 'Di., 19.01.2027 · 21:00 Uhr', teams: 'Aston Villa – Borussia Dortmund', tv: 'Amazon Prime Video', de: true },
+            { date: 'Di., 19.01.2027 · 21:00 Uhr', teams: 'VfB Stuttgart – FC Brügge', tv: 'DAZN', de: true },
+            { date: 'Di., 19.01.2027 · 21:00 Uhr', teams: 'Inter Mailand – FC Liverpool', tv: 'DAZN', de: false },
+            { date: 'Di., 19.01.2027 · 21:00 Uhr', teams: 'Real Madrid – LASK', tv: 'DAZN', de: false },
+            { date: 'Di., 19.01.2027 · 21:00 Uhr', teams: 'FC Porto – Slavia Prag', tv: 'DAZN', de: false },
+            { date: 'Di., 19.01.2027 · 21:00 Uhr', teams: 'LOSC Lille – ŠK Slovan Bratislava', tv: 'DAZN', de: false },
+            { date: 'Di., 19.01.2027 · 21:00 Uhr', teams: 'AEK Athen – AS Rom', tv: 'DAZN', de: false },
+            { date: 'Mi., 20.01.2027 · 18:45 Uhr', teams: 'Sabah FK – SSC Neapel', tv: 'DAZN', de: false },
+            { date: 'Mi., 20.01.2027 · 18:45 Uhr', teams: 'Fenerbahçe Istanbul – FC Villarreal', tv: 'DAZN', de: false },
+            { date: 'Mi., 20.01.2027 · 21:00 Uhr', teams: 'Manchester United – FC Bayern München', tv: 'DAZN', de: true },
+            { date: 'Mi., 20.01.2027 · 21:00 Uhr', teams: 'RB Leipzig – Schachtar Donezk', tv: 'DAZN', de: true },
+            { date: 'Mi., 20.01.2027 · 21:00 Uhr', teams: 'Viking Stavanger – PSV Eindhoven', tv: 'DAZN', de: false },
+            { date: 'Mi., 20.01.2027 · 21:00 Uhr', teams: 'Real Betis Balompié – FC Arsenal', tv: 'DAZN', de: false },
+            { date: 'Mi., 20.01.2027 · 21:00 Uhr', teams: 'Como 1907 – Paris Saint-Germain', tv: 'DAZN', de: false },
+            { date: 'Mi., 20.01.2027 · 21:00 Uhr', teams: 'RC Lens – Manchester City', tv: 'DAZN', de: false },
+            { date: 'Mi., 20.01.2027 · 21:00 Uhr', teams: 'Sporting Lissabon – FC Barcelona', tv: 'DAZN', de: false }
+          ]
+        },
+        {
+          comp: 'UEFA Europa League · 7. Spieltag (Ligaphase)',
+          matches: [
+            { date: 'Do., 21.01.2027 · 18:45 Uhr', teams: 'Olympiakos Piräus – TSG 1899 Hoffenheim', tv: 'RTL / RTL+', de: true },
+            { date: 'Do., 21.01.2027 · 18:45 Uhr', teams: 'SK Sturm Graz – OFI Kreta', tv: 'RTL+', de: false },
+            { date: 'Do., 21.01.2027 · 18:45 Uhr', teams: 'FC Ararat-Armenia – NK Celje', tv: 'RTL+', de: false },
+            { date: 'Do., 21.01.2027 · 18:45 Uhr', teams: 'Beşiktaş Istanbul – Royale Union Saint-Gilloise', tv: 'RTL+', de: false },
+            { date: 'Do., 21.01.2027 · 18:45 Uhr', teams: 'Real Sociedad – Viktoria Pilsen', tv: 'RTL+', de: false },
+            { date: 'Do., 21.01.2027 · 18:45 Uhr', teams: 'Jagiellonia Białystok – Olympique Lyon', tv: 'RTL+', de: false },
+            { date: 'Do., 21.01.2027 · 18:45 Uhr', teams: 'Lillestrøm SK – AFC Bournemouth', tv: 'RTL+', de: false },
+            { date: 'Do., 21.01.2027 · 18:45 Uhr', teams: 'NEC Nijmegen – Benfica Lissabon', tv: 'RTL+', de: false },
+            { date: 'Do., 21.01.2027 · 18:45 Uhr', teams: 'Ferencváros Budapest – Juventus Turin', tv: 'RTL+', de: false },
+            { date: 'Do., 21.01.2027 · 21:00 Uhr', teams: 'Bayer 04 Leverkusen – FC Red Bull Salzburg', tv: 'RTL / NITRO / RTL+', de: true },
+            { date: 'Do., 21.01.2027 · 21:00 Uhr', teams: 'RSC Anderlecht – AFC Sunderland', tv: 'RTL+', de: false },
+            { date: 'Do., 21.01.2027 · 21:00 Uhr', teams: 'Lech Posen – SC União Torreense', tv: 'RTL+', de: false },
+            { date: 'Do., 21.01.2027 · 21:00 Uhr', teams: 'Crystal Palace – Sparta Prag', tv: 'RTL+', de: false },
+            { date: 'Do., 21.01.2027 · 21:00 Uhr', teams: 'Celtic Glasgow – Olympique Marseille', tv: 'RTL+', de: false },
+            { date: 'Do., 21.01.2027 · 21:00 Uhr', teams: 'Lewski Sofia – AC Mailand', tv: 'RTL+', de: false },
+            { date: 'Do., 21.01.2027 · 21:00 Uhr', teams: 'Hapoel Be’er Scheva – Celta Vigo', tv: 'RTL+', de: false },
+            { date: 'Do., 21.01.2027 · 21:00 Uhr', teams: 'Stade Rennes – Omonia Nikosia', tv: 'RTL+', de: false },
+            { date: 'Do., 21.01.2027 · 21:00 Uhr', teams: 'AZ Alkmaar – Dinamo Zagreb', tv: 'RTL+', de: false }
+          ]
+        },
+        {
+          comp: 'UEFA Conference League · K.-o.-Phase 2027',
+          matches: [
+            { date: 'Do., 11.03. & 18.03.2027 · 18:45 / 21:00 Uhr', teams: 'Achtelfinale: SC Freiburg – Sieger Play-offs', tv: 'RTL / NITRO / RTL+ / Sky Sport', de: true },
+            { date: 'Nach Play-offs (Feb. 2027) · Auslosung/Ansetzung offen', teams: 'Weitere Achtelfinal-Paarungen noch nicht feststehend (siehe UEFA UECL)', tv: 'RTL+ / Sky Sport', de: false }
+          ]
+        }
+      ];
+
+// =========================================================
+      // 6. NFL (DYNAMISCH VIA ESPN SCOREBOARD + FALLBACK)
+      // =========================================================
+      const nflCache = new Map();
+      let nflLoaded = false;
+
+      function guessGermanNflTv(dateObj, fallbackBroadcast = '') {
+        if (fallbackBroadcast) return fallbackBroadcast;
+        if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) return 'NFL Game Pass / RTL+';
+        const day = dateObj.getDay(); // 0=So, 1=Mo, 4=Do
+        const mins = dateObj.getHours() * 60 + dateObj.getMinutes();
+        if (day === 0 && mins >= 18 * 60 && mins < 21 * 60) return 'RTL & RTL+ (19:00 CET)';
+        if (day === 0 && mins >= 21 * 60) return 'RTL / DAZN / RTL+';
+        if (day === 1 && mins < 6 * 60) return 'NITRO & RTL+ (SNF)';
+        return 'DAZN / NFL Game Pass';
+      }
+
+      async function fetchNflWeek(weekValue) {
+        const key = weekValue || 'current';
+        if (nflCache.has(key)) return nflCache.get(key);
+
+        const urls = [];
+        if (key === 'current') {
+          urls.push('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard');
+        } else if (key === 'post') {
+          urls.push('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=3');
+        } else {
+          urls.push(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${encodeURIComponent(key)}`);
+        }
+
+        let data = null;
+        let lastErr = '';
+
+        for (const url of urls) {
+          try {
+            const res = await fetchWithTimeout(url, {}, 12000);
+            if (!res.ok) throw Error('HTTP ' + res.status);
+            const json = await res.json();
+            if (Array.isArray(json?.events)) {
+              data = { source: 'ESPN Live', events: json.events, weekLabel: json.week?.number ? `Week ${json.week.number}` : key };
+              break;
+            }
+          } catch (err) {
+            lastErr = err?.message || 'Netzwerkfehler';
+          }
+        }
+
+        if (!data) {
+          try {
+            const resLocal = await fetch('./data/nfl.json', { cache: 'no-store' });
+            if (resLocal.ok) {
+              const localJson = await resLocal.json();
+              const events = Array.isArray(localJson?.events) ? localJson.events : (Array.isArray(localJson) ? localJson : []);
+              if (events.length) data = { source: 'Lokaler Fallback (data/nfl.json)', events, weekLabel: key };
+            }
+          } catch {}
+        }
+
+        if (!data) throw Error(lastErr || 'Keine NFL-Daten verfügbar');
+        nflCache.set(key, data);
+        return data;
+      }
+
+      function normalizeNflEvent(ev) {
+        const comp = ev?.competitions?.[0] || {};
+        const competitors = Array.isArray(comp.competitors) ? comp.competitors : [];
+        const home = competitors.find(c => c.homeAway === 'home') || competitors[0] || {};
+        const away = competitors.find(c => c.homeAway === 'away') || competitors[1] || {};
+
+        const awayName = away.team?.displayName || away.team?.shortDisplayName || 'Away';
+        const homeName = home.team?.displayName || home.team?.shortDisplayName || 'Home';
+        const startDate = ev?.date ? new Date(ev.date) : null;
+        const statusType = comp?.status?.type || ev?.status?.type || {};
+        const state = statusType.state || 'pre'; // pre | in | post
+        const detail = statusType.shortDetail || statusType.detail || 'Geplant';
+
+        const hasScore = state === 'in' || state === 'post';
+        const scorePart = hasScore ? ` (${away.score ?? 0}:${home.score ?? 0})` : '';
+        const broadcast = comp?.broadcasts?.[0]?.names?.join(', ') || '';
+
+        return {
+          dateObj: startDate,
+          dateLabel: startDate && !Number.isNaN(startDate.getTime())
+            ? startDate.toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr'
+            : 'Termin offen',
+          matchup: `${awayName} @ ${homeName}${scorePart}`,
+          state,
+          detail,
+          tv: guessGermanNflTv(startDate, broadcast),
+          venue: comp?.venue?.fullName || ''
+        };
+      }
+
+      async function renderNfl(forceReload = false) {
+        const container = $('nfl-content');
+        const statusEl = $('nfl-status');
+        const weekSel = $('nflWeek');
+        const weekValue = weekSel ? weekSel.value : 'current';
+        const q = norm($('nflSearch').value);
+
+		if (forceReload) {
+		  nflCache.delete(weekValue);
+		  nflLoaded = false;
+		}
+        $('refreshNfl').disabled = true;
+        statusEl.textContent = 'Lade aktuelle NFL-Spiele …';
+
+        try {
+          const payload = await fetchNflWeek(weekValue);
+          const games = payload.events
+            .map(normalizeNflEvent)
+            .sort((a, b) => (b.dateObj?.getTime() || 0) - (a.dateObj?.getTime() || 0));
+
+          const filtered = games.filter(g => !q || norm(`${g.matchup} ${g.tv} ${g.dateLabel} ${g.detail} ${g.venue}`).includes(q));
+          container.replaceChildren();
+
+          const card = el('section', undefined, 'card');
+          card.append(el('h2', `NFL · ${payload.weekLabel} (${filtered.length}/${games.length} Spiele)`));
+
+          if (!filtered.length) {
+            card.append(el('p', 'Keine passenden NFL-Spiele für den aktuellen Filter.'));
+          } else {
+            for (const g of filtered) {
+              const row = el('div', undefined, 'row');
+              const details = el('div', undefined, 'details');
+              const strong = el('strong');
+              const stateCls = g.state === 'post' ? 'badge-tv' : (g.state === 'in' ? 'badge-open' : 'badge-dgs');
+              strong.append(el('span', g.detail, `badge ${stateCls}`), document.createTextNode(g.matchup));
+              details.append(strong);
+              details.append(el('div', `${g.dateLabel}${g.venue ? ' · ' + g.venue : ''}`, 'meta'));
+              row.append(details);
+
+              const actions = el('div', undefined, 'actions');
+              actions.append(el('span', '📺 ' + g.tv, 'badge badge-tv'));
+              row.append(actions);
+              card.append(row);
+            }
+          }
+          container.append(card);
+          statusEl.textContent = `${payload.source} · Stand: ${new Date().toLocaleTimeString('de-DE')} Uhr`;
+          nflLoaded = true;
+        } catch (err) {
+          container.replaceChildren();
+          const errCard = el('section', undefined, 'card');
+          errCard.append(el('h3', 'NFL-Spielplan aktuell nicht ladbar'));
+          errCard.append(el('p', `Grund: ${err.message}. Nutze oben NFL.com ↗ oder RTL NFL ↗.`));
+          container.append(errCard);
+          statusEl.textContent = `Fehler beim Laden (${err.message}).`;
+        } finally {
+          $('refreshNfl').disabled = false;
+        }
+      }
+	  
+      function renderUefa() {
+        const container = $('uefa-content');
+        container.replaceChildren();
+        const q = norm($('uefaSearch').value);
+        $('toggleUefaDe').textContent = onlyGermanUefa
+          ? 'Filter: Nur deutsche Teams ⇄ Alle Spiele'
+          : 'Filter: Alle Spiele ⇄ Nur deutsche Teams';
+
+        if (Date.now() > Date.parse('2027-03-20T00:00:00Z')) {
+          container.append(el('div', 'Hinweis: Der hinterlegte v36-Spielplan liegt in der Vergangenheit. Bitte die externen UEFA-Links nutzen.', 'warn-box'));
+        }
+
+        for (const block of uefaData) {
+          const list = block.matches.filter(m => {
+            if (onlyGermanUefa && !m.de) return false;
+            if (!q) return true;
+            return norm(`${m.teams} ${m.tv} ${m.date} ${block.comp}`).includes(q);
+          });
+
+          const card = el('section', undefined, 'card');
+          card.append(el('h2', block.comp));
+          if (!list.length) {
+            card.append(el('p', 'Keine passenden Spiele für den aktuellen Filter.'));
+          } else {
+            for (const m of list) {
+              const row = el('div', undefined, 'row');
+              const details = el('div', undefined, 'details');
+              const strong = el('strong');
+              if (m.de) strong.append(el('span', 'DE-Team', 'badge badge-de'));
+              strong.append(document.createTextNode(m.teams));
+              details.append(strong);
+              details.append(el('div', m.date, 'meta'));
+              row.append(details);
+
+              const actions = el('div', undefined, 'actions');
+              actions.append(el('span', '📺 ' + m.tv, 'badge badge-tv'));
+              row.append(actions);
+              card.append(row);
+            }
+          }
+          container.append(card);
+        }
+      }
+
+      // =========================================================
+      // 7. SPRIT TAB (MIT TIMEOUT)
+      // =========================================================
+      let fuelLoaded = false;
+      let fuelStations = [];
+      let lastFuelSuccess = null;
+
+      function formatEuro(val) {
+        if (typeof val !== 'number' || !Number.isFinite(val)) return '–';
+        return val.toFixed(3).replace('.', ',') + ' €';
+      }
+
+      function renderFuelStations() {
+        const container = $('fuel-content');
+        const old = container.querySelector('[data-fuel-list]');
+        if (old) old.remove();
+
+        const listCard = el('section', undefined, 'card');
+        listCard.dataset.fuelList = 'true';
+        listCard.append(el('h2', `Tankstellen im PLZ-Bereich 06217 (${fuelStations.length} gefunden)`));
+
+        const sortKey = $('fuelSort').value;
+        const sortedStations = [...fuelStations].sort((a, b) =>
+          (Number.isFinite(Number(a[sortKey])) ? Number(a[sortKey]) : 99) -
+          (Number.isFinite(Number(b[sortKey])) ? Number(b[sortKey]) : 99)
+        );
+
+        for (const st of sortedStations) {
+          const row = el('div', undefined, 'row');
+          const details = el('div', undefined, 'details');
+          const title = el('strong');
+          const statusBadge = el('span', st.isOpen ? 'Geöffnet' : 'Geschlossen', st.isOpen ? 'badge badge-open' : 'badge badge-closed');
+          title.append(statusBadge, document.createTextNode(`${st.brand || st.name} – ${st.street} ${st.houseNumber || ''}, ${st.postCode} ${st.place}`));
+          details.append(title);
+          details.append(el('div', `Entfernung: ${st.dist} km · Super E5: ${formatEuro(st.e5)} · Super E10: ${formatEuro(st.e10)}`, 'meta'));
+          row.append(details);
+          listCard.append(row);
+        }
+        container.append(listCard);
+      }
+
+      async function loadFuel() {
+        $('refreshFuel').disabled = true;
+        $('fuel-status').textContent = 'Aktuelle Spritpreise für 06217 (Merseburg / Schkopau) werden abgerufen …';
+        const container = $('fuel-content');
+
+        try {
+          const url = 'https://creativecommons.tankerkoenig.de/json/list.php?lat=51.3547&lng=11.9892&rad=6&sort=dist&type=all&apikey=00000000-0000-0000-0000-000000000002';
+          const r = await fetchWithTimeout(url, {}, 12000);
+          if (!r.ok) throw Error('HTTP ' + r.status);
+          const data = await r.json();
+          if (!data.ok || !Array.isArray(data.stations)) throw Error(data.message || 'Ungültige Antwort');
+
+          const stations = data.stations;
+          const openStations = stations.filter(s => s.isOpen);
+          const pool = openStations.length ? openStations : stations;
+
+          const bestE5 = [...pool].filter(s => typeof s.e5 === 'number').sort((a, b) => a.e5 - b.e5)[0];
+          const bestE10 = [...pool].filter(s => typeof s.e10 === 'number').sort((a, b) => a.e10 - b.e10)[0];
+
+          container.replaceChildren();
+
+          const summaryCard = el('section', undefined, 'card');
+          summaryCard.append(el('h2', 'Günstigste Preise in 06217 (Umkreis 6 km)'));
+          const grid = el('div', undefined, 'price-grid');
+
+          const boxE5 = el('div', undefined, 'price-box');
+          boxE5.append(el('div', 'Super (E5) · Günstigster Preis', 'meta'));
+          boxE5.append(el('div', bestE5 ? formatEuro(bestE5.e5) : 'Keine Daten', 'price-val'));
+          boxE5.append(el('div', bestE5 ? `${bestE5.brand || bestE5.name} (${bestE5.place})` : '', 'meta'));
+          grid.append(boxE5);
+
+          const boxE10 = el('div', undefined, 'price-box');
+          boxE10.append(el('div', 'Super E10 · Günstigster Preis', 'meta'));
+          boxE10.append(el('div', bestE10 ? formatEuro(bestE10.e10) : 'Keine Daten', 'price-val'));
+          boxE10.append(el('div', bestE10 ? `${bestE10.brand || bestE10.name} (${bestE10.place})` : '', 'meta'));
+          grid.append(boxE10);
+
+          summaryCard.append(grid);
+          container.append(summaryCard);
+
+          fuelStations = stations;
+          renderFuelStations();
+          $('fuel-status').textContent = `Preise erfolgreich aktualisiert. Stand: ${new Date().toLocaleString('de-DE')}`;
+          fuelLoaded = true;
+          lastFuelSuccess = new Date();
+        } catch (err) {
+          container.replaceChildren();
+          const errCard = el('section', undefined, 'card');
+          errCard.append(el('h3', 'Direktabruf aktuell nicht möglich'));
+          errCard.append(el('p', `Grund: ${err.message}. Nutze alternativ die direkten Links zu clever-tanken.de oben in der Leiste.`));
+          container.append(errCard);
+          $('fuel-status').textContent = `Fehler beim Laden (${err.message}).` +
+            (lastFuelSuccess ? ' Letzte erfolgreiche Abfrage: ' + lastFuelSuccess.toLocaleString('de-DE') : ' Noch keine erfolgreiche Abfrage.');
+        }
+        $('refreshFuel').disabled = false;
+      }
+
+      // =========================================================
+      // SYNC STATUS
+      // =========================================================
+      async function loadSyncStatus(targetContainerId) {
+        const container = document.getElementById(targetContainerId);
+        if (!container) return;
+
+        const old = container.querySelector('.sync-status');
+        if (old) old.remove();
+
+        const bar = document.createElement('div');
+        bar.className = 'sync-status';
+
+        try {
+          const r = await fetch('./data/status.json', { cache: 'no-store' });
+          if (!r.ok) throw Error('HTTP ' + r.status);
+          const s = await r.json();
+
+          const dateStr = s.updatedAt ? new Date(s.updatedAt).toLocaleString('de-DE') : 'unbekannt';
+          if (s.status === 'ok') {
+            bar.classList.add('sync-ok');
+            bar.textContent = `● OK · Auto-Update aktiv (Letzter Lauf: ${dateStr})`;
+          } else {
+            bar.classList.add('sync-err');
+            bar.textContent = `● Unterbrochen · ${s.message || 'Abruf fehlgeschlagen'} (Stand: ${dateStr})`;
+          }
+        } catch {
+          bar.classList.add('sync-err');
+          bar.textContent = '● Unterbrochen · Status-Datei (data/status.json) nicht lesbar.';
+        }
+
+        container.prepend(bar);
+      }
+
+      // =========================================================
+      // TAB-STEUERUNG & EVENTS
+      // =========================================================
+      function switchTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const isMatch = btn.dataset.tab === tab;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+
+        $('panel-mediathek').classList.toggle('hidden', tab !== 'talks' && tab !== 'news');
+        $('panel-monitoring').classList.toggle('hidden', tab !== 'monitoring');
+        $('panel-fubbes').classList.toggle('hidden', tab !== 'fubbes');
+        $('panel-uefa').classList.toggle('hidden', tab !== 'uefa');
+        $('panel-nfl').classList.toggle('hidden', tab !== 'nfl');
+        $('panel-fuel').classList.toggle('hidden', tab !== 'fuel');
+
+        if (tab === 'talks' || tab === 'news') {
+          loadMediathek();
+        } else if (tab === 'monitoring') {
+          $('subtitle').textContent = 'Alphabetische Übersicht aller überwachten Mediathek-Formate';
+          renderMonitoring();
+        } else if (tab === 'fubbes') {
+          $('subtitle').textContent = '1. / 2. / 3. Bundesliga, RL Nordost, DFB-Pokal & Premier League · Liga-Auswahl, Filter & Links';
+          populateMatchdaySelect().then(renderFubbes);
+        } else if (tab === 'uefa') {
+          $('subtitle').textContent = 'UEFA Champions League, Europa League & Conference League · Kombi (Filter + Links)';
+          renderUefa();
+        } else if (tab === 'nfl') {
+          $('subtitle').textContent = 'NFL Free-TV-Vorschau (RTL & NITRO) · Kombi (Filter + Links)';
+          if (!nflLoaded) renderNfl();
+        } else if (tab === 'fuel') {
+          $('subtitle').textContent = 'Aktuelle Kraftstoffpreise (Super E5 & Super E10) · PLZ 06217';
+          if (!fuelLoaded) loadFuel();
+        }
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      $('refresh').addEventListener('click', loadMediathek);
+      $('toggleDays').addEventListener('click', () => {
+        const cfg = configs[activeTab];
+        if (!cfg) return;
+        const tmp = cfg.days;
+        cfg.days = cfg.altDays;
+        cfg.altDays = tmp;
+        loadMediathek();
+      });
+
+      $('copySelected').addEventListener('click', () => copyText(selected().map(x => x.url).join('\n')));
+      $('copyAll').addEventListener('click', () => copyText(entries.map(x => x.url).join('\n')));
+      $('selectAll').addEventListener('click', () => {
+        const allChecked = entries.every(e => e.box.checked);
+        entries.forEach(e => e.box.checked = !allChecked);
+        updateButtons();
+      });
+
+      $('fubbesLeague').addEventListener('change', () => {
+		$('fubbesMatchday').value = 'current';
+		populateMatchdaySelect().then(renderFubbes);
+	  });
+	  $('fubbesMatchday')?.addEventListener('change', renderFubbes);
+      $('fubbesSearch').addEventListener('input', renderFubbes);
+
+      $('toggleUefaDe').addEventListener('click', () => {
+        onlyGermanUefa = !onlyGermanUefa;
+        renderUefa();
+      });
+      $('uefaSearch').addEventListener('input', renderUefa);
+      $('nflSearch').addEventListener('input', renderNfl);
+      $('refreshNfl')?.addEventListener('click', () => renderNfl(true));
+	  
+      $('refreshFuel').addEventListener('click', loadFuel);
+      $('fuelSort').addEventListener('change', () => {
+        if (fuelLoaded) renderFuelStations();
+      });
+
+      // Initialer Start
+      loadMediathek();
+    })();
+  </script>
+</body>
+</html>
