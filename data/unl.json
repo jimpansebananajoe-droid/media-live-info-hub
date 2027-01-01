@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T21:51:03.400Z",
+  "updatedAt": "2027-01-01T22:02:12.043Z",
   "value": [
     {
       "group": {
@@ -13,6 +13,7 @@
       "team2": {
         "teamName": "France"
       },
+      "matchResults": [],
       "tv": "RTL / RTL+ / DAZN"
     },
     {
@@ -27,6 +28,7 @@
       "team2": {
         "teamName": "Germany"
       },
+      "matchResults": [],
       "tv": "RTL / RTL+ / DAZN"
     },
     {
@@ -41,6 +43,7 @@
       "team2": {
         "teamName": "England"
       },
+      "matchResults": [],
       "tv": "RTL / RTL+ / DAZN"
     },
     {
@@ -55,6 +58,7 @@
       "team2": {
         "teamName": "Portugal"
       },
+      "matchResults": [],
       "tv": "RTL / RTL+ / DAZN"
     }
   ]
