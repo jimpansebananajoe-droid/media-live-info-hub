@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v76'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v77'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -308,6 +308,7 @@
   <nav class="tabs" role="tablist" aria-label="Bereiche">
     <button class="tab-btn active" role="tab" aria-selected="true" data-tab="talks">Talks &amp; Mags</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="news">News</button>
+	<button class="tab-btn" role="tab" aria-selected="false" data-tab="preview">Vorschau</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="monitoring">Tracking</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="fubbes">Fubbes</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="uefa">CL / EL / UECL</button>
@@ -333,13 +334,31 @@
     <div id="copyFallback"></div>
     <p><small>Datenquelle: <a href="https://mediathekviewweb.de/" target="_blank" rel="noopener noreferrer">MediathekViewWeb</a>. Talks & Mags unter 10 Minuten, Gebärdensprache &amp; Barrierefrei-Zusatzfassungen sowie Dubletten werden herausgefiltert (Fallback mit [DGS]-Badge bei leeren Sendungen).</small></p>
   </section>
-
-  <!-- TAB 3: MONITORING -->
+  
+	<!-- TAB 3: VORSCHAU (GETRENNT VON MEDIATHEK) -->
+  <section id="panel-preview" class="hidden">
+    <div class="toolbar">
+      <button id="previewReload" type="button">↻ Vorschau laden</button>
+      <button id="previewCheckMvw" type="button">MVW-Vorabeinträge prüfen (ÖRR)</button>
+      <select id="previewSourceFilter" aria-label="Quelle filtern">
+        <option value="all">Alle Quellen</option>
+        <option value="private">Nur Privat</option>
+        <option value="oerr">Nur ÖRR</option>
+      </select>
+      <input id="previewSearch" type="search" placeholder="Sendung, Sender oder Hinweis filtern …" aria-label="Vorschau filtern">
+      <a class="btn" href="https://www.prosieben.de/serien-shows/joko-klaas" target="_blank" rel="noopener noreferrer">ProSieben Joko &amp; Klaas ↗</a>
+      <a class="btn" href="https://www.tvspielfilm.de/tv-programm/" target="_blank" rel="noopener noreferrer">TV-Programm ↗</a>
+    </div>
+	<div id="preview-status" class="status" role="status" aria-live="polite">Bereit · Lokale Watchlist + optionales data/preview.json</div>
+    <div id="preview-content"></div>
+    <p><small>Hinweis: MediathekViewWeb ist kein vollständiger EPG für kommende Tage und deckt Privatsender nicht verlässlich ab. Deshalb kombiniert dieser Tab eine feste Watchlist, optionales <code>./data/preview.json</code>, Direktlinks und einen optionalen ÖRR-Check.</small></p>
+  </section>
+  <!-- TAB 4: MONITORING -->
   <section id="panel-monitoring" class="hidden">
     <div id="monitoring-content"></div>
   </section>
 
-  <!-- TAB 4: FUBBES (1.–3. LIGA & REGIONALLIGA NORDOST) -->
+  <!-- TAB 5: FUBBES (1.–3. LIGA & REGIONALLIGA NORDOST) -->
   <section id="panel-fubbes" class="hidden">
     <div class="toolbar">
       <label for="fubbesLeague">Liga:</label>
@@ -368,7 +387,7 @@
     <p><small>1.–3. Liga, Regionalliga Nordost &amp; DFB-Pokal über OpenLigaDB (data/bl1*.json, data/bl2*.json, data/bl3*.json, data/rlno*.json, data/dfb*.json). TV-Sender werden anhand von Liga &amp; Anstoßzeit automatisch zugeordnet (bzw. aus <code>tv</code>-Feld der JSON, falls vorhanden). Für tagesaktuelle Ansetzungen bitte die verlinkten Seiten nutzen.</small></p>
   </section>
 
-  <!-- TAB 5: CL / EL / UECL -->
+  <!-- TAB 6: CL / EL / UECL -->
   <section id="panel-uefa" class="hidden">
     <div class="toolbar">
       <button id="toggleUefaDe" type="button">Filter: Alle Spiele ⇄ Nur deutsche Teams</button>
@@ -382,7 +401,7 @@
     <p><small>Lokaler Stand (7. Spieltag 2026/27, ohne automatischen Server-Abgleich). Für tagesaktuelle Änderungen und Quoten bitte die verlinkten UEFA- bzw. Oddsportal-Seiten nutzen.</small></p>
   </section>
 
-  <!-- TAB 6: NFL -->
+  <!-- TAB 7: NFL -->
   <section id="panel-nfl" class="hidden">
    <div class="toolbar">
     <button id="refreshNfl" type="button">↻ Aktualisieren</button>
@@ -404,7 +423,7 @@
     <p><small>Dynamischer Abruf über ESPN Scoreboard API (mit optionalem Fallback auf <code>data/nfl.json</code>). Free-TV-Angaben (RTL/NITRO) sind Richtwerte.</small></p>
   </section>
 
-  <!-- TAB 7: SPRIT -->
+  <!-- TAB 8: SPRIT -->
   <section id="panel-fuel" class="hidden">
     <div class="toolbar">
       <button id="refreshFuel" type="button">↻ Aktualisieren</button>
@@ -531,14 +550,17 @@
 				text.includes('phoenix runde') && (!ch || ch.includes('phoenix')) && min20(item)
 			},
 			{
-			  name: 'Markus Lanz',
-			  channel: 'ZDF',
-			  ruleInfo: 'Ab 18:00 Uhr · Min. 20 Min. · Ohne Gebärdensprache',
-			  timeRule: 'evening',
-			  queries: ['Markus Lanz'],
-			  match: (item, text, ch) =>
-				text.includes('markus lanz') && (!ch || ch.includes('zdf')) && min20(item)
-			},
+              name: 'Markus Lanz',
+              channel: 'ZDF',
+              ruleInfo: 'Ab 18:00 Uhr · Min. 20 Min. · Ohne Lanz & Precht · Ohne Barrierefrei-Fassungen',
+              timeRule: 'evening',
+              queries: ['Markus Lanz'],
+              match: (item, text, ch) =>
+                text.includes('markus lanz') &&
+                !/\blanz\s*(und|&)\s*precht\b/.test(text) &&
+                (!ch || ch.includes('zdf')) &&
+                min20(item)
+            },
 			{
 			  name: 'Der radioeins Kommentatoren Talk',
 			  channel: 'rbb',
@@ -883,14 +905,17 @@
 				min20(item)
 			},
 			{
-			  name: 'Precht',
-			  channel: 'ZDF',
-			  ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Gebärdensprache',
-			  timeRule: 'all',
-			  queries: ['Precht'],
-			  match: (item, text, ch) =>
-				/\bprecht\b/.test(text) && (!ch || ch.includes('zdf')) && min20(item)
-			},
+              name: 'Precht',
+              channel: 'ZDF',
+              ruleInfo: 'Ganztägig · Min. 20 Min. · Ohne Lanz & Precht · Ohne Barrierefrei-Fassungen',
+              timeRule: 'all',
+              queries: ['Precht'],
+              match: (item, text, ch) =>
+                /\bprecht\b/.test(text) &&
+                !/\blanz\s*(und|&)\s*precht\b/.test(text) &&
+                (!ch || ch.includes('zdf')) &&
+                min20(item)
+            },
 			{
 			  name: 'ttt – titel, thesen, temperamente',
 			  channel: 'ARD',
@@ -957,7 +982,20 @@
 				text.includes('miosga') &&
 				(!ch || ch.includes('ndr') || ch.includes('ard') || ch.includes('daserste')) &&
 				min20(item)
-			}
+			},
+			{
+              name: 'Urban Priol',
+              channel: '3sat / alle',
+              ruleInfo: 'Ganztägig · Min. 10 Min. · Alle Titel mit Urban Priol · Ohne Barrierefrei-Fassungen',
+              timeRule: 'all',
+              queries: [
+                'Urban Priol',
+                { query: 'Urban Priol', fields: ['topic', 'title'] }
+              ],
+              match: (item, text) =>
+                (text.includes('urban priol') || /\bpriol\b/.test(text)) &&
+                minDuration(item, 600)
+            }
 		  ]
 		},
 		news: {
@@ -1383,6 +1421,7 @@
             const text = norm((item.topic || '') + ' ' + (item.title || ''));
             const ch = norm(item.channel);
             if (!time || time < cutoff || time > Date.now() || !url) continue;
+            if (/\blanz\s*(und|&)\s*precht\b/.test(text)) continue;
 
             if (activeTab === 'news') {
               const d = new Date(time);
@@ -1432,8 +1471,188 @@
         $('refresh').disabled = false;
       }
 
+	  // =========================================================
+      // 3. VORSCHAU TAB (ÖRR + PRIVATSENDER, GETRENNT VON MEDIATHEK)
       // =========================================================
-      // 3. MONITORING TAB
+      const previewWatchlist = [
+        {
+          id: 'joko-klaas',
+          name: 'Joko & Klaas',
+          channel: 'ProSieben',
+          sourceType: 'private',
+          query: 'Joko Klaas',
+          guideUrl: 'https://www.prosieben.de/serien-shows/joko-klaas',
+          note: 'Privatsender: kein verlässlicher MVW-Vorab-Feed – über Sender/EPG prüfen'
+        },
+        {
+          id: 'urban-priol',
+          name: 'Urban Priol',
+          channel: '3sat',
+          sourceType: 'oerr',
+          query: 'Urban Priol',
+          guideUrl: 'https://www.3sat.de/',
+          note: 'ÖRR: optionaler MVW-Check (future: true) + Programmseite'
+        }
+      ];
+
+      let previewExternalItems = [];
+      let previewMvwHits = new Map();
+      let previewLoaded = false;
+
+      async function loadPreviewJson() {
+        try {
+          const res = await fetch('./data/preview.json', { cache: 'no-store' });
+          if (!res.ok) return [];
+          const raw = await res.json();
+          const list = Array.isArray(raw) ? raw : (Array.isArray(raw?.items) ? raw.items : []);
+          return list.filter(x => x && x.name);
+        } catch {
+          return [];
+        }
+      }
+
+      async function queryMvwFuture(queryText) {
+        const body = {
+          queries: [{ fields: ['title', 'topic'], query: queryText }],
+          sortBy: 'timestamp',
+          sortOrder: 'asc',
+          future: true,
+          offset: 0,
+          size: 20
+        };
+        const r = await fetchWithTimeout('https://mediathekviewweb.de/api/query', {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify(body)
+        }, 10000);
+        if (!r.ok) throw Error('HTTP ' + r.status);
+        const j = await r.json();
+        if (j?.err?.length) throw Error(j.err.join('; '));
+        return Array.isArray(j?.result?.results) ? j.result.results : [];
+      }
+
+      async function runPreviewMvwCheck() {
+        const btn = $('previewCheckMvw');
+        const statusEl = $('preview-status');
+        if (btn) btn.disabled = true;
+        statusEl.textContent = 'Prüfe ÖRR-Vorabeinträge bei MediathekViewWeb (future: true) …';
+
+        const oerrShows = previewWatchlist.filter(s => s.sourceType === 'oerr' && s.query);
+        const nextMap = new Map();
+        const errors = [];
+
+        await Promise.all(oerrShows.map(async show => {
+          try {
+            const now = Date.now();
+            const hits = (await queryMvwFuture(show.query))
+              .filter(it => {
+                const t = dateOf(it);
+                return t >= now - 3600000 && !isSignLanguage(it);
+              })
+              .slice(0, 5);
+            nextMap.set(show.id, hits);
+          } catch (e) {
+            errors.push(`${show.name}: ${e?.message || 'API-Fehler'}`);
+            nextMap.set(show.id, []);
+          }
+        }));
+
+        previewMvwHits = nextMap;
+        renderPreview();
+        statusEl.textContent =
+          `MVW-Check fertig (${oerrShows.length} ÖRR-Formate)` +
+          (errors.length ? ` · Hinweise: ${errors.join(' | ')}` : '') +
+          ` · Stand: ${new Date().toLocaleTimeString('de-DE')} Uhr`;
+        if (btn) btn.disabled = false;
+      }
+
+      async function renderPreview(forceJson = false) {
+        const container = $('preview-content');
+        const statusEl = $('preview-status');
+        if (!container || !statusEl) return;
+
+        if (!previewLoaded || forceJson) {
+          previewExternalItems = await loadPreviewJson();
+          previewLoaded = true;
+        }
+
+        const q = norm($('previewSearch')?.value || '');
+        const srcFilter = $('previewSourceFilter')?.value || 'all';
+
+        const items = previewWatchlist.filter(s => {
+          if (srcFilter !== 'all' && s.sourceType !== srcFilter) return false;
+          if (!q) return true;
+          return norm(`${s.name} ${s.channel} ${s.sourceType} ${s.note}`).includes(q);
+        });
+
+        container.replaceChildren();
+
+        const card = el('section', undefined, 'card');
+        card.append(el('h2', `Vorschau-Watchlist (${items.length}/${previewWatchlist.length} Formate)`));
+
+        if (!items.length) {
+          card.append(el('p', 'Keine passenden Einträge für den aktuellen Filter.'));
+        } else {
+          for (const s of items) {
+            const row = el('div', undefined, 'row');
+            const details = el('div', undefined, 'details');
+
+            const title = el('strong');
+            const typeBadge = s.sourceType === 'private'
+              ? el('span', 'Privat', 'badge badge-dgs')
+              : el('span', 'ÖRR', 'badge badge-de');
+            title.append(typeBadge, el('span', s.channel, 'badge badge-tv'), document.createTextNode(s.name));
+            details.append(title);
+            details.append(el('div', s.note, 'meta'));
+
+            const localMatches = previewExternalItems.filter(ext =>
+              norm(ext.showId || ext.name) === norm(s.id) || norm(ext.name) === norm(s.name)
+            );
+            for (const ext of localMatches) {
+              const when = ext.date ? `${ext.date} · ` : '';
+              details.append(el('div', `JSON-Termin: ${when}${ext.title || 'Vorgemerkt'}`, 'diag-box'));
+            }
+
+            const mvwHits = previewMvwHits.get(s.id) || [];
+            if (mvwHits.length) {
+              const lines = mvwHits.map(h => {
+                const d = new Date(dateOf(h));
+                const stamp = d.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+                return `${stamp} Uhr: ${h.title || h.topic || s.name}`;
+              });
+              details.append(el('div', `MVW-Vorabtreffer: ${lines.join(' | ')}`, 'diag-box'));
+            }
+
+            row.append(details);
+
+            const actions = el('div', undefined, 'actions');
+            if (s.guideUrl && safeURL(s.guideUrl)) {
+              const link = el('a', 'Programm öffnen ↗', 'btn');
+              link.href = safeURL(s.guideUrl);
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+              actions.append(link);
+            }
+            if (s.sourceType === 'oerr' && s.query) {
+              const mvwLink = el('a', 'MVW-Suche ↗', 'btn btn-odds');
+              mvwLink.href = 'https://mediathekviewweb.de/#query=' + encodeURIComponent(s.query);
+              mvwLink.target = '_blank';
+              mvwLink.rel = 'noopener noreferrer';
+              actions.append(mvwLink);
+            }
+            row.append(actions);
+            card.append(row);
+          }
+        }
+
+        container.append(card);
+        statusEl.textContent =
+          `Watchlist aktiv · data/preview.json: ${previewExternalItems.length} Einträge` +
+          (previewMvwHits.size ? ` · MVW-Check vorhanden` : '');
+      }
+
+      // =========================================================
+      // 4. MONITORING TAB
       // =========================================================
       function renderMonitoring() {
         const allShows = [
@@ -1447,7 +1666,7 @@
         card.append(el('h2', `Überwachte Sendungen (${allShows.length} Formate · A–Z)`));
         card.append(el(
           'p',
-          'Hinweis: Zusätzlich zu den Format-Regeln greifen in loadMediathek() global der Ausschluss von DGS-/Barrierefrei-/Einfache-Sprache-Fassungen, bei News das Zeitfenster 19:00–24:00 Uhr sowie der Kurzclip-Filter (< 5 Min. / 100 Sekunden / Kurzfassung).',
+          'Hinweis: Zusätzlich zu den Format-Regeln greifen in loadMediathek() global der Ausschluss von „Lanz & Precht“ sowie von DGS-/Barrierefrei-/Einfache-Sprache-Fassungen, bei News das Zeitfenster 19:00–24:00 Uhr sowie der Kurzclip-Filter (< 5 Min. / 100 Sekunden / Kurzfassung).',
           'meta'
         ));
 
@@ -1474,7 +1693,7 @@
       }
 
       // =========================================================
-      // 4. FUBBES (1.–3. LIGA & REGIONALLIGA NORDOST)
+      // 5. FUBBES (1.–3. LIGA & REGIONALLIGA NORDOST)
       // =========================================================
       const fubbesData = [
         {
@@ -1837,7 +2056,7 @@
       }
 
       // =========================================================
-      // 5. UEFA CL / EL / UECL (KOMBI + VERALTUNGSHINWEIS)
+      // 6. UEFA CL / EL / UECL (KOMBI + VERALTUNGSHINWEIS)
       // =========================================================
       let onlyGermanUefa = false;
 
@@ -1897,8 +2116,8 @@
         }
       ];
 
-// =========================================================
-      // 6. NFL (DYNAMISCH VIA ESPN SCOREBOARD + FALLBACK)
+	  // =========================================================
+      // 7. NFL (DYNAMISCH VIA ESPN SCOREBOARD + FALLBACK)
       // =========================================================
       const nflCache = new Map();
       let nflLoaded = false;
@@ -2309,7 +2528,7 @@
       }
 
       // =========================================================
-      // 7. SPRIT TAB (MIT TIMEOUT)
+      // 8. SPRIT TAB (MIT TIMEOUT)
       // =========================================================
       let fuelLoaded = false;
       let fuelStations = [];
@@ -2452,7 +2671,8 @@
         });
 
         $('panel-mediathek').classList.toggle('hidden', tab !== 'talks' && tab !== 'news');
-        $('panel-monitoring').classList.toggle('hidden', tab !== 'monitoring');
+        $('panel-preview').classList.toggle('hidden', tab !== 'preview');
+		$('panel-monitoring').classList.toggle('hidden', tab !== 'monitoring');
         $('panel-fubbes').classList.toggle('hidden', tab !== 'fubbes');
         $('panel-uefa').classList.toggle('hidden', tab !== 'uefa');
         $('panel-nfl').classList.toggle('hidden', tab !== 'nfl');
@@ -2460,6 +2680,9 @@
 
         if (tab === 'talks' || tab === 'news') {
           loadMediathek();
+        } else if (tab === 'preview') {
+          $('subtitle').textContent = 'Eigene Vorschau-Trackliste (ÖRR & Privatsender) · getrennt von Mediathek';
+          renderPreview();
         } else if (tab === 'monitoring') {
           $('subtitle').textContent = 'Alphabetische Übersicht aller überwachten Mediathek-Formate';
           renderMonitoring();
@@ -2499,8 +2722,13 @@
         entries.forEach(e => e.box.checked = !allChecked);
         updateButtons();
       });
-
-      $('fubbesLeague').addEventListener('change', () => {
+	  
+	  $('previewReload')?.addEventListener('click', () => renderPreview(true));
+      $('previewCheckMvw')?.addEventListener('click', runPreviewMvwCheck);
+      $('previewSourceFilter')?.addEventListener('change', () => renderPreview());
+      $('previewSearch')?.addEventListener('input', () => renderPreview());
+      
+	  $('fubbesLeague').addEventListener('change', () => {
 		$('fubbesMatchday').value = 'current';
 		populateMatchdaySelect().then(renderFubbes);
 	  });
