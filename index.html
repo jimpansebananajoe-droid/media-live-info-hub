@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v75'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v76'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -969,7 +969,7 @@
             {
               name: 'tagesschau',
               channel: 'ARD',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              ruleInfo: '19:00–24:00 Uhr · Min. 5 Min. / ohne Clips · Ohne Barrierefrei-Fassungen',
               timeRule: 'all',
               queries: [
                 { query: 'tagesschau', fields: ['topic'], channel: 'ARD' }
@@ -981,7 +981,7 @@
             {
               name: 'tagesthemen',
               channel: 'ARD',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              ruleInfo: '19:00–24:00 Uhr · Min. 5 Min. / ohne Clips · Ohne Barrierefrei-Fassungen',
               timeRule: 'all',
               queries: [
                 { query: 'tagesthemen', fields: ['topic'], channel: 'ARD' }
@@ -993,7 +993,7 @@
             {
               name: 'heute',
               channel: 'ZDF',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              ruleInfo: '19:00–24:00 Uhr · Min. 5 Min. / ohne Clips · Ohne Barrierefrei-Fassungen',
               timeRule: 'all',
               queries: [
                 { query: 'heute', fields: ['topic'], channel: 'ZDF' }
@@ -1009,7 +1009,7 @@
             {
               name: 'heute journal',
               channel: 'ZDF',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              ruleInfo: '19:00–24:00 Uhr · Min. 5 Min. / ohne Clips · Ohne Barrierefrei-Fassungen',
               timeRule: 'all',
               queries: [
                 { query: 'heute journal', fields: ['topic'], channel: 'ZDF' }
@@ -1018,10 +1018,10 @@
                 (norm(item.topic).includes('heute journal') || text.includes('heute journal')) &&
                 (!ch || ch.includes('zdf'))
             },
-			{
+            {
               name: 'MDR aktuell',
               channel: 'MDR',
-              ruleInfo: 'Ganztägig · Ohne Gebärdensprache',
+              ruleInfo: '19:00–24:00 Uhr · Min. 5 Min. / ohne Clips · Ohne Barrierefrei-Fassungen',
               timeRule: 'all',
               queries: [
                 { query: 'MDR aktuell', fields: ['topic'], channel: 'MDR' },
@@ -1034,7 +1034,7 @@
               }
             }
           ]
-		  }
+        }
         };
 
       let activeTab = 'talks';
@@ -1436,15 +1436,20 @@
       // 3. MONITORING TAB
       // =========================================================
       function renderMonitoring() {
-		const allShows = [
-		  ...configs.talks.shows.map(s => ({ ...s, area: 'Talks & Mags', days: configs.talks.days })),
-		  ...configs.news.shows.map(s => ({ ...s, area: 'News', days: configs.news.days }))
-		].sort((a, b) => a.name.localeCompare(b.name, 'de'));
+        const allShows = [
+          ...configs.talks.shows.map(s => ({ ...s, area: 'Talks & Mags', days: configs.talks.days })),
+          ...configs.news.shows.map(s => ({ ...s, area: 'News', days: configs.news.days }))
+        ].sort((a, b) => a.name.localeCompare(b.name, 'de'));
 
         const container = $('monitoring-content');
         container.replaceChildren();
         const card = el('section', undefined, 'card');
         card.append(el('h2', `Überwachte Sendungen (${allShows.length} Formate · A–Z)`));
+        card.append(el(
+          'p',
+          'Hinweis: Zusätzlich zu den Format-Regeln greifen in loadMediathek() global der Ausschluss von DGS-/Barrierefrei-/Einfache-Sprache-Fassungen, bei News das Zeitfenster 19:00–24:00 Uhr sowie der Kurzclip-Filter (< 5 Min. / 100 Sekunden / Kurzfassung).',
+          'meta'
+        ));
 
         for (const s of allShows) {
           const row = el('div', undefined, 'row');
