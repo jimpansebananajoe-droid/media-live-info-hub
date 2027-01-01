@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 
-const JSON_PATH = 'data/sport-events-2027.json';
+const JSON_PATH = 'data/events.json';
 // Kürzel anpassen, sobald die Liga 2027 bei OpenLigaDB angelegt ist (z.B. 'hwm27')
 const OPENLIGADB_API_URL = 'https://api.openligadb.de/getmatchdata/hwm27';
 
