@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v78'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v79'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -1488,15 +1488,52 @@
 	  // =========================================================
       // 3. VORSCHAU TAB (ÖRR + PRIVATSENDER, GETRENNT VON MEDIATHEK)
       // =========================================================
-      const previewWatchlist = [
+		const previewWatchlist = [
         {
           id: 'joko-klaas',
           name: 'Joko & Klaas',
           channel: 'ProSieben',
           sourceType: 'private',
+          aliases: [
+            'joko und klaas',
+            'joko gegen klaas',
+            'joko vs klaas',
+            'das duell um die welt',
+            'joko',
+            'klaas'
+          ],
           query: 'Joko Klaas',
           guideUrl: 'https://www.prosieben.de/serien-shows/joko-klaas',
           note: 'Privatsender: kein verlässlicher MVW-Vorab-Feed – über Sender/EPG prüfen'
+        },
+        {
+          id: 'duell-um-die-geld',
+          name: 'Das Duell um die Geld',
+          channel: 'ProSieben',
+          sourceType: 'private',
+          query: 'Duell um die Geld',
+          guideUrl: 'https://www.prosieben.de/',
+          note: 'Privatsender (ProSieben): über Sender/EPG prüfen · JSON-Einträge verfallen 7 Tage nach Sendetag'
+        },
+        {
+          id: 'wer-stiehlt-mir-die-show',
+          name: 'Wer stiehlt [xxx] die Show',
+          channel: 'ProSieben',
+          sourceType: 'private',
+          aliases: ['wer stiehlt mir die show', 'wer stiehlt die show'],
+          query: 'Wer stiehlt die Show',
+          guideUrl: 'https://www.prosieben.de/',
+          note: 'Titel wechselt je nach Gewinner (Platzhalter [xxx]) · über Sender/EPG prüfen'
+        },
+        {
+          id: 'raabs-pokernacht',
+          name: 'Raabs Pokernacht mit GGPoker.de',
+          channel: 'RTL',
+          sourceType: 'private',
+          aliases: ['stefan raabs pokernacht', 'raabs pokernacht'],
+          query: 'Raabs Pokernacht',
+          guideUrl: 'https://www.rtl.de/',
+          note: 'Privatsender (RTL, ehem. Stefan Raabs Pokernacht) · über Sender/EPG prüfen'
         },
         {
           id: 'urban-priol',
@@ -1509,10 +1546,46 @@
         }
       ];
 
+      const PREVIEW_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
+
       let previewExternalItems = [];
       let previewMvwHits = new Map();
       let previewLoaded = false;
-	  let previewUpdatedAt = null;
+      let previewUpdatedAt = null;
+
+      function parsePreviewDateMs(rawDate) {
+        if (!rawDate) return null;
+        const s = String(rawDate).trim();
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+        if (m) {
+          const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 23, 59, 59, 999);
+          return Number.isNaN(d.getTime()) ? null : d.getTime();
+        }
+        const ts = Date.parse(s);
+        return Number.isFinite(ts) ? ts : null;
+      }
+
+      function isPreviewEntryActive(ext, now = Date.now()) {
+        const ms = parsePreviewDateMs(ext?.date || ext?.airDate);
+        if (!ms) return true;
+        return now - ms <= PREVIEW_RETENTION_MS;
+      }
+
+      function matchesPreviewShow(ext, show) {
+        const targetIds = [show.id, show.name, ...(show.aliases || [])].map(norm);
+        const extKeys = [ext.showId, ext.name].filter(Boolean).map(norm);
+        if (extKeys.some(k => targetIds.includes(k))) return true;
+
+        if (show.id === 'wer-stiehlt-mir-die-show') {
+          return extKeys.some(k => /^wer stiehlt .+ die show$/.test(k));
+        }
+
+        // Bewusst mit Wort-Grenzen: „Wer stiehlt Joko die Show“ bleibt beim Joko-&-Klaas-Eintrag erhalten
+        if (show.id === 'joko-klaas') {
+          return extKeys.some(k => /\b(joko|klaas)\b/.test(k));
+        }
+        return false;
+      }
 	  
       async function loadPreviewJson() {
         try {
@@ -1567,7 +1640,7 @@
             const hits = (await queryMvwFuture(show.query))
               .filter(it => {
                 const t = dateOf(it);
-                return t >= now - 3600000 && !isSignLanguage(it);
+                return t >= now - PREVIEW_RETENTION_MS && !isSignLanguage(it);
               })
               .slice(0, 5);
             nextMap.set(show.id, hits);
@@ -1625,9 +1698,9 @@
             details.append(title);
             details.append(el('div', s.note, 'meta'));
 
-            const localMatches = previewExternalItems.filter(ext =>
-              norm(ext.showId || ext.name) === norm(s.id) || norm(ext.name) === norm(s.name)
-            );
+            const activeExternalItems = previewExternalItems.filter(ext => isPreviewEntryActive(ext));
+            const expiredCount = previewExternalItems.length - activeExternalItems.length;
+            const localMatches = activeExternalItems.filter(ext => matchesPreviewShow(ext, s));
             for (const ext of localMatches) {
               const statusLabel = ext.verified === false ? 'Unbestätigt' : 'Bestätigt';
               const when = ext.date ? `${ext.date} · ` : '';
@@ -1677,7 +1750,8 @@
         }
 
         statusEl.textContent =
-          `Watchlist aktiv · data/preview.json: ${previewExternalItems.length} Einträge` +
+          `Watchlist aktiv · data/preview.json: ${activeExternalItems.length} aktiv` +
+          (expiredCount ? ` (${expiredCount} >7 Tage ausgeblendet)` : '') +
           updatedLabel +
           (previewMvwHits.size ? ` · MVW-Check vorhanden` : '');
       }
