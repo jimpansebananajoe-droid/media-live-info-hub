@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v83'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v84'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -1824,13 +1824,29 @@
           ? `${ev.sport} (${ev.categories.join(' + ')})`
           : ev.sport;
 
-        const filteredEvents = previewEvents.filter(ev => {
+        const dedupedEvents = [];
+        const bySport = new Map();
+        for (const ev of previewEvents) {
+          const key = norm(ev.sport);
+          const idx = bySport.get(key);
+          if (idx === undefined) {
+            bySport.set(key, dedupedEvents.length);
+            dedupedEvents.push(ev);
+          } else if (Array.isArray(ev.matches) && ev.matches.length && !dedupedEvents[idx].matches?.length) {
+            dedupedEvents[idx] = ev;
+          }
+        }
+
+        const filteredEvents = dedupedEvents.filter(ev => {
           if (!q) return true;
-          return norm(`${ev.sport} ${ev.title} ${ev.schedule} ${ev.tv}`).includes(q);
+          const matchText = Array.isArray(ev.matches)
+            ? ev.matches.map(m => `${m.stage || ''} ${m.homeTeam || ''} ${m.awayTeam || ''} ${m.venue || ''} ${m.tv || ''}`).join(' ')
+            : '';
+          return norm(`${ev.sport} ${ev.title} ${ev.schedule} ${ev.tv} ${matchText}`).includes(q);
         });
 
         const eventsCard = el('section', undefined, 'card');
-        eventsCard.append(el('h2', `Events (${filteredEvents.length}/${previewEvents.length})`));
+        eventsCard.append(el('h2', `Events (${filteredEvents.length}/${dedupedEvents.length})`));
         if (!filteredEvents.length) {
           eventsCard.append(el('p', 'Keine passenden Events für den aktuellen Filter.'));
         } else {
@@ -1839,6 +1855,17 @@
             const details = el('div', undefined, 'details');
             details.append(el('strong', `${formatEventSport(ev)} · ${ev.title}`));
             details.append(el('div', ev.schedule, 'meta'));
+            if (Array.isArray(ev.matches) && ev.matches.length) {
+              const lines = ev.matches.map(m => {
+                const dt = m.date ? new Date(m.date) : null;
+                const when = dt && !Number.isNaN(dt.getTime())
+                  ? dt.toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr'
+                  : (m.date || '');
+                const score = m.score ? ` · ${m.score}` : '';
+                return `${when}: ${m.homeTeam} – ${m.awayTeam}${score} (${m.venue || m.stage || ''})`;
+              });
+              details.append(el('div', lines.join(' | '), 'diag-box'));
+            }
             row.append(details);
             const actions = el('div', undefined, 'actions');
             actions.append(el('span', '📺 ' + ev.tv, 'badge badge-tv'));
