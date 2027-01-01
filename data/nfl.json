@@ -1,0 +1,360 @@
+﻿{
+    "league":  "nfl",
+    "season":  2026,
+    "week":  18,
+    "updatedAt":  "2027-01-01T03:17:42.6304358+01:00",
+    "value":  [
+                  {
+                      "matchID":  "401873181",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "Buffalo Bills",
+                                    "shortName":  "BUF",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/buf.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "New York Jets",
+                                    "shortName":  "NYJ",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyj.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  },
+                  {
+                      "matchID":  "401873174",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "Cincinnati Bengals",
+                                    "shortName":  "CIN",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cin.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "Cleveland Browns",
+                                    "shortName":  "CLE",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  },
+                  {
+                      "matchID":  "401873179",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "Denver Broncos",
+                                    "shortName":  "DEN",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/den.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "Los Angeles Chargers",
+                                    "shortName":  "LAC",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lac.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  },
+                  {
+                      "matchID":  "401873176",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "Green Bay Packers",
+                                    "shortName":  "GB",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/gb.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "Detroit Lions",
+                                    "shortName":  "DET",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/det.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  },
+                  {
+                      "matchID":  "401873177",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "Indianapolis Colts",
+                                    "shortName":  "IND",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ind.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "Jacksonville Jaguars",
+                                    "shortName":  "JAX",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/jax.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  },
+                  {
+                      "matchID":  "401873178",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "Kansas City Chiefs",
+                                    "shortName":  "KC",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/kc.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "Las Vegas Raiders",
+                                    "shortName":  "LV",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  },
+                  {
+                      "matchID":  "401873185",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "Los Angeles Rams",
+                                    "shortName":  "LAR",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lar.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "Seattle Seahawks",
+                                    "shortName":  "SEA",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sea.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  },
+                  {
+                      "matchID":  "401873173",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "Minnesota Vikings",
+                                    "shortName":  "MIN",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/min.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "Chicago Bears",
+                                    "shortName":  "CHI",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/chi.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  },
+                  {
+                      "matchID":  "401873180",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "New England Patriots",
+                                    "shortName":  "NE",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ne.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "Miami Dolphins",
+                                    "shortName":  "MIA",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/mia.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  },
+                  {
+                      "matchID":  "401873186",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "New Orleans Saints",
+                                    "shortName":  "NO",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/no.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "Tampa Bay Buccaneers",
+                                    "shortName":  "TB",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/tb.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  },
+                  {
+                      "matchID":  "401873182",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "New York Giants",
+                                    "shortName":  "NYG",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyg.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "Philadelphia Eagles",
+                                    "shortName":  "PHI",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/phi.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  },
+                  {
+                      "matchID":  "401873184",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "Arizona Cardinals",
+                                    "shortName":  "ARI",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ari.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "San Francisco 49ers",
+                                    "shortName":  "SF",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sf.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  },
+                  {
+                      "matchID":  "401873175",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "Washington Commanders",
+                                    "shortName":  "WSH",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/wsh.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "Dallas Cowboys",
+                                    "shortName":  "DAL",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/dal.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  },
+                  {
+                      "matchID":  "401873172",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "Carolina Panthers",
+                                    "shortName":  "CAR",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/car.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "Atlanta Falcons",
+                                    "shortName":  "ATL",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/atl.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  },
+                  {
+                      "matchID":  "401873183",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "Baltimore Ravens",
+                                    "shortName":  "BAL",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/bal.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "Pittsburgh Steelers",
+                                    "shortName":  "PIT",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/pit.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  },
+                  {
+                      "matchID":  "401873187",
+                      "week":  18,
+                      "matchDateTime":  "2027-01-10T05:00Z",
+                      "matchIsFinished":  false,
+                      "statusText":  "TBD",
+                      "team1":  {
+                                    "teamName":  "Houston Texans",
+                                    "shortName":  "HOU",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/hou.png"
+                                },
+                      "team2":  {
+                                    "teamName":  "Tennessee Titans",
+                                    "shortName":  "TEN",
+                                    "score":  0,
+                                    "iconUrl":  "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ten.png"
+                                },
+                      "broadcasts":  [
+
+                                     ]
+                  }
+              ]
+}
