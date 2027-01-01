@@ -1,13 +1,117 @@
 {
-  "updatedAt": "2027-01-01T20:00:00Z",
+  "updatedAt": "2027-01-01T21:33:25.922Z",
   "value": [
     {
-      "group": { "groupOrderID": 1 },
-      "matchDateTimeLocal": "2027-09-23T20:45:00",
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-24T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Netherlands"
+      },
+      "team2": {
+        "teamName": "Germany"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-27T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Germany"
+      },
+      "team2": {
+        "teamName": "Greece"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-01T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Germany"
+      },
+      "team2": {
+        "teamName": "Serbia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-04T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Greece"
+      },
+      "team2": {
+        "teamName": "Germany"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-13T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Serbia"
+      },
+      "team2": {
+        "teamName": "Germany"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-16T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Germany"
+      },
+      "team2": {
+        "teamName": "Netherlands"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 7
+      },
+      "matchDateTimeLocal": "2027-03-25T19:45:00Z",
       "matchIsFinished": false,
-      "team1": { "teamName": "Deutschland" },
-      "team2": { "teamName": "Niederlande" },
-      "tv": "RTL / RTL+"
+      "team1": {
+        "teamName": "Belgium"
+      },
+      "team2": {
+        "teamName": "Germany"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 8
+      },
+      "matchDateTimeLocal": "2027-03-28T18:45:00Z",
+      "matchIsFinished": false,
+      "team1": {
+        "teamName": "Germany"
+      },
+      "team2": {
+        "teamName": "Belgium"
+      },
+      "tv": "RTL / RTL+ / DAZN"
     }
   ]
 }

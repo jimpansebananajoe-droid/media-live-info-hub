@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T21:10:58.447Z",
-  "status": "error",
-  "message": "UNL_FEED_URL nicht gesetzt – bestehende data/unl*.json beibehalten."
+  "updatedAt": "2027-01-01T21:33:25.924Z",
+  "status": "ok",
+  "message": "UNL aktualisiert (8 Spiele, Spieltag 7)"
 }
