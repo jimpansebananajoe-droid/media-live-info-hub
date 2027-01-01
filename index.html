@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v61'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v62'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -1331,7 +1331,20 @@
 		  const matches = Array.isArray(raw)
 		    ? raw
 		    : (Array.isArray(raw?.value) ? raw.value : []);
-		  if (matches.length) result = matches;
+			if (matches.length) {
+			  if (matches.length > 40) {
+				const getRound = (m) => Number(m?.group?.groupOrderID ?? m?.GroupOrderID ?? m?.matchDay ?? 1);
+				const now = Date.now();
+				const upcoming = matches.find(m => {
+				  const t = Date.parse(m?.matchDateTimeUTC || m?.matchDateTime || '');
+				  return !m?.matchIsFinished && (!Number.isNaN(t) ? t >= now - 3 * 3600 * 1000 : true);
+				});
+				const targetRound = upcoming ? getRound(upcoming) : Math.max(...matches.map(getRound));
+				result = matches.filter(m => getRound(m) === targetRound);
+			  } else {
+				result = matches;
+			  }
+			}
 		}
 	  } catch {
 		// Kein stiller Fallback auf andere Ligen
@@ -1664,12 +1677,32 @@
         if (!data) {
           try {
             const resLocal = await fetch('./data/nfl.json', { cache: 'no-store' });
-            if (resLocal.ok) {
-              const localJson = await resLocal.json();
-              const events = Array.isArray(localJson?.events) ? localJson.events : (Array.isArray(localJson) ? localJson : []);
-              if (events.length) data = { source: 'Lokaler Fallback (data/nfl.json)', events, weekLabel: key };
-            }
-          } catch {}
+		   if (!data) {
+			  try {
+				const resLocal = await fetch('./data/nfl.json', { cache: 'no-store' });
+				if (resLocal.ok) {
+				  const localJson = await resLocal.json();
+				  const allEvents = Array.isArray(localJson?.events)
+					? localJson.events
+					: (Array.isArray(localJson?.value) ? localJson.value : (Array.isArray(localJson) ? localJson : []));
+
+				  let events = allEvents;
+				  let weekLabel = key;
+				  if (key === 'post') {
+					events = allEvents.filter(ev => Number(ev?.seasonType) === 3);
+					weekLabel = 'Playoffs';
+				  } else if (key === '17' || key === '18') {
+					const wNum = Number(key);
+					events = allEvents.filter(ev => Number(ev?.seasonType ?? 2) === 2 && Number(ev?.week) === wNum);
+					weekLabel = `Week ${wNum}`;
+				  }
+
+				  if (events.length) {
+					data = { source: 'Lokaler Fallback (data/nfl.json)', events, weekLabel };
+				  }
+				}
+			  } catch {}
+			}
         }
 
         if (!data) throw Error(lastErr || 'Keine NFL-Daten verfügbar');
@@ -2017,6 +2050,7 @@
       $('uefaSearch').addEventListener('input', renderUefa);
       $('nflSearch').addEventListener('input', renderNfl);
       $('refreshNfl')?.addEventListener('click', () => renderNfl(true));
+	  $('nflWeek')?.addEventListener('change', () => renderNfl());
 	  
       $('refreshFuel').addEventListener('click', loadFuel);
       $('fuelSort').addEventListener('change', () => {
