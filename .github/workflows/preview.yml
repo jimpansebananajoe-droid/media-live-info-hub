@@ -1,1 +1,36 @@
+name: Update Preview JSON
 
+on:
+  schedule:
+    - cron: '0 6,18 * * *' # 2x täglich (UTC)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  update-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Update data/preview.json
+        run: node scripts/update-preview.mjs
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/preview.json; then
+            echo "Keine Änderungen an data/preview.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/preview.json
+          git commit -m "chore: update data/preview.json"
+          git push
