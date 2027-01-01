@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v79'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v80'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -186,6 +186,15 @@
       background: #1b6b3a;
       color: #fff;
       border-color: #1b6b3a;
+    }
+    .preview-confirmed {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #1b6b3a;
+      background: #1b6b3a22;
+      color: #1b6b3a;
+      font-weight: 600;
     }
     .badge-closed {
       background: #9e2a2b;
@@ -369,7 +378,8 @@
         <option value="bl3">3. Liga</option>
         <option value="rlno">Regionalliga Nordost</option>
         <option value="dfb">DFB-Pokal</option>
-		<option value="pl">Premier League</option>
+        <option value="pl">Premier League</option>
+        <option value="unl">UEFA Nations League</option>
       </select>
       <label for="fubbesMatchday">Spieltag:</label>
       <select id="fubbesMatchday" aria-label="Spieltag auswählen">
@@ -384,7 +394,7 @@
       <a class="btn" href="https://www.kicker.de/premier-league/spieltag" target="_blank" rel="noopener noreferrer">Premier League ↗</a>
 	</div>
     <div id="fubbes-content"></div>
-    <p><small>1.–3. Liga, Regionalliga Nordost &amp; DFB-Pokal über OpenLigaDB (data/<liga>.json / data/<liga>-season.json). TV-Sender werden anhand von Liga &amp; Anstoßzeit automatisch zugeordnet (bzw. aus <code>tv</code>-Feld der JSON, falls vorhanden). Für tagesaktuelle Ansetzungen bitte die verlinkten Seiten nutzen.</small></p>
+    <p><small>1.–3. Liga, Regionalliga Nordost &amp; DFB-Pokal über OpenLigaDB (<code>data/&lt;liga&gt;.json</code> / <code>data/&lt;liga&gt;-season.json</code>). TV-Sender werden anhand von Liga &amp; Anstoßzeit automatisch zugeordnet (bzw. aus <code>tv</code>-Feld der JSON, falls vorhanden). Für tagesaktuelle Ansetzungen bitte die verlinkten Seiten nutzen.</small></p>
   </section>
 
   <!-- TAB 6: CL / EL / UECL -->
@@ -1702,9 +1712,11 @@
             const expiredCount = previewExternalItems.length - activeExternalItems.length;
             const localMatches = activeExternalItems.filter(ext => matchesPreviewShow(ext, s));
             for (const ext of localMatches) {
-              const statusLabel = ext.verified === false ? 'Unbestätigt' : 'Bestätigt';
+              const isConfirmed = ext.verified !== false;
+              const statusLabel = isConfirmed ? 'Bestätigt' : 'Unbestätigt';
               const when = ext.date ? `${ext.date} · ` : '';
-              details.append(el('div', `JSON (${statusLabel}): ${when}${ext.title || 'Vorgemerkt'}`, 'diag-box'));
+              const line = `JSON (${statusLabel}): ${when}${ext.title || 'Vorgemerkt'}`;
+              details.append(el('div', line, isConfirmed ? 'preview-confirmed' : 'diag-box'));
             }
 
             const mvwHits = previewMvwHits.get(s.id) || [];
@@ -1740,6 +1752,63 @@
         }
 
         container.append(card);
+
+        const previewEvents = [
+          {
+            sport: 'Fußball (Frauen + Männer)',
+            title: 'WM / EM / Klub-WM',
+            schedule: 'Termine je nach Turnierzyklus (FIFA/UEFA) · teils offen',
+            tv: 'ARD / ZDF / RTL / DAZN / MagentaTV (je nach Rechtepaket)'
+          },
+          {
+            sport: 'Handball (Frauen + Männer)',
+            title: 'EM / WM',
+            schedule: 'Januar / Dezember (saisonal; genaue Spieltage über EHF/IHF)',
+            tv: 'ARD / ZDF / Eurosport / Dyn'
+          },
+          {
+            sport: 'Eishockey (Männer)',
+            title: 'EM / WM',
+            schedule: 'Mai (IIHF-WM; genaue Ansetzungen über IIHF/DEB)',
+            tv: 'ProSieben / SAT.1 / Joyn / MagentaSport'
+          },
+          {
+            sport: 'Olympia (Frauen + Männer)',
+            title: 'Olympische Spiele',
+            schedule: 'Sommer- & Winterspiele (nächste Zyklen über IOC)',
+            tv: 'ARD / ZDF / Eurosport'
+          },
+          {
+            sport: 'Turnen (Frauen)',
+            title: 'EM / WM / Weltcup',
+            schedule: 'Termine je nach Wettkampfkalender (DTB/FIG)',
+            tv: 'ARD / ZDF / sportschau.de / Sportdeutschland.TV'
+          }
+        ];
+
+        const filteredEvents = previewEvents.filter(ev => {
+          if (!q) return true;
+          return norm(`${ev.sport} ${ev.title} ${ev.schedule} ${ev.tv}`).includes(q);
+        });
+
+        const eventsCard = el('section', undefined, 'card');
+        eventsCard.append(el('h2', `Events (${filteredEvents.length}/${previewEvents.length})`));
+        if (!filteredEvents.length) {
+          eventsCard.append(el('p', 'Keine passenden Events für den aktuellen Filter.'));
+        } else {
+          for (const ev of filteredEvents) {
+            const row = el('div', undefined, 'row');
+            const details = el('div', undefined, 'details');
+            details.append(el('strong', `${ev.sport} · ${ev.title}`));
+            details.append(el('div', ev.schedule, 'meta'));
+            row.append(details);
+            const actions = el('div', undefined, 'actions');
+            actions.append(el('span', '📺 ' + ev.tv, 'badge badge-tv'));
+            row.append(actions);
+            eventsCard.append(row);
+          }
+        }
+        container.append(eventsCard);
 
         let updatedLabel = '';
         if (previewUpdatedAt) {
@@ -1842,7 +1911,14 @@
 		  matches: [
 			{ date: 'Bitte Spieltag prüfen', teams: 'Aktuelle Paarungen über „Premier League ↗“ abrufen', tv: 'Sky Sport / WOW', highlight: false }
 		  ]
-		}
+		},
+        {
+          id: 'unl',
+          league: 'UEFA Nations League · Lokaler Platzhalter',
+          matches: [
+            { date: 'Bitte Spieltag / Fenster prüfen', teams: 'Aktuelle Paarungen über UEFA / Sender prüfen', tv: 'RTL / RTL+ / DAZN (je nach Rechtepaket)', highlight: false }
+          ]
+        }
       ];
 
       function formatMatchdayDateRange(matches) {
@@ -1863,13 +1939,14 @@
         return first === last ? first : `${first}–${last}`;
       }
 
-	const LEAGUE_META = {
+	  const LEAGUE_META = {
         bl1:  { name: '1. Bundesliga', maxMatchdays: 34 },
         bl2:  { name: '2. Bundesliga', maxMatchdays: 34 },
         bl3:  { name: '3. Liga', maxMatchdays: 38 },
         rlno: { name: 'Regionalliga Nordost', maxMatchdays: 34 },
         dfb:  { name: 'DFB-Pokal', maxMatchdays: 6 },
-		pl:   { name: 'Premier League', maxMatchdays: 38 }
+        pl:   { name: 'Premier League', maxMatchdays: 38 },
+        unl:  { name: 'UEFA Nations League', maxMatchdays: 6 }
       };
 
       const seasonCache = new Map();
@@ -1897,7 +1974,7 @@
           // Fallback auf OpenLigaDB-API
         }
 
-		if (!result && league !== 'pl') {
+		if (!result && league !== 'pl' && league !== 'unl') {
           try {
             const resApi = await fetchWithTimeout(`https://api.openligadb.de/getmatchdata/${league}/2026`, {}, 12000);
             if (resApi.ok) {
@@ -1930,7 +2007,7 @@
 				const getRound = (m) => Number(m?.group?.groupOrderID ?? m?.GroupOrderID ?? m?.matchDay ?? 1);
 				const now = Date.now();
 				const upcoming = matches.find(m => {
-				  const t = Date.parse(m?.matchDateTimeUTC || m?.matchDateTime || '');
+				  const t = Date.parse(m?.matchDateTimeUTC || m?.matchDateTimeLocal || m?.matchDateTime || '');
 				  return !m?.matchIsFinished && (!Number.isNaN(t) ? t >= now - 3 * 3600 * 1000 : true);
 				});
 				const targetRound = upcoming ? getRound(upcoming) : Math.max(...matches.map(getRound));
@@ -1944,8 +2021,8 @@
 		// Kein stiller Fallback auf andere Ligen
 	  }
 
-	  // API-Fallback nur für Ligen, die OpenLigaDB verlässlich bedient (RLNO & DFB; PL bewusst ausgenommen)
-	  if (!result && (league === 'rlno' || league === 'dfb')) {
+	  // API-Fallback nur für Ligen, die OpenLigaDB verlässlich bedient (RLNO & DFB; PL & UNL bewusst ausgenommen)
+	  if (!result && (league === 'rlno' || league === 'dfb') && league !== 'unl') {
 		try {
 		  const gRes = await fetchWithTimeout(`https://api.openligadb.de/getcurrentgroup/${league}`, {}, 12000);
 		  if (gRes.ok) {
@@ -1993,7 +2070,7 @@
         sel.replaceChildren();
         const cur = document.createElement('option');
         cur.value = 'current';
-        cur.textContent = showDates ? `Aktuell (${leagueFilter}.json)` : 'Aktuell (alle Ligen)';
+        cur.textContent = showDates ? `Aktuell (${LEAGUE_META[leagueFilter].name})` : 'Aktuell (alle Ligen)';
         sel.append(cur);
 
         for (let i = 1; i <= maxDays; i++) {
@@ -2053,7 +2130,8 @@
           }
           if (lg === 'rlno') return 'MDR / Ostsport.tv';
           if (lg === 'dfb') return 'Sky Sport / ARD / ZDF';
-		  if (lg === 'pl') return 'Sky Sport / WOW';
+          if (lg === 'pl') return 'Sky Sport / WOW';
+          if (lg === 'unl') return 'RTL / RTL+ / DAZN';
           return 'TV-Info offen';
         };
 
@@ -2093,7 +2171,7 @@
         const matchday = $('fubbesMatchday')?.value || 'current';
         const q = norm($('fubbesSearch').value);
 
-        const targetLeagues = leagueFilter === 'all' ? ['bl1', 'bl2', 'bl3', 'rlno', 'dfb', 'pl'] : [leagueFilter];
+        const targetLeagues = leagueFilter === 'all' ? ['bl1', 'bl2', 'bl3', 'rlno', 'dfb', 'pl', 'unl'] : [leagueFilter];
         const loadedMap = new Map();
 
         await Promise.all(targetLeagues.map(async lg => {
