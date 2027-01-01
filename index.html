@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v59'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v60'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -1300,7 +1300,7 @@
           // Fallback auf OpenLigaDB-API
         }
 
-        if (!result) {
+		if (!result && league !== 'pl') {
           try {
             const resApi = await fetchWithTimeout(`https://api.openligadb.de/getmatchdata/${league}/2026`, {}, 12000);
             if (resApi.ok) {
@@ -1316,24 +1316,47 @@
         return result;
       }
 
-      async function getCurrentMatches(league) {
-        if (!LEAGUE_META[league]) return null;
-        if (currentCache.has(league)) return currentCache.get(league);
+	async function getCurrentMatches(league) {
+	  if (!LEAGUE_META[league]) return null;
+	  if (currentCache.has(league)) return currentCache.get(league);
 
-        let result = null;
-        try {
-          const rCur = await fetch(`./data/${league}.json`, { cache: 'no-store' });
-          if (rCur.ok) {
-            const matches = await rCur.json();
-            if (Array.isArray(matches) && matches.length) result = matches;
-          }
-        } catch {
-          // Kein stiller Fallback auf andere Ligen
-        }
+	  let result = null;
+	  try {
+		const rCur = await fetch(`./data/${league}.json`, { cache: 'no-store' });
+		if (rCur.ok) {
+		  const raw = await rCur.json();
+		  const matches = Array.isArray(raw)
+		    ? raw
+		    : (Array.isArray(raw?.value) ? raw.value : []);
+		  if (matches.length) result = matches;
+		}
+	  } catch {
+		// Kein stiller Fallback auf andere Ligen
+	  }
 
-        currentCache.set(league, result);
-        return result;
-      }
+	  // API-Fallback nur für Ligen, die OpenLigaDB verlässlich bedient (RLNO & DFB; PL bewusst ausgenommen)
+	  if (!result && (league === 'rlno' || league === 'dfb')) {
+		try {
+		  const gRes = await fetchWithTimeout(`https://api.openligadb.de/getcurrentgroup/${league}`, {}, 12000);
+		  if (gRes.ok) {
+			const grp = await gRes.json();
+			const orderId = grp?.groupOrderID;
+			if (orderId) {
+			  const mRes = await fetchWithTimeout(`https://api.openligadb.de/getmatchdata/${league}/2026/${orderId}`, {}, 12000);
+			  if (mRes.ok) {
+				const matches = await mRes.json();
+				if (Array.isArray(matches) && matches.length) result = matches;
+			  }
+			}
+		  }
+		} catch {
+		  // Fallback fehlgeschlagen
+		}
+	  }
+
+	  currentCache.set(league, result);
+	  return result;
+	}
 
       async function populateMatchdaySelect() {
         const sel = $('fubbesMatchday');
@@ -1471,17 +1494,28 @@
         if (version !== fubbesRenderVersion) return;
 
         container.replaceChildren();
-        const notices = [];
-        for (const [lg, data] of loadedMap.entries()) {
-          if (!data && leagueFilter !== 'all') {
-            notices.push(`Hinweis: Für ${LEAGUE_META[lg].name} ist aktuell keine Live-Datei (data/${lg}.json) hinterlegt.`);
-          } else if (data?.notice) {
-            notices.push(data.notice);
-          }
-        }
-        if (notices.length) container.append(el('div', notices.join(' '), 'warn-box'));
+		const notices = [];
+		const missingLeagues = [];
 
-        const blocks = fubbesData.map(block => {
+		for (const [lg, data] of loadedMap.entries()) {
+		  if (!data) {
+			missingLeagues.push(`${LEAGUE_META[lg].name} (data/${lg}.json)`);
+		  } else if (data.notice) {
+			notices.push(data.notice);
+		  }
+		}
+
+		if (missingLeagues.length) {
+		  notices.unshift(
+			leagueFilter === 'all'
+			  ? `Hinweis: Platzhalter ohne Live-Datei für ${missingLeagues.join(', ')}.`
+			  : `Hinweis: Für ${missingLeagues[0]} ist aktuell keine Live-Datei hinterlegt.`
+		  );
+		}
+
+		if (notices.length) container.append(el('div', notices.join(' '), 'warn-box'));
+				
+		const blocks = fubbesData.map(block => {
           const lgData = loadedMap.get(block.id);
           if (!lgData) return block;
           const meta = LEAGUE_META[block.id];
@@ -1688,7 +1722,7 @@
           const payload = await fetchNflWeek(weekValue);
           const games = payload.events
             .map(normalizeNflEvent)
-            .sort((a, b) => (b.dateObj?.getTime() || 0) - (a.dateObj?.getTime() || 0));
+            .sort((a, b) => (a.dateObj?.getTime() || 0) - (b.dateObj?.getTime() || 0));
 
           const filtered = games.filter(g => !q || norm(`${g.matchup} ${g.tv} ${g.dateLabel} ${g.detail} ${g.venue}`).includes(q));
           container.replaceChildren();
