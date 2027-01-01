@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v70'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v71'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -491,7 +491,7 @@
         return e;
       }
 
-	  async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+	  async function fetchWithTimeout(url, options = {}, timeoutMs = 5000) {
         const ctrl = new AbortController();
         const id = setTimeout(() => ctrl.abort(), timeoutMs);
         try {
@@ -953,7 +953,7 @@
 			}
 		  ]
 		},
-{
+		news: {
           days: 3,
           altDays: 7,
           groupBy: 'day',
@@ -1067,7 +1067,7 @@
           sortOrder: 'desc',
           future: false,
           offset: 0,
-          size: 300
+          size: 100
         };
         if (minDur > 0) body.duration_min = minDur;
 
@@ -1328,12 +1328,13 @@
 
         $('status').textContent = `Aktuelle Folgen werden gesucht (0/${tasks.length}) …`;
 
-        const overallTimer = setTimeout(() => {
-          if (version === loadVersion && configs[activeTab] === cfg) {
-            $('refresh').disabled = false;
-            $('status').textContent = `Zeitüberschreitung beim Laden (${done}/${tasks.length} Anfragen fertig). Du kannst jederzeit neu aktualisieren oder den Tab wechseln.`;
-          }
-        }, 25000);
+		const overallTimer = setTimeout(() => {
+		  if (version === loadVersion && configs[activeTab] === cfg) {
+			loadVersion++; // laufende Worker sofort entkoppeln
+			$('refresh').disabled = false;
+			$('status').textContent = `Zeitüberschreitung (${done}/${tasks.length} fertig). Tab wechseln oder neu laden.`;
+		  }
+		}, 15000);
 
         async function worker() {
           while (cursor < tasks.length) {
