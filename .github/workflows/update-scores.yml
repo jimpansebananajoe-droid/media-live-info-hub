@@ -1,0 +1,33 @@
+name: Update Handball WM 2027 Scores
+
+on:
+  schedule:
+    # Läuft vom 13. bis 31. Januar 2027 zwischen 15:00 und 23:00 UTC alle 30 Minuten
+    - cron: '*/30 15-23 13-31 1 *'
+  workflow_dispatch: # Ermöglicht manuellen Start im GitHub-Tab "Actions"
+
+permissions:
+  contents: write
+
+jobs:
+  update-scores:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run score update script
+        run: node scripts/update-events.mjs
+
+      - name: Commit and push updated JSON
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/events.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update handball wm 2027 scores"
+          git push
