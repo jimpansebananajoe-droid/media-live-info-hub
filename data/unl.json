@@ -1,6 +1,20 @@
 {
-  "updatedAt": "2027-01-01T21:33:25.922Z",
+  "updatedAt": "2027-01-01T21:51:03.400Z",
   "value": [
+    {
+      "group": {
+        "groupOrderID": 7
+      },
+      "matchDateTimeLocal": "2027-03-25T19:45:00Z",
+      "matchIsFinished": false,
+      "team1": {
+        "teamName": "Spain"
+      },
+      "team2": {
+        "teamName": "France"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
     {
       "group": {
         "groupOrderID": 7
@@ -12,6 +26,34 @@
       },
       "team2": {
         "teamName": "Germany"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 7
+      },
+      "matchDateTimeLocal": "2027-03-27T17:00:00Z",
+      "matchIsFinished": false,
+      "team1": {
+        "teamName": "Norway"
+      },
+      "team2": {
+        "teamName": "England"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 7
+      },
+      "matchDateTimeLocal": "2027-03-27T19:45:00Z",
+      "matchIsFinished": false,
+      "team1": {
+        "teamName": "Netherlands"
+      },
+      "team2": {
+        "teamName": "Portugal"
       },
       "tv": "RTL / RTL+ / DAZN"
     }

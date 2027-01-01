@@ -1,6 +1,34 @@
 {
-  "updatedAt": "2027-01-01T21:33:25.922Z",
+  "updatedAt": "2027-01-01T21:51:03.400Z",
   "value": [
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-24T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Andorra"
+      },
+      "team2": {
+        "teamName": "Malta"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-24T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Portugal"
+      },
+      "team2": {
+        "teamName": "Wales"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
     {
       "group": {
         "groupOrderID": 1
@@ -12,6 +40,398 @@
       },
       "team2": {
         "teamName": "Germany"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-24T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Serbia"
+      },
+      "team2": {
+        "teamName": "Greece"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-24T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Norway"
+      },
+      "team2": {
+        "teamName": "Denmark"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-24T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Austria"
+      },
+      "team2": {
+        "teamName": "Israel"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-24T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Kosovo"
+      },
+      "team2": {
+        "teamName": "Republic of Ireland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-24T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Liechtenstein"
+      },
+      "team2": {
+        "teamName": "Lithuania"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-25T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Georgia"
+      },
+      "team2": {
+        "teamName": "Northern Ireland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-25T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Armenia"
+      },
+      "team2": {
+        "teamName": "Latvia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-25T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Italy"
+      },
+      "team2": {
+        "teamName": "Belgium"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-25T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Türki?ye"
+      },
+      "team2": {
+        "teamName": "France"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-25T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Hungary"
+      },
+      "team2": {
+        "teamName": "Ukraine"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-25T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Poland"
+      },
+      "team2": {
+        "teamName": "Bosnia and Herzegovina"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-25T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Sweden"
+      },
+      "team2": {
+        "teamName": "Romania"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-25T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Montenegro"
+      },
+      "team2": {
+        "teamName": "Cyprus"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-26T13:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Slovenia"
+      },
+      "team2": {
+        "teamName": "Scotland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-26T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Iceland"
+      },
+      "team2": {
+        "teamName": "Estonia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-26T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Faroe Islands"
+      },
+      "team2": {
+        "teamName": "Kazakhstan"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-26T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "San Marino"
+      },
+      "team2": {
+        "teamName": "Finland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-26T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Bulgaria"
+      },
+      "team2": {
+        "teamName": "Luxembourg"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-26T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "England"
+      },
+      "team2": {
+        "teamName": "Spain"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-26T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Albania"
+      },
+      "team2": {
+        "teamName": "Belarus"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-26T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Slovakia"
+      },
+      "team2": {
+        "teamName": "Moldova"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-26T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "North Macedonia"
+      },
+      "team2": {
+        "teamName": "Switzerland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 1
+      },
+      "matchDateTimeLocal": "2026-09-26T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Czechia"
+      },
+      "team2": {
+        "teamName": "Croatia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-27T13:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Lithuania"
+      },
+      "team2": {
+        "teamName": "Azerbaijan"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-27T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Denmark"
+      },
+      "team2": {
+        "teamName": "Wales"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-27T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Austria"
+      },
+      "team2": {
+        "teamName": "Kosovo"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-27T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Gibraltar"
+      },
+      "team2": {
+        "teamName": "Andorra"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-27T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Serbia"
+      },
+      "team2": {
+        "teamName": "Netherlands"
       },
       "tv": "RTL / RTL+ / DAZN"
     },
@@ -31,12 +451,712 @@
     },
     {
       "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-27T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Norway"
+      },
+      "team2": {
+        "teamName": "Portugal"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-27T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Israel"
+      },
+      "team2": {
+        "teamName": "Republic of Ireland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-28T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Armenia"
+      },
+      "team2": {
+        "teamName": "Montenegro"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-28T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Latvia"
+      },
+      "team2": {
+        "teamName": "Cyprus"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-28T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Georgia"
+      },
+      "team2": {
+        "teamName": "Ukraine"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-28T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Romania"
+      },
+      "team2": {
+        "teamName": "Bosnia and Herzegovina"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-28T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Sweden"
+      },
+      "team2": {
+        "teamName": "Poland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-28T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Northern Ireland"
+      },
+      "team2": {
+        "teamName": "Hungary"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-28T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Belgium"
+      },
+      "team2": {
+        "teamName": "France"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-28T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Türki?ye"
+      },
+      "team2": {
+        "teamName": "Italy"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-29T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Finland"
+      },
+      "team2": {
+        "teamName": "Belarus"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-29T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Moldova"
+      },
+      "team2": {
+        "teamName": "Faroe Islands"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-29T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Slovenia"
+      },
+      "team2": {
+        "teamName": "North Macedonia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-29T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "San Marino"
+      },
+      "team2": {
+        "teamName": "Albania"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-29T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Slovakia"
+      },
+      "team2": {
+        "teamName": "Kazakhstan"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-29T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Bulgaria"
+      },
+      "team2": {
+        "teamName": "Estonia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-29T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Luxembourg"
+      },
+      "team2": {
+        "teamName": "Iceland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-29T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Spain"
+      },
+      "team2": {
+        "teamName": "Croatia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-29T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Czechia"
+      },
+      "team2": {
+        "teamName": "England"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 2
+      },
+      "matchDateTimeLocal": "2026-09-29T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Scotland"
+      },
+      "team2": {
+        "teamName": "Switzerland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-01T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Azerbaijan"
+      },
+      "team2": {
+        "teamName": "Liechtenstein"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-01T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Wales"
+      },
+      "team2": {
+        "teamName": "Norway"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-01T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Greece"
+      },
+      "team2": {
+        "teamName": "Netherlands"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-01T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Israel"
+      },
+      "team2": {
+        "teamName": "Kosovo"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-01T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Republic of Ireland"
+      },
+      "team2": {
+        "teamName": "Austria"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
         "groupOrderID": 3
       },
       "matchDateTimeLocal": "2026-10-01T18:45:00Z",
       "matchIsFinished": true,
       "team1": {
         "teamName": "Germany"
+      },
+      "team2": {
+        "teamName": "Serbia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-01T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Malta"
+      },
+      "team2": {
+        "teamName": "Gibraltar"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-01T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Denmark"
+      },
+      "team2": {
+        "teamName": "Portugal"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-02T14:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Kazakhstan"
+      },
+      "team2": {
+        "teamName": "Moldova"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-02T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Latvia"
+      },
+      "team2": {
+        "teamName": "Montenegro"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-02T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Cyprus"
+      },
+      "team2": {
+        "teamName": "Armenia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-02T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Ukraine"
+      },
+      "team2": {
+        "teamName": "Northern Ireland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-02T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "France"
+      },
+      "team2": {
+        "teamName": "Italy"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-02T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Belgium"
+      },
+      "team2": {
+        "teamName": "Türki?ye"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-02T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Hungary"
+      },
+      "team2": {
+        "teamName": "Georgia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-02T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Poland"
+      },
+      "team2": {
+        "teamName": "Romania"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-02T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Bosnia and Herzegovina"
+      },
+      "team2": {
+        "teamName": "Sweden"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-02T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Faroe Islands"
+      },
+      "team2": {
+        "teamName": "Slovakia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-03T13:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Finland"
+      },
+      "team2": {
+        "teamName": "Albania"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-03T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Croatia"
+      },
+      "team2": {
+        "teamName": "England"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-03T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Iceland"
+      },
+      "team2": {
+        "teamName": "Bulgaria"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-03T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Belarus"
+      },
+      "team2": {
+        "teamName": "San Marino"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-03T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Estonia"
+      },
+      "team2": {
+        "teamName": "Luxembourg"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-03T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Spain"
+      },
+      "team2": {
+        "teamName": "Czechia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-03T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Switzerland"
+      },
+      "team2": {
+        "teamName": "Slovenia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 3
+      },
+      "matchDateTimeLocal": "2026-10-03T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "North Macedonia"
+      },
+      "team2": {
+        "teamName": "Scotland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-04T13:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Azerbaijan"
+      },
+      "team2": {
+        "teamName": "Lithuania"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-04T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Kosovo"
+      },
+      "team2": {
+        "teamName": "Austria"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-04T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Malta"
+      },
+      "team2": {
+        "teamName": "Andorra"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-04T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Portugal"
+      },
+      "team2": {
+        "teamName": "Norway"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-04T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Netherlands"
       },
       "team2": {
         "teamName": "Serbia"
@@ -59,6 +1179,496 @@
     },
     {
       "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-04T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Republic of Ireland"
+      },
+      "team2": {
+        "teamName": "Israel"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-04T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Wales"
+      },
+      "team2": {
+        "teamName": "Denmark"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-05T16:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Cyprus"
+      },
+      "team2": {
+        "teamName": "Latvia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-05T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Ukraine"
+      },
+      "team2": {
+        "teamName": "Hungary"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-05T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Romania"
+      },
+      "team2": {
+        "teamName": "Sweden"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-05T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Northern Ireland"
+      },
+      "team2": {
+        "teamName": "Georgia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-05T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Montenegro"
+      },
+      "team2": {
+        "teamName": "Armenia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-05T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "France"
+      },
+      "team2": {
+        "teamName": "Belgium"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-05T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Italy"
+      },
+      "team2": {
+        "teamName": "Türki?ye"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-05T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Bosnia and Herzegovina"
+      },
+      "team2": {
+        "teamName": "Poland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-06T14:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Kazakhstan"
+      },
+      "team2": {
+        "teamName": "Faroe Islands"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-06T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Switzerland"
+      },
+      "team2": {
+        "teamName": "North Macedonia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-06T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Albania"
+      },
+      "team2": {
+        "teamName": "San Marino"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-06T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Belarus"
+      },
+      "team2": {
+        "teamName": "Finland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-06T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Luxembourg"
+      },
+      "team2": {
+        "teamName": "Bulgaria"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-06T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Moldova"
+      },
+      "team2": {
+        "teamName": "Slovakia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-06T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Estonia"
+      },
+      "team2": {
+        "teamName": "Iceland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-06T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Croatia"
+      },
+      "team2": {
+        "teamName": "Spain"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-06T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "England"
+      },
+      "team2": {
+        "teamName": "Czechia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 4
+      },
+      "matchDateTimeLocal": "2026-10-06T18:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Scotland"
+      },
+      "team2": {
+        "teamName": "Slovenia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-12T17:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Türki?ye"
+      },
+      "team2": {
+        "teamName": "Belgium"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-12T17:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Armenia"
+      },
+      "team2": {
+        "teamName": "Cyprus"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-12T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Czechia"
+      },
+      "team2": {
+        "teamName": "Spain"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-12T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Albania"
+      },
+      "team2": {
+        "teamName": "Finland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-12T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Montenegro"
+      },
+      "team2": {
+        "teamName": "Latvia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-12T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "San Marino"
+      },
+      "team2": {
+        "teamName": "Belarus"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-12T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Italy"
+      },
+      "team2": {
+        "teamName": "France"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-12T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "England"
+      },
+      "team2": {
+        "teamName": "Croatia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-13T17:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Moldova"
+      },
+      "team2": {
+        "teamName": "Kazakhstan"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-13T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Slovakia"
+      },
+      "team2": {
+        "teamName": "Faroe Islands"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-13T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Luxembourg"
+      },
+      "team2": {
+        "teamName": "Estonia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-13T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Bulgaria"
+      },
+      "team2": {
+        "teamName": "Iceland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-13T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Andorra"
+      },
+      "team2": {
+        "teamName": "Gibraltar"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-13T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Liechtenstein"
+      },
+      "team2": {
+        "teamName": "Azerbaijan"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-13T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Netherlands"
+      },
+      "team2": {
+        "teamName": "Greece"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
         "groupOrderID": 5
       },
       "matchDateTimeLocal": "2026-11-13T19:45:00Z",
@@ -68,6 +1678,342 @@
       },
       "team2": {
         "teamName": "Germany"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-13T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Scotland"
+      },
+      "team2": {
+        "teamName": "North Macedonia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-13T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Slovenia"
+      },
+      "team2": {
+        "teamName": "Switzerland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-14T14:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Kosovo"
+      },
+      "team2": {
+        "teamName": "Israel"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-14T17:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Norway"
+      },
+      "team2": {
+        "teamName": "Wales"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-14T17:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Georgia"
+      },
+      "team2": {
+        "teamName": "Hungary"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-14T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Sweden"
+      },
+      "team2": {
+        "teamName": "Bosnia and Herzegovina"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-14T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Romania"
+      },
+      "team2": {
+        "teamName": "Poland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-14T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Portugal"
+      },
+      "team2": {
+        "teamName": "Denmark"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-14T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Austria"
+      },
+      "team2": {
+        "teamName": "Republic of Ireland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 5
+      },
+      "matchDateTimeLocal": "2026-11-14T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Northern Ireland"
+      },
+      "team2": {
+        "teamName": "Ukraine"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-15T14:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Latvia"
+      },
+      "team2": {
+        "teamName": "Armenia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-15T14:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Cyprus"
+      },
+      "team2": {
+        "teamName": "Montenegro"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-15T17:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Finland"
+      },
+      "team2": {
+        "teamName": "San Marino"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-15T17:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Belarus"
+      },
+      "team2": {
+        "teamName": "Albania"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-15T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "France"
+      },
+      "team2": {
+        "teamName": "Türki?ye"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-15T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Belgium"
+      },
+      "team2": {
+        "teamName": "Italy"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-15T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Croatia"
+      },
+      "team2": {
+        "teamName": "Czechia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-15T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Spain"
+      },
+      "team2": {
+        "teamName": "England"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-16T15:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Faroe Islands"
+      },
+      "team2": {
+        "teamName": "Moldova"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-16T15:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Kazakhstan"
+      },
+      "team2": {
+        "teamName": "Slovakia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-16T17:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Iceland"
+      },
+      "team2": {
+        "teamName": "Luxembourg"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-16T17:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Estonia"
+      },
+      "team2": {
+        "teamName": "Bulgaria"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-16T17:00:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Lithuania"
+      },
+      "team2": {
+        "teamName": "Liechtenstein"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-16T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Gibraltar"
+      },
+      "team2": {
+        "teamName": "Malta"
       },
       "tv": "RTL / RTL+ / DAZN"
     },
@@ -87,6 +2033,174 @@
     },
     {
       "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-16T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Greece"
+      },
+      "team2": {
+        "teamName": "Serbia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-16T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Switzerland"
+      },
+      "team2": {
+        "teamName": "Scotland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-16T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "North Macedonia"
+      },
+      "team2": {
+        "teamName": "Slovenia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-17T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Israel"
+      },
+      "team2": {
+        "teamName": "Austria"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-17T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Bosnia and Herzegovina"
+      },
+      "team2": {
+        "teamName": "Romania"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-17T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Ukraine"
+      },
+      "team2": {
+        "teamName": "Georgia"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-17T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Denmark"
+      },
+      "team2": {
+        "teamName": "Norway"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-17T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Wales"
+      },
+      "team2": {
+        "teamName": "Portugal"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-17T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Hungary"
+      },
+      "team2": {
+        "teamName": "Northern Ireland"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-17T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Poland"
+      },
+      "team2": {
+        "teamName": "Sweden"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 6
+      },
+      "matchDateTimeLocal": "2026-11-17T19:45:00Z",
+      "matchIsFinished": true,
+      "team1": {
+        "teamName": "Republic of Ireland"
+      },
+      "team2": {
+        "teamName": "Kosovo"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 7
+      },
+      "matchDateTimeLocal": "2027-03-25T19:45:00Z",
+      "matchIsFinished": false,
+      "team1": {
+        "teamName": "Spain"
+      },
+      "team2": {
+        "teamName": "France"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
         "groupOrderID": 7
       },
       "matchDateTimeLocal": "2027-03-25T19:45:00Z",
@@ -101,6 +2215,34 @@
     },
     {
       "group": {
+        "groupOrderID": 7
+      },
+      "matchDateTimeLocal": "2027-03-27T17:00:00Z",
+      "matchIsFinished": false,
+      "team1": {
+        "teamName": "Norway"
+      },
+      "team2": {
+        "teamName": "England"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 7
+      },
+      "matchDateTimeLocal": "2027-03-27T19:45:00Z",
+      "matchIsFinished": false,
+      "team1": {
+        "teamName": "Netherlands"
+      },
+      "team2": {
+        "teamName": "Portugal"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
         "groupOrderID": 8
       },
       "matchDateTimeLocal": "2027-03-28T18:45:00Z",
@@ -110,6 +2252,48 @@
       },
       "team2": {
         "teamName": "Belgium"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 8
+      },
+      "matchDateTimeLocal": "2027-03-28T18:45:00Z",
+      "matchIsFinished": false,
+      "team1": {
+        "teamName": "France"
+      },
+      "team2": {
+        "teamName": "Spain"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 8
+      },
+      "matchDateTimeLocal": "2027-03-30T18:45:00Z",
+      "matchIsFinished": false,
+      "team1": {
+        "teamName": "England"
+      },
+      "team2": {
+        "teamName": "Norway"
+      },
+      "tv": "RTL / RTL+ / DAZN"
+    },
+    {
+      "group": {
+        "groupOrderID": 8
+      },
+      "matchDateTimeLocal": "2027-03-30T18:45:00Z",
+      "matchIsFinished": false,
+      "team1": {
+        "teamName": "Portugal"
+      },
+      "team2": {
+        "teamName": "Netherlands"
       },
       "tv": "RTL / RTL+ / DAZN"
     }
