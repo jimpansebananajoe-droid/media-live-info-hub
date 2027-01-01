@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v80'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v81'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -2142,7 +2142,8 @@
           const finalRes = results.find(x => x.resultOrderID === 2) || results[results.length - 1];
           const score = finalRes ? ` · ${finalRes.pointsTeam1}:${finalRes.pointsTeam2}` : '';
           const tvLabel = (m.tv && String(m.tv).trim()) || getLeagueTv(league, m);
-          return { date: formatOpenLigaDate(m), teams: `${t1} – ${t2}${score}`, tv: tvLabel, highlight: false };
+          const isDe = league === 'unl' && /\b(deutschland|germany)\b/i.test(`${t1} ${t2}`);
+          return { date: formatOpenLigaDate(m), teams: `${t1} – ${t2}${score}`, tv: tvLabel, highlight: false, de: isDe };
         });
 
         if (selectedMatchday !== 'current') {
@@ -2223,6 +2224,7 @@
               const details = el('div', undefined, 'details');
               const strong = el('strong');
               if (m.highlight) strong.append(el('span', 'NOFV', 'badge badge-de'));
+              if (m.de) strong.append(el('span', 'DE-Team', 'badge badge-de'));
               strong.append(document.createTextNode(m.teams));
               details.append(strong);
               details.append(el('div', m.date, 'meta'));
