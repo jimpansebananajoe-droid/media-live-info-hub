@@ -1805,20 +1805,26 @@
         let previewEvents = fallbackEvents;
         let eventsUpdatedLabel = '';
         try {
-          const evRes = await fetch('./data/events.json', { cache: 'no-store' });
-          if (evRes.ok) {
+          const evRes = await fetch(`./data/events.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!evRes.ok) {
+            eventsUpdatedLabel = ` · Events-JSON: HTTP ${evRes.status} (Fallback)`;
+          } else {
             const evJson = await evRes.json();
             const list = Array.isArray(evJson) ? evJson : (Array.isArray(evJson?.events) ? evJson.events : []);
-            if (list.length) previewEvents = list;
-            if (typeof evJson?.updatedAt === 'string' && evJson.updatedAt) {
-              const parsed = new Date(evJson.updatedAt);
-              eventsUpdatedLabel = Number.isNaN(parsed.getTime())
-                ? ` · Events-JSON: ${evJson.updatedAt}`
-                : ` · Events-JSON: ${parsed.toLocaleString('de-DE')}`;
+            if (list.length) {
+              previewEvents = list;
+              if (typeof evJson?.updatedAt === 'string' && evJson.updatedAt) {
+                const parsed = new Date(evJson.updatedAt);
+                eventsUpdatedLabel = Number.isNaN(parsed.getTime())
+                  ? ` · Events-JSON: ${evJson.updatedAt}`
+                  : ` · Events-JSON: ${parsed.toLocaleString('de-DE')}`;
+              }
+            } else {
+              eventsUpdatedLabel = ' · Events-JSON: leer/ungültig (Fallback)';
             }
           }
-        } catch {
-          eventsUpdatedLabel = ' · Events-JSON: Fallback aktiv (nicht erreichbar)';
+        } catch (err) {
+          eventsUpdatedLabel = ` · Events-JSON: Fehler (${err?.message || 'Fetch'}, Fallback)`;
         }
 
         const formatEventSport = ev => Array.isArray(ev.categories) && ev.categories.length
