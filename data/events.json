@@ -1,12 +1,20 @@
 {
-  "updatedAt": "2027-01-02T01:01:00+01:00",
+  "updatedAt": "2027-01-02T01:18:00+01:00",
   "events": [
+    {
+      "id": "fussball-wm-em-klub-wm",
+      "sport": "Fußball",
+      "categories": ["F", "M"],
+      "title": "WM / EM / Klub-WM",
+      "schedule": "Termine je nach Turnierzyklus (FIFA/UEFA) · teils offen",
+      "tv": "ARD / ZDF / RTL / DAZN / MagentaTV (je nach Rechtepaket)",
+      "url": "https://www.uefa.com/",
+      "linkLabel": "Spielplan ↗"
+    },
     {
       "id": "handball-wm-2027-maenner",
       "sport": "Handball",
-      "categories": [
-        "M"
-      ],
+      "categories": ["M"],
       "title": "IHF Handball-WM 2027 (Deutschland)",
       "schedule": "13.01. – 31.01.2027",
       "tv": "ProSieben / ProSieben MAXX / Joyn (DHB & Topspiele) / Dyn (alle 112 Spiele)",
@@ -47,6 +55,36 @@
           "score": null
         }
       ]
+    },
+    {
+      "id": "eishockey-em-wm",
+      "sport": "Eishockey",
+      "categories": ["M"],
+      "title": "EM / WM",
+      "schedule": "Mai (IIHF-WM; genaue Ansetzungen über IIHF/DEB)",
+      "tv": "ProSieben / SAT.1 / Joyn / MagentaSport",
+      "url": "https://www.iihf.com/",
+      "linkLabel": "Spielplan ↗"
+    },
+    {
+      "id": "olympia",
+      "sport": "Olympia",
+      "categories": ["F", "M"],
+      "title": "Olympische Spiele",
+      "schedule": "Sommer- & Winterspiele (nächste Zyklen über IOC)",
+      "tv": "ARD / ZDF / Eurosport",
+      "url": "https://olympics.com/en/olympic-games",
+      "linkLabel": "Termine ↗"
+    },
+    {
+      "id": "turnen-em-wm-weltcup",
+      "sport": "Turnen",
+      "categories": ["F"],
+      "title": "EM / WM / Weltcup",
+      "schedule": "Termine je nach Wettkampfkalender (DTB/FIG)",
+      "tv": "ARD / ZDF / sportschau.de / Sportdeutschland.TV",
+      "url": "https://www.dtb.de/termine",
+      "linkLabel": "Terminliste ↗"
     }
   ]
 }
