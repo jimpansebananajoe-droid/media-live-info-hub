@@ -1,55 +1,15 @@
 {
-  "updatedAt": "2027-01-02T01:29:00.000Z",
+  "updatedAt": "2027-01-02T06:41:12.445Z",
   "items": [
     {
       "showId": "joko-klaas",
       "name": "Joko & Klaas",
       "channel": "ProSieben",
       "sourceType": "private",
-      "verified": true,
-      "date": "2027-01-02",
-      "title": "Die deutsche Handball-Nationalmannschaft gegen Joko & Klaas (Wdh., 02:35–05:05 Uhr)",
-      "url": "https://www.tele.at/tv-programm/sendungen/207982/die-deutsche-handball-nationalmannschaft-gegen-joko-klaas"
-    },
-    {
-      "showId": "joko-klaas",
-      "name": "Joko & Klaas",
-      "channel": "ProSieben",
-      "sourceType": "private",
-      "verified": true,
-      "date": "2027-01-03",
-      "title": "Joko & Klaas gegen ProSieben - Die Neujahrsgala 2026 (Wdh., 10:10–13:15 Uhr)",
-      "url": "https://www.fernsehserien.de/joko-und-klaas-gegen-prosieben/sendetermine"
-    },
-    {
-      "showId": "joko-klaas",
-      "name": "Joko & Klaas",
-      "channel": "ProSieben",
-      "sourceType": "private",
-      "verified": true,
-      "date": "2027-01-03",
-      "title": "Die deutsche Handball-Nationalmannschaft gegen Joko & Klaas (Wdh., 13:15–16:25 Uhr)",
-      "url": "https://www.tele.at/tv-programm/sendungen/207982/die-deutsche-handball-nationalmannschaft-gegen-joko-klaas"
-    },
-    {
-      "showId": "joko-klaas",
-      "name": "Joko & Klaas",
-      "channel": "ProSieben",
-      "sourceType": "private",
-      "verified": true,
-      "date": "2027-01-06",
-      "title": "Das Duell um die Welt - Team Joko gegen Team Klaas (Wdh., 01:30–04:50 Uhr)",
-      "url": "https://www.tvspielfilm.de/tv-programm/sendungen/?order=channel&date=twoWeeks&time=now&channel=PRO7"
-    },
-    {
-      "showId": "joko-klaas",
-      "name": "Joko & Klaas",
-      "channel": "ProSieben",
-      "sourceType": "private",
-      "verified": true,
-      "date": "2027-01-06",
-      "title": "Kaminfeuer mit Joko & Klaas (Wdh., 04:50–06:15 Uhr)",
-      "url": "https://www.tvspielfilm.de/tv-programm/sendungen/?order=channel&date=twoWeeks&time=now&channel=PRO7"
+      "verified": false,
+      "date": "Offen",
+      "title": "Kein automatischer EPG-Feed angebunden – Programm/Sondersendungen prüfen",
+      "url": "https://www.prosieben.de/serien-shows/joko-klaas"
     },
     {
       "showId": "urban-priol",
