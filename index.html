@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v89'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v90'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -13,7 +13,7 @@
     });
   </script>
   <style>
-    :root {
+:root {
       font-family: system-ui, -apple-system, Arial, sans-serif;
       color-scheme: light dark;
       --tap-pad: 9px 12px;
@@ -276,12 +276,6 @@
       color: CanvasText;
       border: 1px solid #8b9bb0;
     }
-    @media (max-width: 680px), (pointer: coarse) {
-      body { padding: 12px; }
-      html[data-device="mobile"] .actions { width: 100%; }
-      html[data-device="mobile"] .actions .btn,
-      html[data-device="mobile"] .actions button { flex: 1 1 auto; justify-content: center; }
-    }
     .btn-odds {
       background: #1b6b3a;
       border-color: #1b6b3a;
@@ -304,6 +298,53 @@
       background: #9e2a2b22;
       border: 1px solid #9e2a2b;
       color: #9e2a2b;
+    }
+    .match-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .match-toolbar button.is-active {
+      font-weight: 700;
+      border-color: currentColor;
+      background: #8883;
+    }
+    .match-phase {
+      margin-top: 8px;
+      border: 1px solid #8884;
+      border-radius: 8px;
+      background: #8881;
+      overflow: hidden;
+    }
+    .match-phase > summary {
+      cursor: pointer;
+      padding: 7px 10px;
+      font-weight: 600;
+      background: #8882;
+    }
+    .match-item {
+      display: grid;
+      grid-template-columns: 118px 1fr auto;
+      gap: 8px;
+      padding: 7px 10px;
+      border-top: 1px solid #8883;
+      font-size: .9em;
+      align-items: baseline;
+    }
+    .match-item:first-child {
+      border-top: none;
+    }
+    .match-sub {
+      opacity: .78;
+      font-size: .86em;
+    }
+    @media (max-width: 680px), (pointer: coarse) {
+      body { padding: 12px; }
+      html[data-device="mobile"] .actions { width: 100%; }
+      html[data-device="mobile"] .actions .btn,
+      html[data-device="mobile"] .actions button { flex: 1 1 auto; justify-content: center; }
+      .match-item { grid-template-columns: 1fr; gap: 3px; }
     }
   </style>
 </head>
@@ -341,7 +382,7 @@
     </details>
     <main id="content"></main>
     <div id="copyFallback"></div>
-    <p><small>Datenquelle: <a href="https://mediathekviewweb.de/" target="_blank" rel="noopener noreferrer">MediathekViewWeb</a>. Talks & Mags unter 10 Minuten, Gebärdensprache &amp; Barrierefrei-Zusatzfassungen sowie Dubletten werden herausgefiltert (Fallback mit [DGS]-Badge bei leeren Sendungen).</small></p>
+    <p><small>Datenquelle: <a href="https://mediathekviewweb.de/" target="_blank" rel="noopener noreferrer">MediathekViewWeb</a>. Talks &amp; Mags unter 10 Minuten, Gebärdensprache &amp; Barrierefrei-Zusatzfassungen sowie Dubletten werden herausgefiltert (Fallback mit [DGS]-Badge bei leeren Sendungen).</small></p>
   </section>
   
 	<!-- TAB 3: VORSCHAU (GETRENNT VON MEDIATHEK) -->
@@ -1879,18 +1920,105 @@
               const scheduleBox = document.createElement('details');
               scheduleBox.className = 'err-details';
               scheduleBox.append(el('summary', `Spielplan anzeigen (${ev.matches.length} Spiele)`));
-              const listBox = el('div', undefined, 'diag-box');
-              const lines = ev.matches.map(m => {
+
+              const bar = el('div', undefined, 'match-toolbar');
+              const matchGroupsBox = el('div');
+
+              const isDeMatch = m => /deutschland/i.test(`${m.homeTeam || ''} ${m.awayTeam || ''}`);
+              const isFreeTv = m => /prosieben|joyn|ard|zdf|rtl|nitro/i.test(m.tv || '');
+              const getPhase = m => (m.stage || 'Sonstige').split(' (')[0].trim();
+
+              const isTodayOrNext2Days = m => {
+                if (!m.date) return false;
+                const now = new Date();
+                const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                const end = new Date(start);
+                end.setDate(end.getDate() + 3); // Heute + 2 Tage
+                const d = new Date(m.date);
+                return !Number.isNaN(d.getTime()) && d >= start && d < end;
+              };
+
+              const renderMatchRow = (m) => {
                 const dt = m.date ? new Date(m.date) : null;
                 const when = dt && !Number.isNaN(dt.getTime())
-                  ? dt.toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr'
-                  : (m.date || '');
-                const score = m.score ? ` · ${m.score}` : '';
-                const place = [m.stage, m.venue].filter(Boolean).join(', ');
-                return `${when}: ${m.homeTeam} – ${m.awayTeam}${score}${place ? ` (${place})` : ''}`;
-              });
-              listBox.textContent = lines.join('\n');
-              scheduleBox.append(listBox);
+                  ? (String(m.date).includes('T')
+                      ? dt.toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+                      : dt.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' }) + ' · Zeit offen')
+                  : (m.date || 'Offen');
+
+                const item = el('div', undefined, 'match-item');
+                item.append(el('div', when));
+
+                const mid = el('div');
+                const score = m.score ? ` (${m.score})` : '';
+                mid.append(el('div', `${m.homeTeam} – ${m.awayTeam}${score}`));
+                const place = [m.stage, m.venue].filter(Boolean).join(' · ');
+                if (place) mid.append(el('div', place, 'match-sub'));
+                item.append(mid);
+
+                item.append(el('span', m.tv || 'Dyn', 'badge badge-tv'));
+                return item;
+              };
+
+              const renderGrouped = (mode) => {
+                matchGroupsBox.replaceChildren();
+
+                let rows = ev.matches;
+                if (mode === 'focus') {
+                  rows = ev.matches.filter(m => isDeMatch(m) || isTodayOrNext2Days(m));
+                } else if (mode === 'de') {
+                  rows = ev.matches.filter(isDeMatch);
+                } else if (mode === 'freetv') {
+                  rows = ev.matches.filter(isFreeTv);
+                }
+
+                if (!rows.length) {
+                  matchGroupsBox.append(el('div', 'Keine Spiele für diese Auswahl.', 'match-item'));
+                  return;
+                }
+
+                const groups = new Map();
+                for (const m of rows) {
+                  const p = getPhase(m);
+                  if (!groups.has(p)) groups.set(p, []);
+                  groups.get(p).push(m);
+                }
+
+                for (const [phase, list] of groups.entries()) {
+                  const grp = document.createElement('details');
+                  grp.className = 'match-phase';
+                  grp.open = (mode !== 'all') || list.length <= 12;
+                  grp.append(el('summary', `${phase} (${list.length})`));
+                  for (const m of list) grp.append(renderMatchRow(m));
+                  matchGroupsBox.append(grp);
+                }
+              };
+
+              const buttons = [];
+              const addBtn = (label, mode) => {
+                const b = el('button', label);
+                b.type = 'button';
+                b.style.padding = '4px 9px';
+                b.style.fontSize = '.85em';
+                b.addEventListener('click', () => {
+                  buttons.forEach(x => x.classList.remove('is-active'));
+                  b.classList.add('is-active');
+                  renderGrouped(mode);
+                });
+                buttons.push(b);
+                bar.append(b);
+                return b;
+              };
+
+              const defaultBtn = addBtn('Fokus (DE + 3 Tage)', 'focus');
+              addBtn('Alle Phasen', 'all');
+              addBtn('Nur DE', 'de');
+              addBtn('Free-TV', 'freetv');
+
+              defaultBtn.classList.add('is-active');
+              renderGrouped('focus');
+
+              scheduleBox.append(bar, matchGroupsBox);
               details.append(scheduleBox);
             }
             row.append(details);
@@ -2051,7 +2179,13 @@
 
       const seasonCache = new Map();
       const currentCache = new Map();
-
+	  
+	  function getCurrentSeasonYear(now = new Date()) {
+        const year = now.getFullYear();
+        const month = now.getMonth() + 1; // 1..12
+        return month >= 7 ? year : year - 1;
+      }
+	  
       function getMatchdayId(m) {
         return Number(m?.group?.groupOrderID ?? m?.groupOrderID ?? m?.GroupOrderID ?? 0) || 0;
       }
@@ -2076,7 +2210,8 @@
 
 		if (!result && league !== 'pl' && league !== 'unl') {
           try {
-            const resApi = await fetchWithTimeout(`https://api.openligadb.de/getmatchdata/${league}/2026`, {}, 12000);
+            const seasonYear = getCurrentSeasonYear();
+            const resApi = await fetchWithTimeout(`https://api.openligadb.de/getmatchdata/${league}/${seasonYear}`, {}, 12000);
             if (resApi.ok) {
               const allApi = await resApi.json();
               if (Array.isArray(allApi) && allApi.length) result = allApi;
@@ -2122,14 +2257,15 @@
 	  }
 
 	  // API-Fallback nur für Ligen, die OpenLigaDB verlässlich bedient (RLNO & DFB; PL & UNL bewusst ausgenommen)
-	  if (!result && (league === 'rlno' || league === 'dfb') && league !== 'unl') {
+	  if (!result && (league === 'rlno' || league === 'dfb')) {
 		try {
 		  const gRes = await fetchWithTimeout(`https://api.openligadb.de/getcurrentgroup/${league}`, {}, 12000);
 		  if (gRes.ok) {
 			const grp = await gRes.json();
 			const orderId = grp?.groupOrderID;
 			if (orderId) {
-			  const mRes = await fetchWithTimeout(`https://api.openligadb.de/getmatchdata/${league}/2026/${orderId}`, {}, 12000);
+			  const seasonYear = getCurrentSeasonYear();
+			  const mRes = await fetchWithTimeout(`https://api.openligadb.de/getmatchdata/${league}/${seasonYear}/${orderId}`, {}, 12000);
 			  if (mRes.ok) {
 				const matches = await mRes.json();
 				if (Array.isArray(matches) && matches.length) result = matches;
@@ -2489,44 +2625,43 @@
       }
 
       function guessGermanNflTv(dateObj, fallbackBroadcast = '', matchup = '', weekKey = '') {
-        const key = normalizeMatchKey(matchup);
-        const dateKey = formatLocalDateKey(dateObj);
-        const timeKey = formatLocalTimeKey(dateObj);
+  const key = normalizeMatchKey(matchup);
+  const dateKey = formatLocalDateKey(dateObj);
+  const timeKey = formatLocalTimeKey(dateObj);
 
-        const scheduled = RTL_NFL_SCHEDULE.find(entry =>
-          entry.dateLocal === dateKey &&
-          entry.timeLocal === timeKey &&
-          matchesPair(key, entry.pair)
-        );
-        if (scheduled) return scheduled.tv;
+  if (weekKey === '3-superbowl') {
+    return RTL_NFL_ALLOWLIST['3-superbowl']?.tvLabel || 'RTL (Free-TV) · RTL+ · Sky · Game Pass';
+  }
 
-        if (weekKey === '3-superbowl') {
-          return RTL_NFL_ALLOWLIST['3-superbowl']?.tvLabel || 'RTL (Free-TV) · RTL+ · Sky · Game Pass';
-        }
+  if (weekKey.startsWith('3-') || /super bowl|afc champion|nfc champion|wild card|divisional/i.test(matchup)) {
+    return 'RTL (Free-TV) · RTL+ · Sky · Game Pass';
+  }
 
-        if (weekKey.startsWith('3-') || /super bowl|afc champion|nfc champion|wild card|divisional/i.test(matchup)) {
-          return 'RTL (Free-TV) · RTL+ · Sky · Game Pass';
-        }
+  const rule = weekKey ? RTL_NFL_ALLOWLIST[weekKey] : null;
+  if (rule) {
+    if (rule.rtlTv.some(pair => matchesPair(key, pair))) {
+      return 'RTL / RTL+ · Sky / Game Pass';
+    }
+    if (rule.rtlPlusOnly.some(pair => matchesPair(key, pair))) {
+      return 'RTL+ · Game Pass';
+    }
+    return 'Kein RTL-Einzelspiel · Sky/WOW o. Game Pass';
+  }
 
-        const rule = weekKey ? RTL_NFL_ALLOWLIST[weekKey] : null;
-        if (rule) {
-          if (rule.rtlTv.some(pair => matchesPair(key, pair))) {
-            return 'RTL / RTL+ · Sky / Game Pass';
-          }
-          if (rule.rtlPlusOnly.some(pair => matchesPair(key, pair))) {
-            return 'RTL+ · Game Pass';
-          }
-          return 'Kein RTL-Einzelspiel · Sky/WOW o. Game Pass';
-        }
+  const scheduled = RTL_NFL_SCHEDULE.find(entry =>
+    entry.dateLocal === dateKey &&
+    entry.timeLocal === timeKey &&
+    matchesPair(key, entry.pair)
+  );
+  if (scheduled) return scheduled.tv;
 
-        if (fallbackBroadcast) {
-          return /\b(rtl|nitro)\b/i.test(fallbackBroadcast)
-            ? fallbackBroadcast
-            : `${fallbackBroadcast} · DE: Sky/WOW o. Game Pass`;
-        }
+  if (fallbackBroadcast) {
+    return /\b(rtl|nitro)\b/i.test(fallbackBroadcast)
+      ? fallbackBroadcast
+      : `${fallbackBroadcast} · DE: Sky/WOW o. Game Pass`;
+  }
 
-        return 'Sky/WOW · NFL Game Pass (DAZN)';
-      }
+  return 'Sky/WOW · NFL Game Pass (DAZN)';
 
 	  async function fetchNflWeek(weekValue) {
         const key = weekValue || 'current';
