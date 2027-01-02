@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meine Mediathek &amp; Live-Info</title>
   <script>
-    const APP_VERSION = 'v88'; // <-- Nur noch hier ganz oben anpassen!
+    const APP_VERSION = 'v89'; // <-- Nur noch hier ganz oben anpassen!
     document.title = `Meine Mediathek & Live-Info · ${APP_VERSION}`;
     document.addEventListener('DOMContentLoaded', () => {
       const versionEl = document.getElementById('appVersion');
@@ -1806,14 +1806,15 @@
         let eventsUpdatedLabel = '';
         try {
           const evRes = await fetch('./data/events.json', { cache: 'no-store' });
-          if (evRes.ok) {
+          if (!evRes.ok) {
+            eventsUpdatedLabel = ` · Events-JSON: HTTP ${evRes.status} (Fallback)`;
+          } else {
             const evJson = await evRes.json();
             const list = Array.isArray(evJson) ? evJson : (Array.isArray(evJson?.events) ? evJson.events : []);
             if (list.length) {
               const presentSports = new Set(list.map(ev => norm(ev.sport)));
               const missingFallback = fallbackEvents.filter(ev => !presentSports.has(norm(ev.sport)));
               previewEvents = [...list, ...missingFallback];
-            }
               if (typeof evJson?.updatedAt === 'string' && evJson.updatedAt) {
                 const parsed = new Date(evJson.updatedAt);
                 eventsUpdatedLabel = Number.isNaN(parsed.getTime())
